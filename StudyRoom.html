@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LICHT Library - Premium Focus Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Coming+Soon&display=swap');
+
+        :root {
+            --bg: #f7f5ee;
+            --card: rgba(255, 255, 255, 0.45); /* Diubah agar kartu di dalam ikut bernuansa transparan */
+            --text: #3b3a5c;
+            --accent: #4c529c;
+            --bg-input: rgba(244, 244, 246, 0.6); 
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            color: var(--text);
+        }
+        
+        body { 
+            background: var(--bg); 
+            min-height: 100vh; 
+            padding: 40px; /* Disesuaikan agar pas dengan container besar */
+        }
+
+        /* ==========================================================================
+           DIUBAH: Wadah Besar Utama Menjadi Efek Material Kaca Transparan Murni
+           ========================================================================== */
+        .container {
+            width: 95%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 40px;
+            box-sizing: border-box;
+            border-radius: 24px;
+            z-index: 1;
+            position: relative;
+
+            /* 1. Mengubah warna putih solid menjadi transparan tipis */
+            background: rgba(255, 255, 255, 0.25); 
+            
+            /* 2. Efek buram kaca tajam khas Glassmorphism pada objek di belakangnya */
+            backdrop-filter: blur(25px); 
+            -webkit-backdrop-filter: blur(25px);
+            
+            /* 3. Garis pembatas putih semi-transparan (efek kilau potongan kaca nyata) */
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            
+            /* 4. Efek bayangan lembut bernuansa biru di bawah kaca */
+            box-shadow: 0 20px 40px rgba(0, 35, 105, 0.05);
+        }
+
+        /* ==========================================================================
+           HEADER & LOGO BARU (SUDAH DISESUAIKAN DENGAN GAMBAR)
+           ========================================================================== */
+        header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3); /* Garis pembatas kaca tipis */
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .logo { 
+            display: flex;
+            align-items: center;
+            gap: 15px; 
+            font-family: 'Arial Black', sans-serif; 
+            font-size: 38px; 
+            font-weight: 900; 
+            color: #003399; /* Biru pekat sesuai gambar contoh */
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+        
+        .logo span { 
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+            font-size: 24px; 
+            font-weight: 500; 
+            color: #555555; /* Abu-abu redup */
+            margin-left: -3px; 
+            align-self: flex-end; 
+            padding-bottom: 2px;
+            opacity: 1;
+        }
+
+        /* Frame Logo Bulat 75px */
+        .logo-img {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%; 
+            object-fit: cover;  
+            border: 2px solid rgba(255, 255, 255, 0.6); 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            flex-shrink: 0;     
+        }
+
+        nav { display: flex; gap: 25px; }
+        nav a { text-decoration: none; font-size: 0.9rem; font-weight: 600; opacity: 0.7; }
+        nav a.active { opacity: 1; font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+        .user-icon { font-size: 1.3rem; color: var(--accent); cursor: pointer; }
+
+        /* --- WORKSPACE LAYOUT --- */
+        .workspace { 
+            display: grid; 
+            grid-template-columns: 280px 1fr 340px; 
+            gap: 25px; 
+            align-items: start; 
+        }
+        .column { display: flex; flex-direction: column; gap: 25px; }
+        
+        .glass-card { 
+            background: var(--card); 
+            border-radius: 24px; 
+            padding: 24px; 
+            border: 1px solid rgba(255, 255, 255, 0.4); /* Mengikuti tema kaca */
+            box-shadow: 0 8px 32px rgba(0,0,0,0.02); 
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+        .card-title { 
+            font-size: 0.75rem; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            letter-spacing: 1.5px; 
+            text-align: center; 
+            margin-bottom: 20px; 
+            opacity: 0.8;
+        }
+
+        /* --- LEVEL PROGRESS --- */
+        .lvl-row { display: flex; align-items: center; gap: 15px; }
+        .lvl-badge { 
+            width: 36px; height: 36px; 
+            background: var(--accent); 
+            color: white; 
+            border-radius: 10px; 
+            display: flex; align-items: center; justify-content: center; 
+            font-weight: 800; font-size: 0.9rem;
+        }
+        .lvl-bg { flex: 1; height: 6px; background: var(--bg-input); border-radius: 10px; overflow: hidden; }
+        .lvl-fill { height: 100%; width: 0%; background: #cbd2e1; transition: width 1s linear; }
+
+        /* --- ZEN MIXER --- */
+        .mixer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .m-btn { 
+            padding: 20px; background: var(--bg-input); border-radius: 14px; 
+            cursor: pointer; text-align: center; border: 1px solid rgba(255,255,255,0.2); font-size: 1.2rem; transition: 0.2s;
+        }
+        .m-btn i { color: #7a7a93; }
+        .m-btn.active { background: var(--accent); }
+        .m-btn.active i { color: white; }
+
+        /* --- TIMER --- */
+        .timer-center { 
+            height: 460px; display: flex; flex-direction: column; 
+            align-items: center; justify-content: center; 
+        }
+        .circle-wrap { position: relative; width: 260px; height: 260px; display: flex; align-items: center; justify-content: center; }
+        .timer-svg { transform: rotate(-90deg); width: 260px; height: 260px; position: absolute; }
+        .bg-c { fill: none; stroke: var(--bg-input); stroke-width: 5; }
+        .load-c { 
+            fill: none; stroke: var(--accent); stroke-width: 5; 
+            stroke-dasharray: 754; stroke-dashoffset: 0; 
+            stroke-linecap: round; transition: stroke-dashoffset 1s linear; 
+        }
+        .timer-ui { display: flex; align-items: center; justify-content: center; z-index: 10; }
+        .timer-ui input { 
+            width: 75px; border: none; background: transparent; 
+            font-weight: 700; font-size: 3.2rem; color: var(--accent); 
+            text-align: center; outline: none; 
+        }
+        .timer-ui span { font-size: 2.8rem; font-weight: 700; color: var(--accent); margin-top: -5px; }
+        .timer-ui input::-webkit-outer-spin-button, .timer-ui input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .t-controls { display: flex; gap: 25px; margin-top: 35px; align-items: center; }
+        #playBtn { cursor: pointer; font-size: 3.2rem; color: var(--accent); }
+        #resetBtn { cursor: pointer; font-size: 1.4rem; color: #cbd2e1; }
+
+        /* --- PLANNER (CHECKLIST) --- */
+        .plan-input { display: flex; background: var(--bg-input); border-radius: 14px; padding: 4px 6px 4px 16px; align-items: center; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.2); }
+        .plan-input input { flex: 1; border: none; background: transparent; outline: none; font-size: 0.85rem; font-weight: 600; }
+        .plan-btn { background: var(--accent); border: none; width: 32px; height: 32px; border-radius: 10px; color: white; cursor: pointer; }
+        .todo-container { max-height: 140px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+        .todo-item { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
+        .todo-left { display: flex; align-items: center; gap: 12px; cursor: pointer; flex: 1; }
+        .todo-left i { color: #cbd2e1; font-size: 1.1rem; transition: color 0.2s; }
+        .todo-text { font-size: 0.85rem; font-weight: 600; }
+        
+        .todo-item.done .todo-left i { color: var(--accent); content: "\f058"; }
+        .todo-item.done .todo-text { text-decoration: line-through; opacity: 0.4; }
+        .todo-delete { color: #ff7675; cursor: pointer; opacity: 0.5; font-size: 0.9rem; }
+        .todo-delete:hover { opacity: 1; }
+
+        /* --- STUDY BOARD & Catatan Mini --- */
+        .board-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .board-title { font-size: 0.75rem; font-weight: 800; letter-spacing: 1px; }
+        .dots { display: flex; gap: 6px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; cursor: pointer; }
+        .dot.yel { background: #fff4b3; }
+        .dot.blu { background: #e1f3ff; }
+        .dot.pnk { background: #ffe1eb; }
+        .canvas { 
+            height: 150px; border: 1.5px dashed #cbd2e1; border-radius: 16px; 
+            padding: 10px; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: flex-start;
+        }
+        .sticky-note { 
+            background: #fff4b3; border-radius: 10px; padding: 8px; 
+            display: flex; flex-direction: column; justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03); height: 65px;
+        }
+        .sticky-note textarea { 
+            width: 100%; height: 35px; border: none; background: transparent; 
+            resize: none; outline: none; font-size: 0.75rem; font-weight: 600; font-family: 'Plus Jakarta Sans';
+        }
+        .note-del { text-align: right; font-size: 0.7rem; color: #ff7675; cursor: pointer; opacity: 0.6; }
+        .note-del:hover { opacity: 1; }
+
+        /* --- MUSIC FLOATING DOCK --- */
+        .music-bar { 
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); 
+            width: 580px; background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 24px; padding: 12px 30px; display: flex; align-items: center; 
+            justify-content: space-between; box-shadow: 0 10px 30px rgba(0,0,0,0.05); z-index: 1000;
+        }
+        .m-meta { display: flex; align-items: center; gap: 14px; }
+        .m-cover { width: 44px; height: 44px; border-radius: 12px; overflow: hidden; background: #eee; }
+        .m-cover img { width: 100%; height: 100%; object-fit: cover; }
+        .m-title { font-size: 0.85rem; font-weight: 700; margin-bottom: 2px; }
+        .m-status { font-size: 0.65rem; font-weight: 700; opacity: 0.4; text-transform: uppercase; }
+        .m-nav { display: flex; align-items: center; gap: 24px; }
+        .m-nav i { font-size: 1.1rem; color: var(--accent); cursor: pointer; }
+        .m-nav i#dockPlay { font-size: 1.8rem; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">
+                <img class="logo-img" src="logo-licht.png" alt="Logo">
+                LICHT<span>Library</span>
+            </div>
+            <nav>
+                <a href="index.html">Beranda</a>
+                <a href="Profil.html">Profil</a>
+                <a href="LAYANAN.html" class="active">Layanan</a>
+                <a href="Koleksi.html">Koleksi</a>
+                <a href="panduan.html">Panduan</a>
+                <a href="agenda.html">Agenda</a>
+                <a href="berita.html">Berita</a>
+            </nav>
+            <div class="user-icon"><i class="fa-solid fa-circle-user"></i></div>
+        </header>
+
+        <div class="workspace">
+            
+            <div class="column">
+                <div class="glass-card">
+                    <div class="lvl-row">
+                        <div class="lvl-badge" id="lvlDisp">1</div>
+                        <div class="lvl-bg"><div class="lvl-fill" id="lvlFill"></div></div>
+                    </div>
+                    <p style="font-size:0.65rem; font-weight:800; text-align:center; opacity:0.4; margin-top:10px; letter-spacing:1px;">LEVEL PROGRESS</p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-title">Zen Mixer</div>
+                    <div class="mixer-grid">
+                        <button class="m-btn" id="mixer0" onclick="app.clickMixer(0)"><i class="fa-solid fa-cloud-rain"></i></button>
+                        <button class="m-btn" id="mixer1" onclick="app.clickMixer(1)"><i class="fa-solid fa-mug-hot"></i></button>
+                        <button class="m-btn" id="mixer2" onclick="app.clickMixer(2)"><i class="fa-solid fa-leaf"></i></button>
+                        <button class="m-btn" id="mixer3" onclick="app.clickMixer(3)"><i class="fa-solid fa-fire"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card timer-center">
+                <div class="circle-wrap">
+                    <svg class="timer-svg">
+                        <circle class="bg-c" cx="130" cy="130" r="120"></circle>
+                        <circle class="load-c" id="loadCircle" cx="130" cy="130" r="120"></circle>
+                    </svg>
+                    <div class="timer-ui">
+                        <input type="number" id="inMin" value="25" onchange="app.checkTimeInput()">
+                        <span>:</span>
+                        <input type="number" id="inSec" value="00" onchange="app.checkTimeInput()">
+                    </div>
+                </div>
+                <div class="t-controls">
+                    <i class="fa-solid fa-circle-play" id="playBtn" onclick="app.toggleTimer()"></i>
+                    <i class="fa-solid fa-rotate-right" id="resetBtn" onclick="app.resetTimer()"></i>
+                </div>
+            </div>
+
+            <div class="column">
+                <div class="glass-card">
+                    <div class="card-title">Planner</div>
+                    <div class="plan-input">
+                        <input type="text" id="todoIn" placeholder="Tambahkan rencana..." onkeypress="if(event.key === 'Enter') app.addTodo()">
+                        <button class="plan-btn" onclick="app.addTodo()"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="todo-container" id="todoList"></div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="board-head">
+                        <span class="board-title">STUDY BOARD</span>
+                        <div class="dots">
+                            <div class="dot yel" onclick="app.addNote('#fff4b3')"></div>
+                            <div class="dot blu" onclick="app.addNote('#e1f3ff')"></div>
+                            <div class="dot pnk" onclick="app.addNote('#ffe1eb')"></div>
+                        </div>
+                    </div>
+                    <div class="canvas" id="canvas"></div>
+                </div>
+            </div>
+
+        </div>
+
+    </div> <div class="music-bar">
+        <div class="m-meta">
+            <div class="m-cover"><img src="warmfireplace.jpeg" alt="Cover"></div>
+            <div>
+                <div class="m-title" id="mTitle">Loading...</div>
+                <div class="m-status" id="mStatus">Now Playing</div>
+            </div>
+        </div>
+        <div class="m-nav">
+            <i class="fa-solid fa-backward-step" onclick="app.changeMusic(-1)"></i>
+            <i class="fa-solid fa-circle-play" id="dockPlay" onclick="app.toggleMusic()"></i>
+            <i class="fa-solid fa-forward-step" onclick="app.changeMusic(1)"></i>
+        </div>
+    </div>
+
+    <script>
+        // DATA TRACKS MUSIK YANG TERHUBUNG LANGSUNG DENGAN ZEN MIXER
+        // Anda bisa dengan mudah merubah nilai properti 'img' dan menambahkan baris baru di sini
+        const tracks = [
+            { title: 'Soft Rain Ambience', audioUrl: 'rainforest.mp3', img: 'softrain.jpg' },
+            { title: 'Cozy Cafe Jazz', audioUrl: 'cozycafe.mp3', img: 'cozycafe.jpg' },
+            { title: 'Forest Nature Sound', audioUrl: 'forestnature.mp3', img: 'forestnature.jpg' },
+            { title: 'Warm Fireplace Ambient', audioUrl: 'warmplace.MPEG', img: 'warmfireplace.JPEG' },
+            
+            // CONTOH MUSIK TAMBAHAN (Baris ke-5 dan ke-6)
+            { title: 'Lofi Study Beats', audioUrl: 'lofi-beats.mp3', img: 'lofi-cover.jpg' },
+            { title: 'Deep Focus Piano', audioUrl: 'piano.mp3', img: 'piano-cover.png' }
+        ];
+
+        let currentIdx = 0;
+        let isPlaying = false;
+        let audioPlayer = new Audio();
+        audioPlayer.loop = true;
+
+        let timerInterval;
+        let isTimerActive = false;
+        let initialSeconds = 1500;
+        let expProgress = 0;
+
+        const app = {
+            init() {
+                this.loadTrack(currentIdx);
+                audioPlayer.addEventListener('ended', () => this.changeMusic(1));
+            },
+
+            clickMixer(idx) {
+                document.querySelectorAll('.m-btn').forEach(b => b.classList.remove('active'));
+                if(document.getElementById(`mixer${idx}`)) {
+                    document.getElementById(`mixer${idx}`).classList.add('active');
+                }
+                
+                currentIdx = idx;
+                this.loadTrack(currentIdx);
+                this.playMusic();
+            },
+
+            loadTrack(idx) {
+                document.getElementById('mTitle').innerText = tracks[idx].title;
+                document.getElementById('mImg').src = tracks[idx].img;
+                audioPlayer.src = tracks[idx].audioUrl;
+            },
+
+            playMusic() {
+                audioPlayer.play().catch(err => console.log("Menunggu klik user."));
+                isPlaying = true;
+                this.updatePlayerUI();
+            },
+
+            pauseMusic() {
+                audioPlayer.pause();
+                isPlaying = false;
+                this.updatePlayerUI();
+            },
+
+            toggleMusic() {
+                if (isPlaying) this.pauseMusic();
+                else this.playMusic();
+            },
+
+            changeMusic(direction) {
+                currentIdx = (currentIdx + direction + tracks.length) % tracks.length;
+                this.loadTrack(currentIdx);
+                
+                document.querySelectorAll('.m-btn').forEach(b => b.classList.remove('active'));
+                if(document.getElementById(`mixer${currentIdx}`)) {
+                    document.getElementById(`mixer${currentIdx}`).classList.add('active');
+                }
+
+                if (isPlaying) this.playMusic();
+                else this.updatePlayerUI();
+            },
+
+            updatePlayerUI() {
+                document.getElementById('dockPlay').className = isPlaying ? "fa-solid fa-circle-pause" : "fa-solid fa-circle-play";
+                document.getElementById('mStatus').innerText = isPlaying ? "Now Playing" : "Paused";
+            },
+
+            toggleTimer() {
+                const btn = document.getElementById('playBtn');
+                if (isTimerActive) {
+                    clearInterval(timerInterval);
+                    isTimerActive = false;
+                    btn.className = "fa-solid fa-circle-play";
+                    this.freezeInputs(false);
+                } else {
+                    let m = parseInt(document.getElementById('inMin').value) || 0;
+                    let s = parseInt(document.getElementById('inSec').value) || 0;
+                    let total = (m * 60) + s;
+                    if (total <= 0) return;
+
+                    initialSeconds = total;
+                    isTimerActive = true;
+                    btn.className = "fa-solid fa-circle-pause";
+                    this.freezeInputs(true);
+
+                    timerInterval = setInterval(() => {
+                        if (total <= 0) {
+                            clearInterval(timerInterval);
+                            isTimerActive = false;
+                            btn.className = "fa-solid fa-circle-play";
+                            this.freezeInputs(false);
+                            document.getElementById('loadCircle').style.strokeDashoffset = 0;
+                            return;
+                        }
+                        total--;
+                        document.getElementById('inMin').value = Math.floor(total / 60).toString().padStart(2, '0');
+                        document.getElementById('inSec').value = (total % 60).toString().padStart(2, '0');
+                        
+                        let offset = 754 - ((total / initialSeconds) * 754);
+                        document.getElementById('loadCircle').style.strokeDashoffset = offset;
+
+                        expProgress += 0.4;
+                        if(expProgress >= 100) {
+                            expProgress = 0;
+                            let currentLvl = parseInt(document.getElementById('lvlDisp').innerText) || 1;
+                            document.getElementById('lvlDisp').innerText = currentLvl + 1;
+                        }
+                        document.getElementById('lvlFill').style.width = expProgress + "%";
+                    }, 1000);
+                }
+            },
+
+            resetTimer() {
+                clearInterval(timerInterval);
+                isTimerActive = false;
+                document.getElementById('inMin').value = "25";
+                document.getElementById('inSec').value = "00";
+                document.getElementById('playBtn').className = "fa-solid fa-circle-play";
+                document.getElementById('loadCircle').style.strokeDashoffset = 0;
+                this.freezeInputs(false);
+            },
+
+            freezeInputs(state) {
+                document.getElementById('inMin').disabled = state;
+                document.getElementById('inSec').disabled = state;
+            },
+
+            checkTimeInput() {
+                let m = document.getElementById('inMin');
+                let s = document.getElementById('inSec');
+                if (parseInt(m.value) > 99) m.value = "99";
+                if (parseInt(s.value) > 59) s.value = "59";
+            },
+
+            addTodo() {
+                const todoIn = document.getElementById('todoIn');
+                const text = todoIn.value.trim();
+                if (!text) return;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = "todo-item";
+                wrapper.innerHTML = `
+                    <div class="todo-left" onclick="this.parentElement.classList.toggle('done')">
+                        <i class="fa-regular fa-circle-check"></i>
+                        <span class="todo-text">${text}</span>
+                    </div>
+                    <i class="fa-solid fa-trash-can todo-delete" onclick="this.parentElement.remove()"></i>
+                `;
+                document.getElementById('todoList').prepend(wrapper);
+                todoIn.value = "";
+            },
+
+            addNote(bgColor) {
+                const canvas = document.getElementById('canvas');
+                const card = document.createElement('div');
+                card.className = "sticky-note";
+                card.style.backgroundColor = bgColor;
+                card.innerHTML = `
+                    <textarea placeholder="Tulis ide..."></textarea>
+                    <div class="note-del" onclick="this.parentElement.remove()"><i class="fa-solid fa-trash"></i></div>
+                `;
+                canvas.appendChild(card);
+            }
+        };
+
+        window.onload = () => app.init();
+    </script>
+</body>
+</html>

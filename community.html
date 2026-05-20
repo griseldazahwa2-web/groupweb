@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LICHLibrary - Community & Recommendation Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@500;700&display=swap');
+
+        /* --- VARIABLE DESAIN UTAMA (MODERN COZY SOCIAL SPACE) --- */
+        :root {
+            --bg-cozy: #fdfcf9;
+            --card-glass: rgba(255, 255, 255, 0.85);
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --accent: #a68a64;
+            --accent-light: rgba(166, 138, 100, 0.1);
+            --accent-glow: rgba(166, 138, 100, 0.25);
+            --dusty-pink: #fff0f3;
+            --beige: #f5f0e6;
+            --silver-aesthetic: #f1f2f6;
+            --border-gold: 1.5px solid #a68a64;
+            --radius-large: 24px;
+            --radius-card: 20px;
+            --shadow-lux: 0 15px 45px rgba(166, 138, 100, 0.08);
+            --shadow-hover: 0 20px 50px rgba(166, 138, 100, 0.18);
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- LAYOUT DAN BASE STYLES --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Quicksand', sans-serif; }
+        body { background-color: var(--bg-cozy); color: var(--text-main); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        
+        .container { max-width: 1550px; margin: 0 auto; padding: 0 40px; }
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; color: var(--text-main); }
+        button, .interactive { cursor: pointer; transition: var(--transition-smooth); border: none; background: none; outline: none; }
+
+        /* --- MICRO-INTERACTIONS: CLICK RIPPLE & GLOW EFFECT --- */
+        .btn-premium { background: var(--accent); color: white; padding: 12px 28px; border-radius: 40px; font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 8px 25px rgba(166, 138, 100, 0.3); position: relative; overflow: hidden; }
+        .btn-premium:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(166, 138, 100, 0.45); }
+        .btn-premium:active { transform: translateY(-1px); }
+
+        .btn-secondary { background: var(--card-glass); color: var(--accent); border: var(--border-gold); padding: 12px 28px; border-radius: 40px; font-weight: 700; font-size: 0.9rem; backdrop-filter: blur(10px); }
+        .btn-secondary:hover { background: var(--accent-light); transform: translateY(-3px); }
+
+        /* --- GLOBAL GLASS CARD CONCEPT --- */
+        .glass-card-base { background: var(--card-glass); border: 1px solid rgba(166, 138, 100, 0.15); border-radius: var(--radius-large); box-shadow: var(--shadow-lux); backdrop-filter: blur(20px); transition: var(--transition-smooth); }
+        .glass-card-base:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
+
+        /* ==================================================
+           🏠 HERO COMMUNITY SECTION
+           ================================================== */
+        .hero-community { padding: 80px 0 50px 0; position: relative; overflow: hidden; }
+        .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; }
+        
+        .badge-space { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-light); color: var(--accent); padding: 8px 18px; border-radius: 30px; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; }
+        .hero-title { font-size: 3.8rem; line-height: 1.15; margin-bottom: 20px; font-weight: 700; letter-spacing: -1px; }
+        .hero-subtitle { font-size: 1.1rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 35px; max-width: 580px; }
+        .hero-action-group { display: flex; gap: 15px; }
+
+        /* --- PREVIEW KANAN HERO (LAYERED GLOW & FLOATING ANIMATION) --- */
+        .hero-preview-wrapper { position: relative; height: 480px; display: flex; align-items: center; justify-content: center; }
+        
+        .floating-layer { position: absolute; animation: floatAnim 6s infinite ease-in-out; }
+        .layer-1 { top: 10%; left: 5%; width: 280px; z-index: 3; animation-delay: 0s; }
+        .layer-2 { bottom: 15%; right: 5%; width: 310px; z-index: 2; animation-delay: 2s; }
+        .layer-3 { top: 40%; right: -5%; width: 220px; z-index: 1; animation-delay: 4s; }
+
+        @keyframes floatAnim {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.02); }
+        }
+
+        .preview-card { background: rgba(255, 255, 255, 0.9); border-radius: var(--radius-card); padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.06); border: 1px solid rgba(166,138,100,0.1); }
+        .preview-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .preview-avatar { width: 35px; height: 35px; border-radius: 50%; background: #e0e0e0; border: 2px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .preview-header h4 { font-size: 0.9rem; font-weight: 700; }
+        .preview-header small { color: var(--text-muted); font-size: 0.75rem; display: block; }
+        .preview-body p { font-size: 0.85rem; line-height: 1.5; color: var(--text-main); }
+        
+        .reaction-bubble-group { display: flex; gap: 8px; margin-top: 12px; font-size: 0.75rem; color: var(--accent); font-weight: 700; }
+        .reaction-bubble { background: var(--beige); padding: 4px 10px; border-radius: 20px; display: flex; align-items: center; gap: 4px; }
+
+        /* ==================================================
+           👥 COMMUNITY ROOM & LIVE DISCUSSION LAYOUT
+           ================================================== */
+        .community-section { padding: 60px 0; background: var(--beige); border-top: 1px solid rgba(166,138,100,0.1); border-bottom: 1px solid rgba(166,138,100,0.1); }
+        .section-header-center { text-align: center; margin-bottom: 45px; }
+        .section-header-center h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        .section-header-center p { color: var(--text-muted); font-size: 1rem; }
+
+        .community-split-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; }
+        .rooms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; height: max-content; }
+        
+        /* COMMUNITY CARD EXTRA DESIGN */
+        .room-card { padding: 25px; cursor: pointer; position: relative; border-left: 4px solid transparent; }
+        .room-card.active { border-left-color: var(--accent); background: white; transform: scale(1.02); box-shadow: var(--shadow-hover); }
+        .room-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .room-category { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--accent); letter-spacing: 0.5px; }
+        .room-members { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+        .room-card h3 { font-size: 1.25rem; margin-bottom: 10px; font-weight: 700; font-family: 'Quicksand', sans-serif; }
+        .room-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px; }
+        
+        .active-member-avatars { display: flex; align-items: center; }
+        .active-member-avatars .avatar-mini { width: 28px; height: 28px; border-radius: 50%; border: 2px solid white; margin-left: -8px; background: #ccc; }
+        .active-member-avatars .avatar-mini:first-child { margin-left: 0; }
+        .active-member-avatars .avatar-count { font-size: 0.75rem; font-weight: 700; margin-left: 8px; color: var(--accent); }
+
+        .room-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 15px; }
+        .btn-icon-circle { width: 35px; height: 35px; border-radius: 50%; background: var(--silver-aesthetic); display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 0.9rem; }
+        .btn-icon-circle:hover { background: var(--accent-light); color: var(--accent); }
+
+        /* --- LIVE DISCUSSION ROOM (AESTHETIC MODERN CHAT ROOM) --- */
+        .live-chat-panel { display: flex; flex-direction: column; height: 600px; background: white; border-radius: var(--radius-large); border: 1px solid rgba(166,138,100,0.2); box-shadow: var(--shadow-lux); overflow: hidden; }
+        .chat-header { padding: 20px 25px; border-bottom: 1px solid var(--silver-aesthetic); display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); }
+        .chat-title-info h4 { font-size: 1.1rem; font-weight: 700; }
+        .chat-title-info span { font-size: 0.8rem; color: #2ecc71; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+        .chat-title-info span::before { content: ''; width: 7px; height: 7px; background: #2ecc71; border-radius: 50%; display: inline-block; }
+
+        .chat-messages-area { flex-grow: 1; padding: 25px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; background: #faf9f6; }
+        
+        /* BUBBLE WRAPPERS */
+        .msg-wrapper { display: flex; gap: 15px; max-width: 85%; }
+        .msg-wrapper.incoming { align-self: flex-start; }
+        .msg-wrapper.outgoing { align-self: flex-end; flex-direction: row-reverse; }
+        
+        .msg-bubble { padding: 15px 20px; border-radius: 20px; font-size: 0.9rem; line-height: 1.5; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+        .incoming .msg-bubble { background: white; border-top-left-radius: 4px; border: 1px solid var(--silver-aesthetic); color: var(--text-main); }
+        .outgoing .msg-bubble { background: var(--accent); color: white; border-top-right-radius: 4px; }
+        
+        .msg-meta-info { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 700; display: flex; gap: 8px; }
+        .outgoing .msg-meta-info { justify-content: flex-end; color: rgba(255,255,255,0.8); }
+
+        .pinned-banner { background: var(--dusty-pink); border-left: 4px solid var(--accent); padding: 10px 20px; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+
+        /* INPUT CONTROLS */
+        .chat-input-bar { padding: 20px 25px; border-top: 1px solid var(--silver-aesthetic); background: white; display: flex; align-items: center; gap: 15px; }
+        .chat-input-container { flex-grow: 1; position: relative; display: flex; align-items: center; background: var(--silver-aesthetic); border-radius: 30px; padding: 5px 20px; }
+        .chat-input-container input { width: 100%; height: 40px; border: none; background: transparent; outline: none; font-size: 0.9rem; padding-right: 40px; }
+        .input-actions-absolute { position: absolute; right: 15px; display: flex; gap: 10px; font-size: 1.1rem; color: var(--text-muted); }
+        .input-actions-absolute i:hover { color: var(--accent); cursor: pointer; }
+        .btn-send-message { width: 45px; height: 45px; border-radius: 50%; background: var(--accent); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: 0 4px 12px rgba(166,138,100,0.3); }
+        .btn-send-message:hover { transform: scale(1.05); }
+
+        /* ==================================================
+           📖 BOOK RECOMMENDATION SYSTEM & SMART AI
+           ================================================== */
+        .recommendation-section { padding: 80px 0; background: var(--bg-cozy); }
+        .ai-filter-tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; }
+        .filter-tab-btn { padding: 10px 24px; border-radius: 30px; font-weight: 700; font-size: 0.85rem; border: 1px solid var(--border); background: var(--card-glass); color: var(--text-muted); border: 1px solid var(--border); }
+        .filter-tab-btn.active { background: var(--text-main); color: white; border-color: var(--text-main); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        
+        .recommendation-slider-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        
+        /* RECOMMENDATION CARD */
+        .rec-card { background: white; border-radius: var(--radius-large); border: 1px solid var(--silver-aesthetic); overflow: hidden; box-shadow: var(--shadow-lux); position: relative; }
+        .rec-cover-frame { height: 290px; background: var(--beige); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .rec-cover-frame img { height: 100%; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); transform: perspective(500px) rotateY(-5deg); transition: var(--transition-smooth); }
+        .rec-card:hover .rec-cover-frame img { transform: perspective(500px) rotateY(0deg) scale(1.05); }
+        
+        /* Floating Action Overlay on Cover */
+        .cover-actions-overlay { position: absolute; top: 15px; right: -60px; display: flex; flex-direction: column; gap: 8px; transition: var(--transition-smooth); }
+        .rec-card:hover .cover-actions-overlay { right: 15px; }
+        
+        .ai-badge-reason { position: absolute; bottom: 15px; left: 15px; background: rgba(166, 138, 100, 0.95); color: white; font-size: 0.7rem; font-weight: 700; padding: 6px 12px; border-radius: 20px; backdrop-filter: blur(5px); letter-spacing: 0.5px; }
+        
+        .rec-details { padding: 25px; }
+        .rec-meta-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .rec-genre { font-size: 0.75rem; font-weight: 800; color: var(--accent); text-transform: uppercase; }
+        .rec-rating { font-size: 0.85rem; font-weight: 700; color: #f1c40f; display: flex; align-items: center; gap: 4px; }
+        
+        .rec-details h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: 'Quicksand', sans-serif; }
+        .rec-details p.author { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; font-weight: 500; }
+        .rec-reason-desc { font-size: 0.8rem; line-height: 1.6; color: var(--text-muted); background: var(--silver-aesthetic); padding: 10px 14px; border-radius: 12px; margin-bottom: 20px; border-left: 3px solid var(--accent); }
+
+        .rec-action-row-footer { display: flex; gap: 10px; }
+        .rec-action-row-footer .btn-premium { flex-grow: 1; justify-content: center; padding: 10px; font-size: 0.85rem; }
+
+        /* ==================================================
+           📸 COMMUNITY POST & SOCIAL INTERACTION
+           ================================================== */
+        .social-feed-section { padding: 80px 0; background: #faf9f6; border-top: 1px solid rgba(166,138,100,0.1); }
+        .feed-max-container { max-width: 850px; margin: 0 auto; }
+        
+        /* CREATE POST CARD */
+        .create-post-card { background: white; border-radius: var(--radius-large); border: 1px solid var(--border-gold); padding: 25px; margin-bottom: 40px; box-shadow: var(--shadow-lux); }
+        .create-post-upper { display: flex; gap: 15px; margin-bottom: 20px; }
+        .create-post-upper textarea { width: 100%; border: none; background: transparent; outline: none; font-size: 1rem; resize: none; height: 80px; padding-top: 8px; }
+        .create-post-lower { border-top: 1px solid var(--silver-aesthetic); padding-top: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .attach-media-triggers { display: flex; gap: 20px; color: var(--accent); font-weight: 700; font-size: 0.85rem; }
+        .attach-trigger { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border-radius: 20px; }
+        .attach-trigger:hover { background: var(--accent-light); }
+
+        /* FLOATING SOCIAL CARD CONTAINER */
+        .social-post-card { background: white; border-radius: var(--radius-large); padding: 25px; border: 1px solid var(--border); box-shadow: var(--shadow-lux); margin-bottom: 25px; transition: var(--transition-smooth); }
+        .post-author-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+        .post-author-left { display: flex; align-items: center; gap: 12px; }
+        .author-name-meta h4 { font-size: 0.95rem; font-weight: 700; color: var(--text-main); }
+        .author-name-meta span { font-size: 0.75rem; color: var(--text-muted); display: block; font-weight: 500; }
+        
+        .badge-achievement-user { background: linear-gradient(135deg, #d4af37, #aa7c11); color: white; font-size: 0.65rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; margin-left: 6px; letter-spacing: 0.5px; vertical-align: middle; display: inline-block; }
+
+        .post-main-content { font-size: 0.95rem; line-height: 1.6; color: var(--text-main); margin-bottom: 20px; }
+        .post-quote-embed { background: var(--bg-cozy); border-left: 4px solid var(--accent); padding: 15px 20px; border-radius: 4px var(--radius-card) var(--radius-card) 4px; font-style: italic; font-family: 'Playfair Display', serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 20px; color: var(--text-muted); }
+        .post-media-attachment-box { border-radius: var(--radius-card); overflow: hidden; margin-bottom: 20px; border: 1px solid var(--silver-aesthetic); max-height: 400px; }
+        .post-media-attachment-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* INTERACTION BAR BOTTOM */
+        .post-interaction-bar { border-top: 1px solid var(--silver-aesthetic); padding-top: 15px; display: flex; justify-content: space-between; color: var(--text-muted); font-size: 0.85rem; font-weight: 700; }
+        .interact-action-btn { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 14px; border-radius: 20px; }
+        .interact-action-btn:hover { background: var(--silver-aesthetic); color: var(--text-main); }
+        .interact-action-btn.liked { color: #e74c3c; }
+        .interact-action-btn.bookmarked { color: #f1c40f; }
+
+        /* ==================================================
+           📊 READING MATCH & ACHIEVEMENT SIDEBAR ELEMENTS
+           ================================================== */
+        .bottom-widgets-section { padding: 40px 0 100px 0; background: var(--bg-cozy); }
+        .widgets-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 40px; }
+        
+        /* READING MATCH CARD */
+        .match-card-premium { background: linear-gradient(135deg, #2d3436 0%, #1e272e 100%); color: white; border-radius: var(--radius-large); padding: 35px; border: var(--border-gold); position: relative; overflow: hidden; }
+        .match-card-premium h2 { color: white; font-size: 2.2rem; margin-bottom: 12px; }
+        .match-card-premium p { color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.6; margin-bottom: 30px; max-width: 500px; }
+        
+        .match-live-pulse-container { display: flex; align-items: center; gap: 20px; background: rgba(255,255,255,0.06); padding: 20px; border-radius: var(--radius-card); border: 1px solid rgba(255,255,255,0.1); }
+        .pulse-circle { width: 45px; height: 45px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; position: relative; }
+        .pulse-circle::after { content: ''; width: 100%; height: 100%; border-radius: 50%; background: var(--accent); position: absolute; animation: radarPulse 2s infinite; opacity: 0.5; }
+        @keyframes radarPulse { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(1.6); opacity: 0; } }
+        
+        .match-results-holder { flex-grow: 1; display: flex; align-items: center; justify-content: space-between; }
+        .match-profile-avatar-stack { display: flex; }
+        .match-profile-avatar-stack img { width: 38px; height: 38px; border-radius: 50%; border: 3px solid #2d3436; margin-left: -12px; }
+        .match-profile-avatar-stack img:first-child { margin-left: 0; }
+
+        /* LEADERBOARD / ACHIEVEMENT WIDGET */
+        .achievement-widget-box { background: white; border-radius: var(--radius-large); padding: 30px; border: 1px solid var(--border); box-shadow: var(--shadow-lux); }
+        .achievement-widget-box h3 { font-size: 1.4rem; margin-bottom: 20px; font-weight: 700; letter-spacing: -0.5px; }
+        .leaderboard-list { display: flex; flex-direction: column; gap: 15px; }
+        .leader-item { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--silver-aesthetic); }
+        .leader-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .leader-left-profile { display: flex; align-items: center; gap: 12px; }
+        .leader-rank-badge { width: 24px; height: 24px; border-radius: 50%; background: var(--silver-aesthetic); font-size: 0.75rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+        .leader-item:nth-child(1) .leader-rank-badge { background: #f1c40f; color: white; }
+        .leader-item:nth-child(2) .leader-rank-badge { background: #b2bec3; color: white; }
+        
+        .leader-name-info h5 { font-size: 0.9rem; font-weight: 700; }
+        .leader-name-info span { font-size: 0.75rem; color: var(--accent); font-weight: 600; }
+        .leader-score-xp { font-size: 0.85rem; font-weight: 800; color: var(--text-main); }
+
+        /* ==================================================
+           🔔 FLOATING TOAST NOTIFICATION SYSTEM
+           ================================================== */
+        .toast-notification-center { position: fixed; bottom: 30px; left: 40px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+        .toast-alert { pointer-events: auto; width: 320px; background: rgba(45, 52, 54, 0.96); color: white; border-radius: 16px; padding: 16px 20px; display: flex; align-items: center; gap: 15px; box-shadow: 0 15px 40px rgba(0,0,0,0.25); border-left: 4px solid var(--accent); transform: translateX(-150%); animation: slideInToast 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes slideInToast { to { transform: translateX(0); } }
+        .toast-alert.fade-out { animation: slideOutToast 0.4s ease forwards; }
+        @keyframes slideOutToast { to { transform: translateX(-150%); opacity: 0; } }
+        .toast-icon-wrapper { font-size: 1.3rem; color: var(--accent); }
+        .toast-body-content h5 { font-size: 0.85rem; font-weight: 700; margin-bottom: 2px; color: white; }
+        .toast-body-content p { font-size: 0.75rem; color: rgba(255,255,255,0.7); }
+    </style>
+</head>
+<body>
+
+    <div class="toast-notification-center" id="toastCenter"></div>
+
+    <div class="stars-container" id="starField"></div>
+
+    <section class="hero-community">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-intro-text">
+                    <div class="badge-space"><i class="fa fa-sparkles"></i> LICH Community Space</div>
+                    <h1 class="hero-title">Connect, Share, and Discover Together</h1>
+                    <p class="hero-subtitle">Selamat datang di ekosistem sosial kreatif premium LICHLibrary. Tempat di mana pembaca, penulis, dan pemikir bertemu dalam kehangatan ruang digital yang cozy dan interaktif.</p>
+                    <div class="hero-action-group">
+                        <button class="btn-premium" onclick="app.triggerToast('Komunitas Terhubung', 'Kamu berhasil bergabung dengan ekosistem utama LICH!')"><i class="fa fa-users"></i> Join Community</button>
+                        <a href="#recommendations" class="btn-secondary" style="text-decoration: none; display: inline-block; text-align: center;">Explore Recommendations</a>
+                    </div>
+                </div>
+                <div class="hero-preview-wrapper">
+                    <div class="floating-layer layer-1 preview-card">
+                        <div class="preview-header">
+                            <img class="preview-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="avatar">
+                            <div>
+                                <h4>Alia Desti <span class="badge-achievement-user">Top Reviewer</span></h4>
+                                <small>Discussion in Book Club</small>
+                            </div>
+                        </div>
+                        <div class="preview-body">
+                            <p>"Teori klasifikasi arsip digital bab ini bener-bener membuka mata banget buat pengelolaan database perpustakaan modern..."</p>
+                        </div>
+                        <div class="reaction-bubble-group">
+                            <div class="reaction-bubble"><i class="fa fa-heart"></i> 24</div>
+                            <div class="reaction-bubble"><i class="fa fa-comment"></i> 7</div>
+                        </div>
+                    </div>
+                    <div class="floating-layer layer-2 preview-card">
+                        <div class="preview-header">
+                            <img class="preview-avatar" src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100" alt="avatar">
+                            <div>
+                                <h4>Kevien Sanjaya</h4>
+                                <small>Reviewed "Digital Archiving"</small>
+                            </div>
+                        </div>
+                        <div class="preview-body" style="display: flex; gap: 12px; align-items: center;">
+                            <div style="width: 50px; height: 70px; background: var(--accent); border-radius: 4px; flex-shrink: 0; font-size: 8px; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">Digital Archives</div>
+                            <p style="font-size: 0.8rem;">"Buku wajib untuk siapa saja yang ingin paham sistem metadata Scopus & Wiley."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="community-section">
+        <div class="container">
+            <div class="section-header-center">
+                <h2>Explore Community Rooms</h2>
+                <p>Pilih ruang diskusi kolektif yang paling sesuai dengan minat dan hobi literasimu.</p>
+            </div>
+            
+            <div class="community-split-layout">
+                <div class="rooms-grid">
+                    <div class="glass-card-base room-card active" onclick="app.switchRoom('Book Club', this)">
+                        <div class="room-meta">
+                            <span class="room-category">LITERASI</span>
+                            <span class="room-members"><i class="fa fa-users"></i> 1.2k Member</span>
+                        </div>
+                        <h3>Book Club Room</h3>
+                        <p>Ruang bedah buku bulanan, diskusi sastra, sejarah, dan kurasi bacaan favorit civitas perpustakaan.</p>
+                        <div class="room-meta" style="margin-bottom: 0; margin-top: 15px;">
+                            <div class="active-member-avatars">
+                                <img class="avatar-mini" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80">
+                                <img class="avatar-mini" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80">
+                                <span class="avatar-count">+45 online</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card-base room-card" onclick="app.switchRoom('Study Group', this)">
+                        <div class="room-meta">
+                            <span class="room-category">PRODUKTIVITAS</span>
+                            <span class="room-members"><i class="fa fa-users"></i> 840 Member</span>
+                        </div>
+                        <h3>Study Group</h3>
+                        <p>Kelompok belajar riset ilmiah, pengerjaan tugas akademik, diskusi klasifikasi arsip, manajemen human resource.</p>
+                        <div class="room-meta" style="margin-bottom: 0; margin-top: 15px;">
+                            <div class="active-member-avatars">
+                                <img class="avatar-mini" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80">
+                                <img class="avatar-mini" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80">
+                                <span class="avatar-count">+12 online</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card-base room-card" onclick="app.switchRoom('Writer Space', this)">
+                        <div class="room-meta">
+                            <span class="room-category">KREATIF</span>
+                            <span class="room-members"><i class="fa fa-users"></i> 510 Member</span>
+                        </div>
+                        <h3>Writer Community</h3>
+                        <p>Wadah kolaboratif untuk berbagi draft naskah, esai ilmiah, puisi, fiksi, jurnal penelitian kepustakaan.</p>
+                        <div class="room-meta" style="margin-bottom: 0; margin-top: 15px;">
+                            <div class="active-member-avatars">
+                                <img class="avatar-mini" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80">
+                                <span class="avatar-count">+8 online</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card-base room-card" onclick="app.switchRoom('Digital Art', this)">
+                        <div class="room-meta">
+                            <span class="room-category">ESTETIKA</span>
+                            <span class="room-members"><i class="fa fa-users"></i> 340 Member</span>
+                        </div>
+                        <h3>Digital Art Space</h3>
+                        <p>Berbagi karya desain web, aset estetika Cyber Y2K, retro-futurism, konsep UI web imersif, ilustrasi buku.</p>
+                        <div class="room-meta" style="margin-bottom: 0; margin-top: 15px;">
+                            <div class="active-member-avatars">
+                                <img class="avatar-mini" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100">
+                                <span class="avatar-count">+19 online</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="live-chat-panel">
+                    <div class="pinned-banner">
+                        <i class="fa fa-thumbtack" style="color: var(--accent);"></i>
+                        <p><strong>Pinned Message:</strong> Tugas observasi Dinas Arsip minggu depan wajib menyertakan lembar wawancara terstruktur.</p>
+                    </div>
+                    <div class="chat-header">
+                        <div class="chat-title-info">
+                            <h4 id="currentRoomTitle">Book Club Room</h4>
+                            <span>Live Interaksi Realtime</span>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn-icon-circle" onclick="app.triggerToast('Link Tersalin', 'Tautan ruangan berhasil dibagikan!')" title="Share Room"><i class="fa fa-share-nodes"></i></button>
+                        </div>
+                    </div>
+                    <div class="chat-messages-area" id="chatContainer">
+                        <div class="msg-wrapper incoming">
+                            <img class="preview-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80" alt="avatar">
+                            <div>
+                                <div class="msg-meta-info">Rifqi Ramadhan <span>13.40</span></div>
+                                <div class="msg-bubble">Ada yang punya rekomendasi jurnal Scopus terpercaya tentang evolusi pelayanan referensi dari tradisional ke digital digital gak?</div>
+                            </div>
+                        </div>
+                        <div class="msg-wrapper outgoing">
+                            <div>
+                                <div class="msg-meta-info">Kamu <span>13.42</span></div>
+                                <div class="msg-bubble">Coba cek di database Wiley, kemarin aku habis nemu paper komparatif yang komprehensif banget tentang itu, Rif!</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-bar">
+                        <div class="chat-input-container">
+                            <input type="text" id="chatInputField" placeholder="Ketik pesan atau mention @user di sini..." onkeypress="if(event.key === 'Enter') app.sendLiveChatMessage()">
+                            <div class="input-actions-absolute">
+                                <i class="fa-regular fa-face-smile" title="Emoji"></i>
+                                <i class="fa fa-paperclip" title="Attach File/Image"></i>
+                            </div>
+                        </div>
+                        <button class="btn-send-message interactive" onclick="app.sendLiveChatMessage()"><i class="fa fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="recommendation-section" id="recommendations">
+        <div class="container">
+            <div class="section-header-center">
+                <h2>Recommended For You</h2>
+                <p>Sistem kurasi cerdas berbasis aktivitas baca, minat genre, dan riwayat eksplorasi library-mu.</p>
+            </div>
+
+            <div class="ai-filter-tabs">
+                <button class="filter-tab-btn active" onclick="app.filterAI('history', this)">Berdasarkan Histori Baca</button>
+                <button class="filter-tab-btn" onclick="app.filterAI('trending', this)">Trending Hari Ini</button>
+                <button class="filter-tab-btn" onclick="app.filterAI('gems', this)">Hidden Gems</button>
+            </div>
+
+            <div class="recommendation-slider-grid" id="recBooksGrid">
+                <div class="rec-card">
+                    <div class="rec-cover-frame">
+                        <div class="ai-badge-reason"><i class="fa fa-brain"></i> AI Match 98%</div>
+                        <div style="width: 140px; height: 200px; background: linear-gradient(135deg, #6c5ce7, #a29bfe); border-radius: 6px; box-shadow: 0 10px 20px rgba(0,0,0,0.15); display: flex; flex-direction: column; justify-content: space-between; padding: 15px; color: white;">
+                            <span style="font-size: 9px; font-weight: 800; text-transform: uppercase; tracking: 1px;">Academic Press</span>
+                            <h4 style="font-family: 'Playfair Display'; font-size: 1.1rem; font-weight: 700;">Reference Services</h4>
+                            <span style="font-size: 8px; opacity: 0.8;">Vol. 12</span>
+                        </div>
+                        <div class="cover-actions-overlay">
+                            <button class="btn-icon-circle" onclick="app.triggerToast('Disimpan', 'Buku masuk ke daftar simpanan')" title="Save Book"><i class="fa-regular fa-bookmark"></i></button>
+                            <button class="btn-icon-circle" onclick="app.triggerToast('Wishlist', 'Ditambahkan ke wishlist')" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="rec-details">
+                        <div class="rec-meta-row">
+                            <span class="rec-genre">Sains Informasi</span>
+                            <span class="rec-rating"><i class="fa fa-star"></i> 4.9</span>
+                        </div>
+                        <h3>The Evolution of Reference Services</h3>
+                        <p class="author">Dr. Laura Vance</p>
+                        <div class="rec-reason-desc">Direkomendasikan karena kamu membaca komparasi library tradisional & digital.</div>
+                        <div class="rec-action-row-footer">
+                            <button class="btn-premium" onclick="app.triggerToast('Pratinjau Dibuka', 'Menampilkan halaman pratinjau digital...')">Read Preview</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rec-card">
+                    <div class="rec-cover-frame">
+                        <div class="ai-badge-reason"><i class="fa fa-brain"></i> Berdasarkan Jurnal</div>
+                        <div style="width: 140px; height: 200px; background: linear-gradient(135deg, #e17055, #fab1a0); border-radius: 6px; box-shadow: 0 10px 20px rgba(0,0,0,0.15); display: flex; flex-direction: column; justify-content: space-between; padding: 15px; color: white;">
+                            <span style="font-size: 9px; font-weight: 800; text-transform: uppercase;">LICH Guide</span>
+                            <h4 style="font-family: 'Playfair Display'; font-size: 1.1rem; font-weight: 700;">Archival Systems</h4>
+                            <span style="font-size: 8px; opacity: 0.8;">Edition II</span>
+                        </div>
+                        <div class="cover-actions-overlay">
+                            <button class="btn-icon-circle" onclick="app.triggerToast('Disimpan', 'Buku masuk ke daftar simpanan')" title="Save Book"><i class="fa-regular fa-bookmark"></i></button>
+                            <button class="btn-icon-circle" onclick="app.triggerToast('Wishlist', 'Ditambahkan ke wishlist')" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="rec-details">
+                        <div class="rec-meta-row">
+                            <span class="rec-genre">Arsip Digital</span>
+                            <span class="rec-rating"><i class="fa fa-star"></i> 4.8</span>
+                        </div>
+                        <h3>Metadata and Modern Classification</h3>
+                        <p class="author">Prof. Kevien S.</p>
+                        <div class="rec-reason-desc">Sering dibahas di Study Group yang baru saja kamu ikuti hari ini.</div>
+                        <div class="rec-action-row-footer">
+                            <button class="btn-premium" onclick="app.triggerToast('Pratinjau Dibuka', 'Menampilkan halaman pratinjau digital...')">Read Preview</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="social-feed-section">
+        <div class="container feed-max-container">
+            <div class="section-header-center">
+                <h2>Social Reading Feed</h2>
+                <p>Bagikan progres membaca, kutipan estetik buku, atau review kritis karyamu secara instan.</p>
+            </div>
+
+            <div class="create-post-card">
+                <div class="create-post-upper">
+                    <img class="preview-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="avatar" style="width: 45px; height: 45px;">
+                    <textarea id="postInputArea" placeholder="Bagikan progress membaca, kutipan estetik, atau ulasan karyamu hari ini..."></textarea>
+                </div>
+                <div class="create-post-lower">
+                    <div class="attach-media-triggers">
+                        <div class="attach-trigger" onclick="app.triggerToast('Media', 'Fitur unggah gambar siap digunakan.')"><i class="fa fa-image"></i> Gambar</div>
+                        <div class="attach-trigger" onclick="app.triggerToast('Quotes', 'Kutipan estetik disematkan.')"><i class="fa fa-quote-left"></i> Kutipan Buku</div>
+                    </div>
+                    <button class="btn-premium" onclick="app.publishSocialPost()"><i class="fa fa-paper-plane"></i> Publish Post</button>
+                </div>
+            </div>
+
+            <div id="socialFeedContainer">
+                <div class="social-post-card">
+                    <div class="post-author-row">
+                        <div class="post-author-left">
+                            <img class="preview-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="avatar">
+                            <div class="author-name-meta">
+                                <h4>Clara Anastasya <span class="badge-achievement-user">Reading Expert</span></h4>
+                                <span>2 jam yang lalu via Digital Art Room</span>
+                            </div>
+                        </div>
+                        <i class="fa fa-ellipsis" style="color: var(--text-muted); cursor: pointer;"></i>
+                    </div>
+                    <div class="post-main-content">
+                        <p>Baru saja menyelesaikan analisis struktural di platform digital library LICH. Desain layout barunya nyaman banget buat dipakai membaca berjam-jam tanpa bikin mata capek, ditambah ambience music rain-nya dapet banget! ☕✨</p>
+                    </div>
+                    <div class="post-interaction-bar">
+                        <div class="interact-action-btn" onclick="this.classList.toggle('liked')"><i class="fa-regular fa-heart"></i> Like (142)</div>
+                        <div class="interact-action-btn" onclick="app.triggerToast('Kolom Komentar', 'Membuka semua balasan postingan...')"><i class="fa-regular fa-comment"></i> Comment (32)</div>
+                        <div class="interact-action-btn" onclick="this.classList.toggle('bookmarked')"><i class="fa-regular fa-bookmark"></i> Save</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bottom-widgets-section">
+        <div class="container">
+            <div class="widgets-grid">
+                <div class="match-card-premium">
+                    <h2>Find Your Reading Match</h2>
+                    <p>Sistem pencarian partner belajar kolektif secara otomatis berdasarkan kecocokan kegemaran genre, frekuensi baca, dan aktivitas diskusi.</p>
+                    <div class="match-live-pulse-container">
+                        <div class="pulse-circle"><i class="fa fa-circle-nodes" style="color: white;"></i></div>
+                        <div class="match-results-holder">
+                            <div>
+                                <h4 style="font-weight: 700; font-size: 1.05rem;">Mencari Partner Belajar...</h4>
+                                <p style="font-size: 0.8rem; margin: 0; color: rgba(255,255,255,0.6);">Sistem LICH AI sedang memindai pengguna aktif.</p>
+                            </div>
+                            <button class="btn-premium" style="background: white; color: var(--text-main); box-shadow: none;" onclick="app.findStudyPartner()">Cari Sekarang</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-widget-box">
+                    <h3>Top Active Contributors</h3>
+                    <div class="leaderboard-list">
+                        <div class="leader-item">
+                            <div class="leader-left-profile">
+                                <div class="leader-rank-badge">1</div>
+                                <img class="preview-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="avatar" style="width: 32px; height: 32px;">
+                                <div class="leader-name-info">
+                                    <h5>Alia Desti</h5>
+                                    <span>Discussion Master</span>
+                                </div>
+                            </div>
+                            <div class="leader-score-xp">4,850 XP</div>
+                        </div>
+
+                        <div class="leader-item">
+                            <div class="leader-left-profile">
+                                <div class="leader-rank-badge">2</div>
+                                <img class="preview-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100" alt="avatar" style="width: 32px; height: 32px;">
+                                <div class="leader-name-info">
+                                    <h5>Raka Adrian</h5>
+                                    <span>Top Reviewer</span>
+                                </div>
+                            </div>
+                            <div class="leader-score-xp">4,120 XP</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const app = {
+            // SUNTIK NOTIFIKASI TOAST FLOATING
+            triggerToast(title, body) {
+                const center = document.getElementById('toastCenter');
+                const toast = document.createElement('div');
+                toast.className = 'toast-alert';
+                toast.innerHTML = `
+                    <div class="toast-icon-wrapper"><i class="fa fa-circle-check"></i></div>
+                    <div class="toast-body-content">
+                        <h5>${title}</h5>
+                        <p>${body}</p>
+                    </div>
+                `;
+                center.appendChild(toast);
+
+                // Auto Dismiss dalam 4 detik
+                setTimeout(() => {
+                    toast.classList.add('fade-out');
+                    setTimeout(() => toast.remove(), 400);
+                }, 4000);
+            },
+
+            // REALTIME DISKUSI INTERAKTIF SWITCHER
+            switchRoom(roomName, element) {
+                document.querySelectorAll('.room-card').forEach(card => card.classList.remove('active'));
+                element.classList.add('active');
+                document.getElementById('currentRoomTitle').innerText = roomName + ' Room';
+                
+                // Ganti simulasi pesan chat berbasis topik room
+                const chatContainer = document.getElementById('chatContainer');
+                if(roomName === 'Study Group') {
+                    chatContainer.innerHTML = `
+                        <div class="msg-wrapper incoming">
+                            <img class="preview-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80" alt="avatar">
+                            <div>
+                                <div class="msg-meta-info">Nadia Putri <span>14.05</span></div>
+                                <div class="msg-bubble">Teman-teman, besok kumpul di ruang baca lantai 2 ya buat ngerancang alur laporan observasi Dinas Perpustakaan Semarang.</div>
+                            </div>
+                        </div>
+                    `;
+                } else if(roomName === 'Digital Art') {
+                    chatContainer.innerHTML = `
+                        <div class="msg-wrapper incoming">
+                            <img class="preview-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="avatar">
+                            <div>
+                                <div class="msg-meta-info">Alia Desti <span>14.12</span></div>
+                                <div class="msg-bubble">Aku baru aja kelar nge-slicing CSS buat tema cupcakes digital library kita, visualnya gemes abis!</div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    chatContainer.innerHTML = `
+                        <div class="msg-wrapper incoming">
+                            <img class="preview-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80" alt="avatar">
+                            <div>
+                                <div class="msg-meta-info">Rifqi Ramadhan <span>13.40</span></div>
+                                <div class="msg-bubble">Ada yang punya rekomendasi jurnal Scopus terpercaya tentang evolusi pelayanan referensi dari tradisional ke digital digital gak?</div>
+                            </div>
+                        </div>
+                    `;
+                }
+                this.triggerToast('Room Dipindah', `Kamu memasuki ${roomName}`);
+            },
+
+            // SIMULASI KIRIM PESAN LIVE REALTIME DISCUSSION
+            sendLiveChatMessage() {
+                const input = document.getElementById('chatInputField');
+                const text = input.value.trim();
+                if (!text) return;
+
+                const chatContainer = document.getElementById('chatContainer');
+                const messageWrapper = document.createElement('div');
+                messageWrapper.className = 'msg-wrapper outgoing';
+                
+                const now = new Date();
+                const timeString = now.getHours().toString().padStart(2, '0') + '.' + now.getMinutes().toString().padStart(2, '0');
+
+                messageWrapper.innerHTML = `
+                    <div>
+                        <div class="msg-meta-info">Kamu <span>${timeString}</span></div>
+                        <div class="msg-bubble">${text}</div>
+                    </div>
+                `;
+                
+                chatContainer.appendChild(messageWrapper);
+                input.value = '';
+                chatContainer.scrollTop = chatContainer.scrollHeight; // Auto scroll ke bawah
+                
+                this.triggerToast('Pesan Terkirim', 'Diskusi diperbarui secara realtime.');
+            },
+
+            // SMART AI FILTER DATA GENERATOR
+            filterAI(type, btn) {
+                document.querySelectorAll('.filter-tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const grid = document.getElementById('recBooksGrid');
+                if (type === 'trending') {
+                    grid.innerHTML = `
+                        <div class="rec-card">
+                            <div class="rec-cover-frame" style="background: #dfe6e9;">
+                                <div class="ai-badge-reason"><i class="fa fa-fire"></i> Trending #1</div>
+                                <div style="width: 140px; height: 200px; background: linear-gradient(135deg, #0984e3, #74b9ff); border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between; padding: 15px; color: white;">
+                                    <h4 style="font-family: 'Playfair Display'; font-size: 1.1rem;">Cyber Culture</h4>
+                                </div>
+                            </div>
+                            <div class="rec-details">
+                                <div class="rec-meta-row">
+                                    <span class="rec-genre">Sosiologi Digital</span>
+                                    <span class="rec-rating"><i class="fa fa-star"></i> 5.0</span>
+                                </div>
+                                <h3>Cyber Culture & Y2K Aesthetics</h3>
+                                <p class="author">Daren Styles</p>
+                                <div class="rec-reason-desc">Buku ini paling banyak disimpan oleh kelompok studi Digital Art Space minggu ini.</div>
+                                <div class="rec-action-row-footer"><button class="btn-premium">Read Preview</button></div>
+                            </div>
+                        </div>
+                    `;
+                } else if (type === 'gems') {
+                    grid.innerHTML = `
+                        <div class="rec-card">
+                            <div class="rec-cover-frame" style="background: #ffeaa7;">
+                                <div class="ai-badge-reason"><i class="fa fa-gem"></i> Hidden Gem</div>
+                                <div style="width: 140px; height: 200px; background: linear-gradient(135deg, #2d3436, #636e72); border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between; padding: 15px; color: white;">
+                                    <h4 style="font-family: 'Playfair Display'; font-size: 1rem;">Human Resource in Library</h4>
+                                </div>
+                            </div>
+                            <div class="rec-details">
+                                <div class="rec-meta-row">
+                                    <span class="rec-genre">Manajemen</span>
+                                    <span class="rec-rating"><i class="fa fa-star"></i> 4.7</span>
+                                </div>
+                                <h3>Human Resource Dynamics</h3>
+                                <p class="author">Prof. Raymond</p>
+                                <div class="rec-reason-desc">Rating sangat tinggi dari para pustakawan senior meskipun jarang terekspos.</div>
+                                <div class="rec-action-row-footer"><button class="btn-premium">Read Preview</button></div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // Balikkan ke default histori
+                    grid.innerHTML = `
+                        <div class="rec-card">
+                            <div class="rec-cover-frame">
+                                <div class="ai-badge-reason"><i class="fa fa-brain"></i> AI Match 98%</div>
+                                <div style="width: 140px; height: 200px; background: linear-gradient(135deg, #6c5ce7, #a29bfe); border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between; padding: 15px; color: white;">
+                                    <h4 style="font-family: 'Playfair Display'; font-size: 1.1rem;">Reference Services</h4>
+                                </div>
+                            </div>
+                            <div class="rec-details">
+                                <div class="rec-meta-row">
+                                    <span class="rec-genre">Sains Informasi</span>
+                                    <span class="rec-rating"><i class="fa fa-star"></i> 4.9</span>
+                                </div>
+                                <h3>The Evolution of Reference Services</h3>
+                                <p class="author">Dr. Laura Vance</p>
+                                <div class="rec-reason-desc">Direkomendasikan karena kamu membaca komparasi library tradisional & digital.</div>
+                                <div class="rec-action-row-footer"><button class="btn-premium">Read Preview</button></div>
+                            </div>
+                        </div>
+                    `;
+                }
+                this.triggerToast('AI Filter Aktif', 'Kurasi data diperbarui cerdas.');
+            },
+
+            // PUBLISH SOCIAL MEDIA POST
+            publishSocialPost() {
+                const textHTML = document.getElementById('postInputArea');
+                const content = textHTML.value.trim();
+                if(!content) return;
+
+                const container = document.getElementById('socialFeedContainer');
+                const card = document.createElement('div');
+                card.className = 'social-post-card';
+                card.innerHTML = `
+                    <div class="post-author-row">
+                        <div class="post-author-left">
+                            <img class="preview-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="avatar">
+                            <div class="author-name-meta">
+                                <h4>Alia Desti <span class="badge-achievement-user">Top Reviewer</span></h4>
+                                <span>Baru saja via LICH Web Space</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-main-content">
+                        <p>${content}</p>
+                    </div>
+                    <div class="post-interaction-bar">
+                        <div class="interact-action-btn" onclick="this.classList.toggle('liked')"><i class="fa-regular fa-heart"></i> Like (0)</div>
+                        <div class="interact-action-btn"><i class="fa-regular fa-comment"></i> Comment (0)</div>
+                        <div class="interact-action-btn" onclick="this.classList.toggle('bookmarked')"><i class="fa-regular fa-bookmark"></i> Save</div>
+                    </div>
+                `;
+                container.prepend(card);
+                textHTML.value = '';
+                this.triggerToast('Postingan Diterbitkan', 'Konten berhasil dibagikan ke social feed.');
+            },
+
+            // READING MATCH ENGINE SEARCH SIMULATOR
+            findStudyPartner() {
+                this.triggerToast('AI Scanning', 'Mencari partner membaca yang paling cocok...');
+                setTimeout(() => {
+                    this.triggerToast('Match Found! 📊', 'Kevien Sanjaya (94% Match) memiliki kesamaan hobi riset arsip digital denganmu.');
+                }, 1500);
+            }
+        };
+
+        // RUN INIT
+        window.onload = () => app.init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LICHT Library - OPAC Catalog</title>
+    <link rel="stylesheet" href="css-opac.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="bg-circle"></div>
+    <div class="bg-circle-2"></div>
+
+    <div class="glass-container">
+        <header class="main-header">
+            <div class="logo">
+                <img src="logo.png" alt="LICHT Library Logo" class="logo-img">
+                <h1 class="logo-text">
+                    <span class="text-licht">LICHT</span><span class="text-library">Library</span>
+                </h1>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="Profil.html">Profile</a></li>
+                    <li><a href="LAYANAN.html">layanan</a></li>
+                    <li class="dropdown"><a href="opac.html" class="active">Opac</a></li>
+                    <li><a href="Koleksi.html">Koleksi</a></li>
+                    <li><a href="panduan.html">Panduan</a></li>
+                    <li><a href="agenda.html">Agenda</a></li>
+                    <li><a href="berita.html">Berita</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <i class="fas fa-user-circle profile-icon"></i>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="opac-search">
+                <h1>Pencarian Katalog Terpadu</h1>
+                <p>Cari buku, jurnal, e-book, dan skripsi dalam satu tempat</p>
+                
+                <form action="hasilpencarian.html" method="GET" class="search-box-large">
+                    <i class="fas fa-search"></i>
+                    <input type="text" name="q" placeholder="Masukkan judul, penulis, atau keyword..." required>
+                    <button type="submit" class="btn-primary">Cari</button>
+                </form>
+            </section>
+
+            <section class="book-section">
+                <div class="section-header">
+                    <h3>Rekomendasi Koleksi Terbaru</h3>
+                </div>
+                
+                <div class="book-grid">
+                    <div class="book-item">
+                        <span class="badge book">Buku</span>
+                        <div class="book-placeholder">
+                            <img src="https://perpustakaan.imbos.sch.id/lib/minigalnano/createthumb.php?filename=images/docs/hujan.jpg.jpg&width=200" alt="Hujan">
+                        </div>
+                        <p>Hujan</p>
+                    </div>
+
+                    <div class="book-item">
+                        <span class="badge digital">Digital</span>
+                        <div class="book-placeholder">
+                            <img src="https://image.gramedia.net/rs:fit:0:0/plain/https://cdn.gramedia.com/uploads/picture_meta/2023/8/6/bxqnqtge7fycg3qkbshg5k.png" alt="Namaku Alam">
+                        </div>
+                        <p>Namaku Alam</p>
+                    </div>
+
+                    <div class="book-item">
+                        <span class="badge book">Buku</span>
+                        <div class="book-placeholder">
+                            <img src="https://image.gramedia.net/rs:fit:0:0/plain/https://cdn.gramedia.com/uploads/items/Hello_Cello.jpg" alt="Hello Cello">
+                        </div>
+                        <p>Hello Cello</p>
+                    </div>
+
+                    <div class="book-item">
+                        <span class="badge digital">Digital</span>
+                        <div class="book-placeholder">
+                            <img src="https://cdn.gramedia.com/uploads/picture_meta/2024/1/20/qvjtc65vbzmexfegzrgs7u.jpg" alt="Psychology of Money">
+                        </div>
+                        <p>Psychology of Money</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

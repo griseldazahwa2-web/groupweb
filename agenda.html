@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda LICHT Library</title>
+    <style>
+        :root {
+            --primary-blue: #003399; 
+            --light-bg: #eef2f7;    
+            --card-white: #ffffff;
+            --accent-orange: #ff8c00; 
+            --text-dark: #333333;
+            --text-muted: #666666;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            
+            /* Background Interaktif bawaan */
+            background: linear-gradient(135deg, #9dc1e4 0%, #e6eef8 40%, #ffeacc 100%);
+            background-size: 300% 300%;
+            animation: gradientMove 15s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+            mix-blend-mode: multiply;
+            filter: blur(60px);
+            opacity: 0.4;
+            animation: floatShapes 20s infinite alternate ease-in-out;
+        }
+
+        body::before {
+            width: 400px;
+            height: 400px;
+            background: rgba(0, 51, 153, 0.15);
+            top: -100px;
+            left: -100px;
+        }
+
+        body::after {
+            width: 350px;
+            height: 350px;
+            background: rgba(255, 140, 0, 0.1);
+            bottom: -50px;
+            right: -50px;
+            animation-delay: -5s;
+        }
+
+        @keyframes floatShapes {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, 60px) scale(1.1); }
+            100% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* ==========================================================================
+           DIUBAH: Container Utama Berubah Menjadi Efek Kaca Transparan Panjang
+           ========================================================================== */
+        .container {
+            width: 90%;
+            max-width: 1500px;
+            
+            /* Mengubah warna putih padat menjadi putih kaca transparan murni */
+            background: rgba(255, 255, 255, 0.075); 
+            
+            /* Efek blur kaca buram halus di latar belakang container */
+            backdrop-filter: blur(25px); 
+            -webkit-backdrop-filter: blur(25px);
+            
+            /* Garis kilauan tipis semi transparan di sekeliling wadah kaca */
+            border: 1px solid rgba(255, 255, 255, 0.081);
+            
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 30, 100, 0.08);
+            z-index: 1;
+        }
+
+        /* HEADER & LOGO BARU */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3); /* Menyesuaikan garis pembatas kaca */
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* ==========================================================================
+           BAGIAN YANG DIPERBAIKI AGAR SAMA PERSIS SEPERTI GAMBAR CONTOH
+           ========================================================================== */
+        .logo { 
+            display: flex;
+            align-items: center;
+            gap: 15px; /* Jarak antara gambar logo dan teks */
+            font-family: 'Arial Black', sans-serif; /* Font tebal bawaan sistem agar mirip gambar */
+            font-size: 38px; /* Memperbesar teks LICHT sesuai skala gambar */
+            font-weight: 900; 
+            color: #003399; /* Warna biru gelap pekat */
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+        
+        .logo span { 
+            font-family: 'Segoe UI', Tahoma, sans-serif; /* Font Library kembali normal */
+            font-size: 24px; /* Ukuran Library lebih kecil daripada LICHT */
+            font-weight: 500; 
+            color: #555555; /* Warna abu-abu gelap sesuai gambar */
+            margin-left: -5px; /* Merapatkan sedikit jarak kata ke LICHT */
+            align-self: flex-end; /* Membuat Library sejajar di bagian bawah teks LICHT */
+            padding-bottom: 2px;
+        }
+
+        /* Kunci Ukuran Frame Logo Bulat 75px agar tidak berubah / gepeng */
+        .logo-img {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%; /* Membuat bingkai bulat sempurna */
+            object-fit: cover;  /* Memotong gambar otomatis secara proporsional jika diganti */
+            border: 2px solid rgba(255, 255, 255, 0.6); /* Efek border kaca tipis */
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;     /* Mencegah gambar mengkeret/menyusut di layar kecil */
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin-left: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        h2 { color: var(--text-dark); margin-bottom: 30px; font-size: 24px; font-weight: bold; }
+
+        /* LIST AGENDA */
+        .agenda-list { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); 
+            gap: 25px; 
+        }
+
+        /* KARTU AGENDA */
+        .agenda-card {
+            display: block; 
+            height: 240px;  
+            background: #eee;
+            border-radius: 20px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        /* Efek saat Kartu Didekati (Hover) */
+        .agenda-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Wrapper gambar memenuhi seluruh area kartu */
+        .img-wrapper {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            clip-path: none; 
+        }
+
+        .book-thumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .agenda-card:hover .book-thumb {
+            transform: scale(1.05);
+        }
+
+        /* Area Teks Kaca di Atas Kartu Gambar */
+        .info-area {
+            position: absolute;
+            bottom: 55px;
+            left: 55px;
+            right: 55px;
+            z-index: 2;
+            
+            background: rgba(255, 255, 255, 0.75); 
+            backdrop-filter: blur(12px); 
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            
+            padding: 15px 20px; 
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        /* Tag Kategori */
+        .tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 3;
+            font-size: 11px;
+            font-weight: bold;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .title { 
+            font-size: 16px; 
+            font-weight: 700; 
+            color: #111111;
+            line-height: 1.3;
+        }
+
+        .date-info { 
+            font-size: 12px; 
+            color: #444444; 
+            margin-top: 6px; 
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+        }
+
+        /* MODAL DETAIL */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(6px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 24px;
+            padding: 35px;
+            position: relative;
+            animation: slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        @keyframes slideIn { 
+            from { opacity: 0; transform: translateY(30px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: #999; transition: 0.2s; }
+        .close-btn:hover { color: #333; transform: rotate(90deg); }
+        .modal-desc { line-height: 1.6; color: var(--text-muted); margin: 20px 0; font-size: 15px; }
+        .meta-detail { background: #f8faff7c; padding: 15px 20px; border-radius: 14px; font-size: 14px; color: var(--text-dark); border-left: 4px solid var(--primary-blue); }
+        
+        /* RESPONSIVITAS */
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; }
+            nav { justify-content: center; margin-top: 10px; }
+            nav a { margin: 5px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="Logo LICHT" class="logo-img">
+            LICHT<span>Library</span>
+        </div>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="Profil.html">Profil</a>
+            <a href="LAYANAN.html">Layanan</a>
+            <a href="opac.html">Opac</a>
+            <a href="Koleksi.html">Koleksi</a>
+            <a href="panduan.html">Panduan</a>
+            <a href="agenda.html" style="color: var(--primary-blue); font-weight: bold;">Agenda</a>
+            <a href="berita.html">Berita</a>
+        </nav>
+    </header>
+
+    <h2>AGENDA KEGIATAN</h2>
+
+    <div class="agenda-list" id="agendaList"></div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<script>
+    const agendas = [
+        {
+            title: "Belajar Bahasa Isyarat Bersama",
+            category: "Highlight - Sudah Terlaksana",
+            color: "#ff8c00",
+            date: "13 April 2026",
+            img: "https://web.bpbd.jatimprov.go.id/wp-content/uploads/2025/09/WhatsApp-Image-2025-09-23-at-10.51.03.jpeg",
+            desc: "Kegiatan inklusif untuk mempelajari dasar bahasa isyarat agar komunikasi di perpustakaan lebih merata bagi semua kalangan yang berada di perpustakaan khususnya.",
+            loc: "Aula Utama LICHT",
+            time: "09:00 - 12:00 WIB",
+            fee: "Free"
+        },
+        {
+            title: "Bedah Buku: Literasi Digital",
+            category: "Edukasi",
+            color: "#27ae60",
+            date: "22 Mei 2026",
+            img: "https://keker.fajar.co.id/wp-content/uploads/2025/02/buku-novel.jpg",
+            desc: "Diskusi untuk lebih mengetahui mengenai bagaimana cara memilah informasi di internet agar terhindar dari hoax menggunakan sumber data resmi perpustakaan.",
+            loc: "Ruang Diskusi 1",
+            time: "14:00 - 16:00 WIB",
+            fee: "Free"
+        },
+        {
+            title: "Workshop Fotografi Katalog",
+            category: "Kreatif",
+            color: "#8e44ad",
+            date: "5 Juni 2026",
+            img: "https://images.unsplash.com/photo-1670227509253-a340491a6fe7?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+            desc: "Belajar cara memotret objek atau buku dengan teknik pencahayaan sederhana untuk konten media sosial.",
+            loc: "Studio Kreatif",
+            time: "10:00 - 15:00 WIB",
+            fee: "Free"
+        },
+        {
+            title: "Lomba Baca Puisi Nasional",
+            category: "Seni",
+            color: "#e74c3c",
+            date: "26 Juni 2026",
+            img: "https://flpjatim.id/wp-content/uploads/2022/04/119c0747036761532327baa17867d7fe.jpg",
+            desc: "Ajang apresiasi sastra untuk umum guna merayakan bulan bahasa dan literasi.",
+            loc: "Panggung Terbuka",
+            time: "08:30 - Selesai",
+            fee:  "Free"
+        }
+    ];
+
+    const list = document.getElementById('agendaList');
+
+    // Render kartu agenda tetap menggunakan struktur bawaan asli
+    agendas.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'agenda-card';
+        card.onclick = () => openModal(item); 
+        card.innerHTML = `
+            <div class="img-wrapper">
+                <img src="${item.img}" class="book-thumb" alt="${item.title}">
+            </div>
+            <span class="tag" style="background:${item.color}">${item.category}</span>
+            <div class="info-area">
+                <div class="title">${item.title}</div>
+                <div class="date-info">📅 ${item.date}</div>
+            </div>
+        `;
+        list.appendChild(card);
+    });
+
+    function openModal(data) {
+        document.getElementById('modalContent').innerHTML = `
+            <span class="tag" style="position:static; display:inline-block; margin-bottom:12px; background:${data.color}">${data.category}</span>
+            <h3 style="color:var(--primary-blue); margin: 5px 0 15px 0; font-size:22px;">${data.title}</h3>
+            <p class="modal-desc">${data.desc}</p>
+            <div class="meta-detail">
+                <div><strong>📍 Lokasi:</strong> ${data.loc}</div>
+                <div style="margin-top:8px;"><strong>🕒 Waktu:</strong> ${data.time}</div>
+                <div style="margin-top:8px;"><strong>🎟️ Biaya:</strong> ${data.fee}</div>
+            </div>
+        `;
+        document.getElementById('overlay').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('overlay').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>

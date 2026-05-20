@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Library - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="bg-circle"></div>
+    <div class="bg-circle-2"></div>
+
+    <div class="glass-container">
+        <header class="main-header">
+            <div class="logo-wrapper">
+                <div class="logo-icon-wrapper">
+                    <img src="Logo.png" alt="Licht Library Logo" class="logo-icon">
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">LICHT</span><span class="logo-sub">Library</span>
+                </div>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html" class="active">Beranda</a></li>
+                    <li class="dropdown"><a href="Profil.html">Profil</a></li>
+                    <li class="dropdown"><a href="Layanan.html">Layanan</a></li>
+                    <li><a href="OPAC.html">Opac</a></li>
+                    <li><a href="Koleksi.html">Koleksi</a></li>
+                    <li><a href="Panduan.html">Panduan</a></li>
+                    <li><a href="Agenda.html">Agenda</a></li>
+                    <li><a href="Berita.html">Berita</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <form class="search-form" action="hasilpencarian.html" method="GET">
+                    <input type="text" placeholder="Cari koleksi..." name="q" id="search-input">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </form>
+                <i class="fas fa-user-circle profile-icon" title="Profile"></i>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="hero">
+                <div class="hero-card">
+                    <div class="hero-info">
+                        <span class="tag">Kegiatan Terbaru</span>
+                        <h1>Belajar Bahasa Isyarat Bersama</h1>
+                        <p>Bicara tanpa suara, Berbagi melalui rasa</p>
+                        <div class="hero-button-wrapper">
+                            <a href="artikel2.html" class="btn-primary">Baca Selengkapnya</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="info-section">
+                <div class="about-library">
+                    <h2>Tentang Kami</h2>
+                    <p>Di era digital ini, hambatan fisik tidak boleh menjadi penghalang untuk belajar. Licht Library menjembatani kesenjangan akses bacaan dengan menyediakan ribuan koleksi buku digital, jurnal, dan materi edukatif yang dapat diakses secara gratis dan mudah hanya melalui perangkat smartphone atau komputer.</p>
+                    <h> Licht Library memiliki slogan "Dari Scrolling Jadi Glowing.</h>
+                <p>
+                    <h class="address-info">
+                        <i class="fas fa-location-dot"></i> 
+                        <strong>Alamat:</strong> Jl. Jurang Belimbing, Tembalang, Semarang, Jawa Tengah
+                    </h>
+                </p>
+                </div>
+                
+                <div class="maps-box">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.62002340571!2d110.4357771!3d-7.0538605!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708c1995874403%3A0x7d0107293a745778!2sJl.%20Jurang%20Blimbing%2C%20Tembalang%2C%20Kec.%20Tembalang%2C%20Kota%20Semarang%2C%20Jawa%20Tengah!5e0!3m2!1sid!2sid!4v1715660000000!5m2!1sid!2sid" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </section>
+
+            <section class="book-section">
+                <h3>Buku Terpopuler</h3>
+                <div class="book-grid">
+                    <div class="book-item">
+                        <div class="book-placeholder">
+                            <img src="https://perpustakaan.imbos.sch.id/lib/minigalnano/createthumb.php?filename=images/docs/hujan.jpg.jpg&width=200" alt="Sampul Buku Hujan">
+                        </div>
+                        <p>Hujan</p>
+                    </div>
+                    <div class="book-item">
+                        <div class="book-placeholder">
+                            <img src="https://image.gramedia.net/rs:fit:0:0/plain/https://cdn.gramedia.com/uploads/picture_meta/2023/8/6/bxqnqtge7fycg3qkbshg5k.png">
+                        </div>
+                        <p>Namaku Alam</p>
+                    </div>
+                    <div class="book-item">
+                        <div class="book-placeholder">
+                            <img src="https://image.gramedia.net/rs:fit:0:0/plain/https://cdn.gramedia.com/uploads/items/Hello_Cello.jpg" alt="Sampul Hello Cello">
+                        </div>
+                        <p>Hello cello</p>
+                    </div>
+                    <div class="book-item">
+                        <div class="book-placeholder">
+                            <img src="https://cdn.gramedia.com/uploads/picture_meta/2024/1/20/qvjtc65vbzmexfegzrgs7u.jpg" alt="Sampul Psikologi of Money">
+                        </div>
+                        <p>Psikologi of Money</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="news-events-section">
+                <div class="events-container">
+                    <h3><i class="fas fa-calendar-alt"></i> Agenda Acara</h3>
+                    <div class="event-card">
+                        <div class="event-date">
+                            <span class="day">05</span>
+                            <span class="month">Mei</span>
+                        </div>
+                        <div class="event-info">
+                            <h4>Workshop Fotografi Katalog</h4>
+                            <p><i class="fas fa-clock"></i> 10:00 - Selesai</p>
+                            <p><i class="fas fa-location-dot"></i> Ruang Diskusi</p>
+                        </div>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-date">
+                            <span class="day">22</span>
+                            <span class="month">Mei</span>
+                        </div>
+                        <div class="event-info">
+                            <h4>Bedah Buku Alam</h4>
+                            <p><i class="fas fa-video"></i> Zoom Meeting</p>
+                        </div>
+                    </div>
+                    <a href="agenda.html" class="view-all-link">Lihat Semua Agenda →</a>
+                </div>
+
+                <div class="news-container">
+                    <h3><i class="fas fa-newspaper"></i> Berita Terbaru</h3>
+                    <div class="news-item">
+                        <div class="news-img">
+                            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=200" alt="News">
+                        </div>
+                        <div class="news-text">
+                            <span class="news-date">12 Mei 2026</span>
+                            <h4>Koleksi E-Book Baru</h4>
+                            <p>Penambahan 500+ judul buku kategori teknologi.</p>
+                        </div>
+                    </div>
+                    <div class="news-item">
+                        <div class="news-img">
+                            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=200" alt="News">
+                        </div>
+                        <div class="news-text">
+                            <span class="news-date">10 Maret 2026</span>
+                            <h4>Bedah Buku</h4>
+                            <p>kegiatan Bedah Buku dengan penulis ternama</p>
+                        </div>
+                    </div>
+                    <a href="berita.html" class="view-all-link">Baca Berita Lainnya →</a>
+                </div>
+            </section>
+
+            <footer class="site-footer">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h4>Read with us</h4>
+                        <ul>
+                            <li><a href="#">Books</a></li>
+                            <li><a href="#">eBooks</a></li>
+                            <li><a href="#">Magazines</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Learn with us</h4>
+                        <ul>
+                            <li><a href="#">eLearning Resources</a></li>
+                            <li><a href="#">Learning Communities</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Hubungi Kami</h4>
+                        <div class="social-links">
+                            <a href="mailto:lichtlibrary@gmail.com" title="Kirim Email"><i class="fas fa-envelope"></i></a>
+                            <a href="https://wa.me/6285704834890" target="_blank" title="WhatsApp Kami"><i class="fab fa-whatsapp"></i></a>
+                            <a href="https://www.instagram.com/lichtlibrary" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://x.com/lichtlibrary" target="_blank" title="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+</body>
+</html>

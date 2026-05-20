@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Pencarian - LICHT Library</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #f1f5f9 100%);
+            --primary-blue: #1e3a8a;
+            --accent-blue: #3b82f6;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+        }
+
+        .bg-circle, .bg-circle-2 {
+            position: fixed; width: 400px; height: 400px;
+            background: rgba(59, 130, 246, 0.1); filter: blur(100px);
+            z-index: -1; border-radius: 50%;
+        }
+        .bg-circle { top: -100px; left: -100px; }
+        .bg-circle-2 { bottom: -100px; right: -100px; }
+
+        .glass-container {
+            background: var(--glass-bg); backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            margin: 20px auto; max-width: 1200px; min-height: 90vh;
+            border-radius: 30px; padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+        }
+
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary-blue); text-decoration: none; }
+        .logo span { font-weight: 300; }
+
+        .book-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px;
+        }
+
+        .book-item {
+            background: white; padding: 20px; border-radius: 20px;
+            transition: 0.3s; border: 1px solid #f1f5f9;
+            text-align: center; display: flex; flex-direction: column;
+        }
+
+        .book-item:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+
+        .book-placeholder img {
+            width: 100%; height: 280px; object-fit: cover;
+            border-radius: 12px; margin-bottom: 15px;
+        }
+
+        .category-tag {
+            font-size: 0.7rem; color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.1); padding: 4px 12px;
+            border-radius: 20px; align-self: center; margin-bottom: 10px; font-weight: 600;
+        }
+
+        .btn-read-link {
+            display: inline-block; margin-top: 15px; padding: 8px 15px;
+            background: var(--primary-blue); color: white;
+            text-decoration: none; border-radius: 10px; font-size: 0.85rem;
+        }
+
+        .book-title { font-weight: 700; margin: 5px 0; font-size: 1rem; }
+        .book-author { color: var(--text-muted); font-size: 0.85rem; }
+        .no-result { grid-column: 1 / -1; text-align: center; padding: 80px 0; }
+        .back-btn { text-decoration: none; color: var(--primary-blue); font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-circle"></div>
+    <div class="bg-circle-2"></div>
+
+    <div class="glass-container">
+        <header>
+            <!-- Memastikan tautan kembali ke index.html -->
+            <a href="index.html" class="logo">LICHT<span>Library</span></a>
+            <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Kembali</a>
+        </header>
+
+        <main>
+            <div class="search-info">
+                <h2>Hasil Pencarian untuk: <span id="search-keyword" style="color:var(--accent-blue)">"..."</span></h2>
+            </div>
+            <div class="book-grid" id="search-results-container"></div>
+        </main>
+    </div>
+
+<script>
+    const databaseKoleksi = [
+        // --- Koleksi Buku Awal ---
+        { judul: "Hujan", penulis: "Tere Liye", img: "https://perpustakaan.imbos.sch.id/lib/minigalnano/createthumb.php?filename=images/docs/hujan.jpg.jpg&width=200", kategori: "Buku Fisik", link: "#" },
+        { judul: "Namaku Alam", penulis: "Leila S. Chudori", img: "https://image.gramedia.net/rs:fit:0:0/plain/https://cdn.gramedia.com/uploads/picture_meta/2023/8/6/bxqnqtge7fycg3qkbshg5k.png", kategori: "Buku Fisik", link: "#" },
+        { judul: "Hello Cello", penulis: "Nadia Ristivani", img: "https://image.gramedia.net/rs:fit:0:0/plain/https://cdn.gramedia.com/uploads/items/Hello_Cello.jpg", kategori: "Buku Fisik", link: "#" },
+        { judul: "Psychology of Money", penulis: "Morgan Housel", img: "https://cdn.gramedia.com/uploads/picture_meta/2024/1/20/qvjtc65vbzmexfegzrgs7u.jpg", kategori: "E-Digital", link: "#" },
+
+        // --- Koleksi Licht Library Baru ---
+        { judul: "Home Sweet Loan", penulis: "Almira Bastari", img: "https://cdn.gramedia.com/uploads/items/Home_Sweet_Loan_cov.jpg", kategori: "Buku Fisik", link: "https://www.goodreads.com/book/show/60129536-home-sweet-loan" },
+        { judul: "Atomic Habits", penulis: "James Clear", img: "https://cdn.gramedia.com/uploads/items/9786020633176_.Atomic_Habit.jpg", kategori: "Buku Fisik", link: "https://books.google.co.id/books?id=1bm0DwAAQBAJ" },
+        { judul: "Kita Pergi Hari Ini", penulis: "Ziggy Zezsyazeoviennazabrizkie", img: "https://www.gramedia.com/blog/content/images/2022/06/Kita-Pergi-Hari-Ini.jpg", kategori: "Buku Fisik", link: "https://www.scribd.com/document/685589389/Dokumen-1" },
+        { judul: "Steal Like an Artist", penulis: "Austin Kleon", img: "https://image.gramedia.net/rs:fit:0:0/plain/https://cdn.gramedia.com/uploads/picture_meta/2023/9/29/d4wobkgtm3usxxiyy4mdka.jpg", kategori: "Buku Fisik", link: "https://www.scribd.com/document/701046819/Steal-Like-an-Artist" },
+        { judul: "Cantik Itu Luka", penulis: "Eka Kurniawan", img: "https://cdn.gramedia.com/uploads/items/9786020366517_Cantik-Itu-Luka-Hard-Cover---Limited-Edition.jpg", kategori: "Buku Fisik", link: "https://online.fliphtml5.com/tuoym/svam/" },
+        { judul: "Nanti Kita Cerita tentang Hari Ini", penulis: "Marchella FP", img: "https://upload.wikimedia.org/wikipedia/id/e/ec/Nkcthi_sampul_buku.jpeg", kategori: "Buku Fisik", link: "https://www.scribd.com/document/441532576/RBE-Marchella-Fp" },
+        { judul: "Tentang Kamu", penulis: "Tere Liye", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxp3qcKqffifWIbMPLeucBJhY1oTgxPnCArw&s", kategori: "Buku Fisik", link: "https://www.scribd.com/document/823661331/Tere-Liye-Tentang-Kamu" },
+        { judul: "Hello Habits", penulis: "Fumio Sasaki", img: "https://cdn.gramedia.com/uploads/items/9786020654164_HELLO_HABITS_C_1_4-1.jpg", kategori: "Buku Fisik", link: "https://hibooklover.wordpress.com/2021/07/30/review-buku-hello-habits/" },
+        { judul: "Segala-galanya Ambyar", penulis: "Mark Manson", img: "https://cdn.gramedia.com/uploads/items/9786020522838_bExJO9f.jpg", kategori: "Buku Fisik", link: "https://medium.com/booknotations/berdamai-dengan-ketidakbermaknaan" },
+        { judul: "Ikigai", penulis: "Héctor García", img: "https://pembangunansosial.fisipol.ugm.ac.id/wp-content/uploads/sites/61/2021/12/ikigai.jpg", kategori: "Buku Fisik", link: "https://dn790007.ca.archive.org/0/items/ikigai-the-japanese-secret" },
+        { judul: "Almond", penulis: "Sohn Won-pyung", img: "https://cdn.gramedia.com/uploads/items/9786020519807_FIX_Binder_Co.jpg", kategori: "Buku Fisik", link: "https://www.scribd.com/document/617958254/Sohn-Won-Pyung-Almond" },
+
+        // --- TAMBAHAN KOLEKSI (Jurnal & Skripsi) ---
+        { 
+            judul: "Instructional Design Innovation in Distance Learning", 
+            penulis: "Endra Murti Sagoro, dkk", 
+            img: "https://img.icons8.com/color/512/journal.png", 
+            kategori: "Jurnal", 
+            link: "https://journal.uny.ac.id/index.php/cp/article/view/81356/23850" 
+        },
+        { 
+            judul: "Analisis Determinan Kualitas Lingkungan Hidup di Indonesia", 
+            penulis: "Malikul Mulk Massora", 
+            img: "https://img.icons8.com/color/512/graduation-cap.png", 
+            kategori: "Skripsi", 
+            link: "https://repository.unhas.ac.id/27971/1/A011181301_skripsi_14-07-2023%20bab%20I-II.pdf" 
+        },
+        { 
+            judul: "Teruslah Bodoh Jangan Pintar", 
+            penulis: "Tere Liye", 
+            img: "https://www.gramedia.com/blog/content/images/2024/03/Teruslah-Bodoh-Jangan-Pintar.jpg", 
+            kategori: "E-Digital", 
+            link: "https://ebooks.gramedia.com" 
+        },
+        { 
+            judul: "Convicting Peaceful Protesters: Proportionality's Proper Place", 
+            penulis: "Richard Martin", 
+            img: "https://img.icons8.com/color/512/law.png", 
+            kategori: "Jurnal", 
+            link: "https://academic.oup.com/ojls/article/44/1/1/7222474" 
+        },
+        { 
+          judul: "Pemanfaatan Sistem Otomasi Perpustakaan INLISLite (Integrated Library System) Versi 3 Dalam Menunjang Kegiatan Pengolahan Bahan Pustaka Buku Cetak (Studi Pada Perpustakaan Universitas Brawijaya)",
+          penulis: "Baiq Azizah, Nurvindasari",
+          img: "https://img.icons8.com/color/512/graduation-cap.png",
+          kategori: "Skripsi",
+          link: "https://repository.ub.ac.id/id/eprint/162177/"
+        }
+    ];
+
+    // --- LOGIKA PENCARIAN ---
+    const urlParams = new URLSearchParams(window.location.search);
+    const query = urlParams.get('q')?.toLowerCase() || "";
+    const keywordElement = document.getElementById('search-keyword');
+    if(keywordElement) keywordElement.innerText = `"${query}"`;
+
+    const container = document.getElementById('search-results-container');
+    
+    const hasilFilter = databaseKoleksi.filter(item => 
+        item.judul.toLowerCase().includes(query) || 
+        item.penulis.toLowerCase().includes(query) ||
+        item.kategori.toLowerCase().includes(query)
+    );
+
+    if (container) {
+        if (hasilFilter.length > 0) {
+            let htmlContent = "";
+            hasilFilter.forEach(item => {
+                const showButton = (item.kategori === "Jurnal" || item.kategori === "Skripsi") 
+                    ? `<a href="${item.link}" target="_blank" class="btn-read-link">Lihat Detail</a>` 
+                    : "";
+
+                htmlContent += `
+                    <div class="book-item">
+                        <div class="book-placeholder"><img src="${item.img}" alt="${item.judul}"></div>
+                        <span class="category-tag">${item.kategori}</span>
+                        <div class="book-title">${item.judul}</div>
+                        <div class="book-author">Oleh: ${item.penulis}</div>
+                        ${showButton}
+                    </div>`;
+            });
+            container.innerHTML = htmlContent;
+        } else {
+            container.innerHTML = `<div class="no-result"><h3>Koleksi tidak ditemukan</h3></div>`;
+        }
+    }
+</script>
+</body>
+</html>

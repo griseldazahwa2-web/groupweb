@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semua Koleksi Buku - Licht Library</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: #0f3ea9;
+      --primary-light: #eef2ff;
+      --text-main: #1e293b;
+      --text-sub: #64748b;
+      --glass: rgba(255, 255, 255, 0.7);
+      --border: rgba(255, 255, 255, 0.5);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body {
+      background: #f8fafc;
+      background-image: radial-gradient(at 0% 0%, rgba(15, 62, 169, 0.05) 0px, transparent 50%), 
+                        radial-gradient(at 100% 100%, rgba(79, 140, 255, 0.05) 0px, transparent 50%);
+      color: var(--text-main);
+      padding: 30px;
+    }
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 30px;
+    }
+    .sidebar {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px;
+      height: calc(100vh - 60px);
+      position: sticky;
+      top: 30px;
+    }
+    .brand { font-weight: 800; font-size: 1.2rem; color: var(--primary); margin-bottom: 40px; display: flex; align-items: center; gap: 10px; }
+    .btn-kembali { text-decoration: none; color: var(--primary); display: flex; align-items: center; }
+    .nav-menu { list-style: none; }
+    .nav-item { padding: 12px 15px; border-radius: 12px; margin-bottom: 8px; cursor: pointer; color: var(--text-sub); transition: 0.3s; display: flex; align-items: center; gap: 12px; font-weight: 500; text-decoration: none; }
+    .nav-item:hover, .nav-item.active { background: var(--primary); color: white; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; background: var(--glass); backdrop-filter: blur(20px); padding: 15px 25px; border-radius: 20px; border: 1px solid var(--border); }
+    .search-wrapper { background: #f1f5f9; padding: 10px 20px; border-radius: 15px; display: flex; align-items: center; width: 400px; }
+    .search-wrapper input { border: none; background: transparent; outline: none; padding-left: 10px; width: 100%; font-size: 0.9rem; }
+    .content-title { margin-bottom: 25px; }
+    .content-title h2 { font-size: 1.8rem; font-weight: 700; }
+    .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 25px; }
+    .book-card { background: white; border-radius: 20px; padding: 15px; border: 1px solid #edf2f7; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .book-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05); }
+    .cover-wrapper { position: relative; width: 100%; height: 250px; border-radius: 15px; overflow: hidden; margin-bottom: 15px; }
+    .cover-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+    .status-badge { position: absolute; top: 10px; right: 10px; padding: 5px 10px; border-radius: 8px; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; background: rgba(255, 255, 255, 0.9); }
+    .available { color: #10b981; }
+    .book-info h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 5px; color: var(--text-main); }
+    .book-info p { font-size: 0.8rem; color: var(--text-sub); margin-bottom: 15px; }
+    .btn-read { display: block; width: 100%; text-align: center; padding: 10px; background: var(--primary-light); color: var(--primary); text-decoration: none; border-radius: 10px; font-size: 0.85rem; font-weight: 600; transition: 0.3s; }
+    .btn-read:hover { background: var(--primary); color: white; }
+    @media (max-width: 900px) {
+      .app-container { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+    }
+    .top-bar {
+  /* ...isi CSS sebelumnya... */
+  position: sticky;
+  top: 0;
+  z-index: 10; /* supaya ada di atas konten lain jika overlap */
+}
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="Koleksi.html" class="btn-kembali">
+          <i class="fas fa-arrow-left" style="margin-right: 10px;"></i>
+          Kembali
+        </a>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item active" onclick="location.href='semua.html'"><i class="fa-solid fa-book"></i> Semua</li>
+        <li class="nav-item" onclick="location.href='disukai.html'"><i class="fa-solid fa-heart"></i> Disukai</li>
+        <li class="nav-item" onclick="location.href='tersimpan.html'"><i class="fa-solid fa-bookmark"></i> Tersimpan</li>
+        <li class="nav-item" onclick="location.href='riwayat.html'"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</li>
+      </ul>
+    </aside>
+
+    <main>
+      <header class="top-bar">
+  <div class="search-wrapper">
+    <i class="fa-solid fa-magnifying-glass" style="color: #94a3b8;"></i>
+    <input type="text" placeholder="Cari Koleksi Buku...">
+  </div>
+</header>
+      <section class="content-title">
+        <h2>Semua Koleksi Buku</h2>
+        <p style="color: var(--text-sub); font-size: 0.9rem;">Kumpulan seluruh buku favorit, tersimpan, dan riwayat di Licht Library.</p>
+      </section>
+      <div class="book-grid">
+        <!-- Buku Disukai -->
+        <div class="book-card">
+          <div class="cover-wrapper">
+            <div class="status-badge available">Tersedia</div>
+            <img src="https://cdn.gramedia.com/uploads/items/Home_Sweet_Loan_cov.jpg" alt="Cover Home Sweet Loan">
+          </div>
+          <div class="book-info">
+            <h3>Home Sweet Loan</h3>
+            <p>Oleh: Almira Bastari</p>
+            <a href="https://www.goodreads.com/book/show/60129536-home-sweet-loan" class="btn-read">Baca Sekarang</a>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="cover-wrapper">
+            <div class="status-badge available">Tersedia</div>
+            <img src="https://cdn.gramedia.com/uploads/items/9786020633176_.Atomic_Habit.jpg" alt="Cover Atomic Habits">
+          </div>
+          <div class="book-info">
+            <h3>Atomic Habits</h3>
+            <p>Oleh: James Clear</p>
+            <a href="https://books.google.co.id/books?id=1bm0DwAAQBAJ&printsec=copyright&hl=id#v=onepage&q&f=false" class="btn-read">Baca Sekarang</a>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="cover-wrapper">
+            <div class="status-badge available">Tersedia</div>
+            <img src="https://www.gramedia.com/blog/content/images/2022/06/Kita-Pergi-Hari-Ini.jpg" alt="Cover Kita Pergi Hari Ini">
+          </div>
+          <div class="book-info">
+            <h3>Kita Pergi Hari Ini</h3>
+            <p>Oleh: Ziggy Zezsyazeoviennazabrizkie</p>
+            <a href="https://www.scribd.com/document/685589389/Dokumen-1" class="btn-read">Baca Sekarang</a>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="cover-wrapper">
+            <div class="status-badge available">Tersedia</div>
+            <img src="https://image.gramedia.net/rs:fit:0:0/plain/https://cdn.gramedia.com/uploads/picture_meta/2023/9/29/d4wobkgtm3usxxiyy4mdka.jpg" alt="Cover Steal Like an Artist">
+          </div>
+          <div class="book-info">
+            <h3>Steal Like an Artist</h3>
+            <p>Oleh: Austin Kleon</p>
+            <a href="https://www.scribd.com/document/701046819/Steal-Like-an-Artist-Austin-Kleon" class="btn-read">Baca Sekarang</a>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="cover-wrapper">
+            <div class="status-badge available">Tersedia</div>
+            <img src="https://cdn.gramedia.com/uploads/items/9786020366517_Cantik-Itu-Luka-Hard-Cover---Limited-Edition.jpg" alt="Cover Cantik Itu Luka">
+          </div>
+          <div class="book-info">
+            <h3>Cantik Itu Luka</h3>
+            <p>Oleh: Eka Kurniawan</p>
+            <a href="https://online.fliphtml5.com/tuoym/svam/" class="btn-read">Baca Sekarang</a>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="cover-wrapper">
+            <div class="status-badge available">Tersedia</div>
+            <img src="https://upload.wikimedia.org/wikipedia/id/e/ec/Nkcthi_sampul_buku.jpeg" alt="Cover Nanti Kita Cerita tentang Hari Ini">
+          </div>
+          <div class="book-info">
+            <h3>Nanti Kita Cerita tentang Hari Ini</h3>
+            <p>Oleh: Marchella FP</p>
+            <a href="https://www.scribd.com/document/441532576/RBE-Marchella-Fp-Nanti-Kita-Cerita-Tentang-Hari-Ini-pdf" class="btn-read">Baca Sekarang</a>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="cover-wrapper">
+            <div class="status-badge available">Tersedia</div>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxp3qcKqffifWIbMPLeucBJhY1oTgxPnCArw&s" alt="Cover Tentang Kamu">
+          </div>
+          <div class="book-info">
+            <h3>Tentang Kamu</h3>
+            <p>Oleh: Tere Liye</p>
+            <a href="https://www.scribd.com/document/823661331/Tere-Liye-Tentang-Kamu" class="btn-read">Baca Sekarang</a>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="cover-wrapper">
+            <div class="status-badge available">Tersedia</div>
+            <img src="https://cdn.gramedia.com/uploads/items/9786020654164_HELLO_HABITS_C_1_4-1.jpg" alt="Cover Hello Habits">
+          </div>
+          <div class="book-info">
+            <h3>Hello Habits</h3>
+            <p>Oleh: Fumio Sasaki</p>
+            <a href="https://hibooklover.wordpress.com/2021/07/30/review-buku-hello-habits-karya-fumio-sasaki/" class="btn-read">Baca Sekarang</a>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="cover-wrapper">
+            <div class="status-badge available">Tersedia</div>
+            <img src="https://cdn.gramedia.com/uploads/items/9786020522838_bExJO9f.jpg" alt="Cover Segala-galanya Ambyar">
+          </div>
+          <div class="book-info">
+            <h3>Segala-galanya Ambyar</h3>
+            <p>Oleh: Mark Manson</p>
+            <a href="https://medium.com/booknotations/berdamai-dengan-ketidakbermaknaan-c6c195199a32" class="btn-read">Baca Sekarang</a>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="cover-wrapper">
+            <div class="status-badge available">Tersedia</div>
+            <img src="https://pembangunansosial.fisipol.ugm.ac.id/wp-content/uploads/sites/61/2021/12/ikigai.jpg" alt="Cover Ikigai">
+          </div>
+          <div class="book-info">
+            <h3>Ikigai</h3>
+            <p>Oleh: Héctor García</p>
+            <a href="https://dn790007.ca.archive.org/0/items/ikigai-the-japanese-secret-to-a-long-and-happy-life-pdfdrive.com/Ikigai%20_%20the%20Japanese%20secret%20to%20a%20long%20and%20happy%20life%20%28%20PDFDrive.com%20%29.pdf" class="btn-read">Baca Sekarang</a>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="cover-wrapper">
+            <div class="status-badge available">Tersedia</div>
+            <img src="https://cdn.gramedia.com/uploads/items/9786020519807_FIX_Binder_Co.jpg" alt="Cover Almond">
+          </div>
+          <div class="book-info">
+            <h3>Almond</h3>
+            <p>Oleh: Sohn Won-pyung</p>
+            <a href="https://www.scribd.com/document/617958254/Sohn-Won-Pyung-Almond" class="btn-read">Baca Sekarang</a>
+          </div>
+        </div><!-- Tambah buku dari Tersimpan dan Riwayat di sini jika ada, struktur sama seperti di atas -->
+      </div>
+    </main>
+  </div>
+  <script>
+document.addEventListener("DOMContentLoaded", function() {
+  const searchInput = document.querySelector('.search-wrapper input');
+  const bookCards = document.querySelectorAll('.book-card');
+  
+  searchInput.addEventListener('input', function() {
+    const keyword = this.value.toLowerCase();
+
+    bookCards.forEach(function(card) {
+      const title = card.querySelector('h3').innerText.toLowerCase();
+      const author = card.querySelector('p').innerText.toLowerCase();
+
+      // Filter berdasarkan judul atau penulis
+      if (title.includes(keyword) || author.includes(keyword)) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

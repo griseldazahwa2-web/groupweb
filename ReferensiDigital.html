@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Premium Center - LICHLibrary</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary: #3b51a4;
+            --accent: #60a5fa;
+            --pink-love: #ff4d94;
+            --save-blue: #3b82f6;
+            --bg-academic: #f4f7fa;
+            --shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg-academic); color: #1e293b; overflow-x: hidden; }
+
+        /* TOAST NOTIF */
+        .toast { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: rgba(30, 41, 59, 0.95); color: white; padding: 14px 35px; border-radius: 50px; z-index: 10001; transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-weight: 600; box-shadow: var(--shadow); backdrop-filter: blur(10px); }
+        .toast.show { top: 30px; }
+
+        .container { max-width: 1300px; margin: 0 auto; padding: 40px; }
+
+        /* HEADER DESIGN */
+        .academic-header { text-align: center; margin-bottom: 50px; }
+        .academic-header h1 { font-size: 3rem; color: var(--primary); letter-spacing: -2px; margin-bottom: 10px; }
+
+        /* SMART SEARCH BOX */
+        .search-area { max-width: 850px; margin: 0 auto 15px; position: relative; z-index: 1000; }
+        .search-main { display: flex; background: white; padding: 12px; border-radius: 40px; box-shadow: 0 15px 50px rgba(0,0,0,0.05); border: 1px solid #f1f5f9; align-items: center; transition: 0.3s; }
+        .search-main input { flex: 1; border: none; padding: 12px 25px; outline: none; font-size: 1.1rem; color: #1e293b; }
+        .btn-search { background: var(--primary); color: white; border: none; width: 55px; height: 55px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        
+        .autocomplete-box { position: absolute; top: 105%; left: 20px; right: 20px; background: white; border-radius: 25px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); display: none; border: 1px solid #f1f5f9; z-index: 2000; }
+        .sug-item { padding: 15px 30px; cursor: pointer; display: flex; align-items: center; gap: 15px; font-size: 0.95rem; }
+        .sug-item:hover { background: #f8fafc; color: var(--primary); border-radius: 25px; }
+
+        /* RECENT ACCESS HISTORY */
+        .history-section { max-width: 850px; margin: 0 auto 50px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+        .h-tag { background: white; border: 1px solid #eef2ff; padding: 8px 18px; border-radius: 50px; font-size: 0.8rem; color: #64748b; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
+
+        /* GRID CONTENT */
+        .academic-grid { display: grid; grid-template-columns: 320px 1fr; gap: 40px; }
+        
+        /* SIDEBAR */
+        .sidebar-card { background: white; padding: 35px; border-radius: 35px; box-shadow: var(--shadow); border: 1px solid #f1f5f9; margin-bottom: 35px; }
+        .sidebar-card h4 { font-size: 0.9rem; color: var(--primary); margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1.5px; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px; }
+
+        /* REF LIST */
+        .ref-card { background: white; border-radius: 35px; padding: 30px; display: flex; gap: 30px; box-shadow: var(--shadow); margin-bottom: 30px; cursor: pointer; transition: 0.4s; border: 1px solid transparent; }
+        .ref-card:hover { border-color: var(--accent); transform: translateY(-10px); }
+        
+        /* DIKUNCI: Ditambahkan overflow hidden agar gambar yang meluap otomatis terpotong rapi */
+        .ref-thumb { width: 130px; height: 180px; border-radius: 20px; overflow: hidden; flex-shrink: 0; background: #eee; }
+        
+        /* DIKUNCI: Memastikan proporsi gambar tetap terjaga (tidak gepeng/mengubah layout aslinya) */
+        .ref-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .ref-tag { background: #eff2ff; color: var(--primary); padding: 6px 15px; border-radius: 10px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; display: inline-block; margin-bottom: 12px; }
+
+        /* MODAL DETAIL OVERLAY & WINDOW */
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(15px); z-index: 2000; display: none; justify-content: center; align-items: center; }
+        .modal { background: white; width: 95%; max-width: 1150px; height: 85vh; border-radius: 50px; display: flex; overflow: hidden; animation: popUp 0.5s ease; }
+        
+        .modal-left { width: 400px; background: #f8fafc; padding: 35px; border-right: 1px solid #f1f5f9; display: flex; flex-direction: column; align-items: center; overflow-y: auto; }
+        .modal-right { flex: 1; padding: 55px; overflow-y: auto; position: relative; }
+
+        /* DIKUNCI: Menambahkan pengunci aspek rasio pada modal gambar agar ukurannya konisten */
+        .modal-left-img-container { width: 100%; height: 280px; border-radius: 25px; overflow: hidden; margin-bottom: 25px; box-shadow: var(--shadow); flex-shrink: 0; }
+        .modal-left-img-container img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        /* ACTION BUTTONS DESIGN */
+        .btn-cite-premium { width: 100%; background: var(--primary); color: white; border: none; padding: 18px; border-radius: 20px; font-weight: 800; cursor: pointer; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 1rem; flex-shrink: 0; }
+        .modal-icon-group { display: flex; gap: 15px; width: 100%; margin-bottom: 15px; flex-shrink: 0; }
+        .btn-square { flex: 1; height: 60px; border-radius: 20px; border: 2px solid #eef2ff; background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.4rem; color: #cbd5e1; transition: 0.3s; }
+        
+        .btn-square.active-save { color: var(--save-blue) !important; border-color: var(--save-blue) !important; background: #f0f7ff !important; }
+        .btn-square.active-love { color: var(--pink-love) !important; border-color: var(--pink-love) !important; background: #fff5f8 !important; }
+
+        .btn-share-trigger { width: 100%; height: 60px; border-radius: 20px; border: 2px solid #eef2ff; background: white; color: var(--primary); font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; flex-shrink: 0; }
+
+        /* SHARE POPUP OVERLAY FIX POSITION */
+        .share-pop { position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); background: white; padding: 25px; border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); display: none; flex-direction: column; gap: 20px; z-index: 100; border: 1px solid #f1f5f9; width: 280px; }
+        .share-pop.active { display: flex; }
+        .share-grid { display: flex; justify-content: space-around; font-size: 1.8rem; }
+        .share-grid i { cursor: pointer; transition: 0.3s; }
+        .btn-copy-link { background: #f1f5f9; border: none; padding: 15px; border-radius: 15px; font-weight: 800; font-size: 0.85rem; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; color: #333; }
+
+        /* FULLSCREEN CINEMA PDF READER */
+        #pdfCinema { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #1a1a1b; z-index: 5000; display: none; flex-direction: column; }
+        .pdf-nav { background: #2d2e30; padding: 15px 40px; color: white; display: flex; justify-content: space-between; align-items: center; }
+        .pdf-nav-btns { display: flex; gap: 25px; }
+        .pdf-btn-icon { background: rgba(255,255,255,0.1); border: none; color: white; width: 50px; height: 50px; border-radius: 12px; cursor: pointer; font-size: 1.2rem; }
+        .pdf-scroller { flex: 1; overflow-y: auto; display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; background: #525659; }
+        .pdf-frame { width: 100%; height: 100%; border: none; }
+        .pdf-page-real { background: white; width: 100%; max-width: 900px; min-height: 1200px; padding: 90px; font-family: 'Times New Roman', serif; box-shadow: 0 0 60px rgba(0,0,0,0.5); margin: 40px 0; }
+
+        @keyframes popUp { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div id="toast" class="toast">Notifikasi</div>
+
+<div class="container">
+    <div class="academic-header">
+        <h1>📑 Referensi Digital</h1>
+        <p style="color: #64748b; font-weight: 600;">Ecosystem Riset & Publikasi Ilmiah Premium</p>
+    </div>
+
+    <div class="search-area">
+        <div class="search-main">
+            <i class="fa fa-search" style="margin-left: 25px; color: #cbd5e1; font-size: 1.2rem;"></i>
+            <input type="text" id="searchInput" placeholder="Cari Jurnal atau Artikel..." onkeyup="app.dynamicHandle(this.value)" onkeypress="if(event.key==='Enter') app.executeSearch()">
+            <button class="btn-search" onclick="app.executeSearch()"><i class="fa fa-paper-plane"></i></button>
+        </div>
+        <div class="autocomplete-box" id="autoBox"></div>
+    </div>
+
+    <div class="history-section" id="docHistory">
+        <span style="font-size: 0.7rem; color: var(--primary); font-weight: 800; text-transform: uppercase; margin-right: 15px;">RIWAYAT AKSES:</span>
+    </div>
+
+    <div class="academic-grid">
+        <aside>
+            <div class="sidebar-card">
+                <h4>Kategori Dokumen</h4>
+                <label style="display:flex; gap:15px; margin-bottom:18px; cursor:pointer; font-weight:700;"><input type="checkbox" value="jurnal" checked onclick="app.runFilter()"> Jurnal Ilmiah</label>
+                <label style="display:flex; gap:15px; margin-bottom:18px; cursor:pointer; font-weight:700;"><input type="checkbox" value="artikel" checked onclick="app.runFilter()"> Artikel Ilmiah</label>
+            </div>
+            <div class="sidebar-card">
+                <h4>Filter Tahun</h4>
+                <select id="yearFilter" style="width:100%; padding:15px; border-radius:15px; border:2px solid #f1f5f9; font-weight:700;" onchange="app.runFilter()">
+                    <option value="all">Semua Tahun</option>
+                    <option value="2026">2026</option>
+                    <option value="2025">2025</option>
+                </select>
+            </div>
+        </aside>
+
+        <main id="refList"></main>
+    </div>
+</div>
+
+<div class="overlay" id="detailOverlay">
+    <div class="modal">
+        <div class="modal-left">
+            <!-- DIUBAH: Dibungkus container agar ukuran gambarnya terproteksi secara absolut -->
+            <div class="modal-left-img-container">
+                <img src="" id="m-img">
+            </div>
+            
+            <button class="btn-cite-premium" onclick="app.toast('Sitasi Berhasil Disalin ke Clipboard!')"><i class="fa fa-graduation-cap"></i> Citation Engine</button>
+            
+            <div class="modal-icon-group">
+                <button class="btn-square" id="m-save" onclick="app.toggleAction('save')"><i class="fa fa-bookmark"></i></button>
+                <button class="btn-square" id="m-love" onclick="app.toggleAction('love')"><i class="fa fa-heart"></i></button>
+            </div>
+
+            <div style="position:relative; width:100%;">
+                <button class="btn-share-trigger" onclick="app.toggleShare()">Bagikan Riset <i class="fa fa-share-nodes"></i></button>
+                <div class="share-pop" id="sharePop">
+                    <div class="share-grid">
+                        <i class="fab fa-whatsapp" style="color:#25D366" onclick="app.toast('Membuka WhatsApp...')"></i>
+                        <i class="fab fa-instagram" style="color:#E4405F" onclick="app.toast('Membuka Instagram...')"></i>
+                        <i class="fab fa-facebook" style="color:#1877F2" onclick="app.toast('Membuka Facebook...')"></i>
+                        <i class="fab fa-x-twitter" style="color:#000" onclick="app.toast('Membuka X (Twitter)...')"></i>
+                    </div>
+                    <button class="btn-copy-link" onclick="app.copyLink()"><i class="fa fa-link"></i> Salin Tautan</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-right">
+            <i class="fa fa-times" style="position:absolute; top:35px; right:45px; font-size:1.8rem; cursor:pointer; color:#cbd5e1;" onclick="app.close()"></i>
+            <span class="ref-tag" id="m-type">Jurnal</span>
+            <h1 id="m-title" style="font-size:2.6rem; color:var(--primary); margin:15px 0 25px; line-height:1.15;">Judul</h1>
+            
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; background:#f8fafc; padding:25px; border-radius:25px; margin-bottom:35px; border:1px solid #f1f5f9;">
+                <div><small style="color:#94a3b8; font-weight:800;">DOI IDENTIFIER:</small><br><b id="m-doi">-</b></div>
+                <div><small style="color:#94a3b8; font-weight:800;">TAHUN TERBIT:</small><br><b id="m-year">2026</b></div>
+                <div><small style="color:#94a3b8; font-weight:800;">PENERBIT RESMI:</small><br><b id="m-pub">-</b></div>
+                <div><small style="color:#94a3b8; font-weight:800;">ISBN:</small><br><b id="m-isbn">2231-110X-2026</b></div>
+            </div>
+
+            <h4 style="margin-bottom:15px; font-weight:800; color:var(--primary);">I. ABSTRAK PENELITIAN</h4>
+            <p id="m-abs" style="line-height:2; color:#475569; text-align:justify; font-size:1.05rem;"></p>
+
+            <button class="btn-cite-premium" style="margin-top:50px; height:75px; font-size:1.1rem; background:linear-gradient(135deg, var(--primary), var(--accent))" onclick="app.openCinema()"><i class="fa fa-file-pdf"></i> Preview Full PDF Document</button>
+        </div>
+    </div>
+</div>
+
+<div id="pdfCinema">
+    <div class="pdf-nav">
+        <h3 id="cinema-title">PDF READER</h3>
+        <div class="pdf-nav-btns">
+            <button class="pdf-btn-icon" onclick="window.print()"><i class="fa fa-print"></i></button>
+            <button class="pdf-btn-icon" onclick="app.toast('Berkas Berhasil Terunduh ke Perangkat!')"><i class="fa fa-download"></i></button>
+            <button class="pdf-btn-icon" style="background:var(--pink-love)" onclick="app.closeCinema()"><i class="fa fa-times"></i></button>
+        </div>
+    </div>
+    <div class="pdf-scroller" id="pdfRenderLocation"></div>
+</div>
+
+<script>
+    // =========================================================================
+    // UPDATE: Mengganti string lokal .jpg dengan URL gambar sampel Unsplash yang valid
+    // =========================================================================
+    const database = [
+        { type:'jurnal', title:'Manajemen Perpustakaan Dalam Meningkatkan Layanan Perpustakaan', author:'Muh. Ramadhan, Anjasmara', year:'2024', doi:'-', pub:'LICHT Press', issn:'3046-4560', abs:'Penelitian ini mengkaji peran manajemen perpustakaan dalam meningkatkan kualitas layanan di era digital.', img:'https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=600&auto=format&fit=crop', filePdf: 'menejperpus.pdf', saved: false, loved: false },
+        { type:'jurnal', title:'Jurnal Riset Fisika Indonesia', author:'Jurnal Fisika FT-UBB', year:'2025', doi:'doi.org/10.33019/jrfi.v6i01', pub:'LICHT Press', issn:'2797-6513', abs: 'Jurnal Riset Fisika Indonesia (JRFI) merupakan jurnal ilmiah open access yang diterbitkan oleh Departemen Fisika Universitas Bangka Belitung.', img:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=600&auto=format&fit=crop', filePdf: 'JRFIjurnal.pdf', saved: false, loved: false },
+        { type:'jurnal', title:'Jurnal Literasi Pustakawan', author:'Dewa Nyoman Triwijaya, S.Sos., S.IPI', year:'2017', doi:'10.2026/v1.03', pub:'LICHT Press', isbn:'2984-129X-2025', abs:'Selain menguasai bidang ilmu perpustakaan, pustakawan diharapkan mampu memahami kondisi pemustaka melalui interaksi sosial.', img:'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=600&auto=format&fit=crop', filePdf: 'INTERAKSIPEMUSTAKADANPUSTAKAWAN.pdf', saved: false, loved: false },
+        { type:'jurnal', title:'Jurnal Bisnis dan Manajemen', author:'Intan Marselina Da Lopez', year:'2026', doi:'doi.org/10.61930/jurbisman.v4i1.1402', pub:'LICHT Press', isbn:'2986-6235', abs:'Perpajakan memiliki peran vital dalam perekonomian dan pertumbuhan ekonomi suatu negara, khususnya di Indonesia.', img:'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=600&auto=format&fit=crop', filePdf: 'bisnis.pdf', saved: false, loved: false },
+        
+        { type:'artikel', title:'Gambaran Fungsi Perpustakaan Sekolah Luar Biasa Al-Faqih Bagi Anak Disabillitas', author:'Hasnidar, Yuli Astuti', year:'2023', doi:'-', pub:'LICHT Press', isbn:'2338-2171', abs:'Perpustakaan menjadi taman bacaan dan memiliki fungsi bagi anak disabilitas.', img:'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=600&auto=format&fit=crop', filePdf: 'artikelpustakawan.pdf', saved: false, loved: false },
+        { type:'artikel', title:'Pemanfaatan Media Sosial Tiktok Untuk Pemasaran Bisnis Digital Sebagai Media Promosi', author:'Yani Sri Mulyani', year:'2022', doi:'-', pub:'LICHTPress', isbn:'2685-5534', abs:'Perkembangan cepat teknologi informasi saat ini yang umumnya dikenal sebagai jejaring sosial atau media.', img:'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=600&auto=format&fit=crop', filePdf: 'Artikelbisnisdigital.pdf', saved: false, loved: false },
+        { type:'artikel', title:'Pengaruh Business Coaching Clinic Dan Kemitraan Bisnis Terhadap Peningkatan Pendapatan Umkm Di Kelurahan Cipadung Kecamatan Cibiru Kota Bandung', author:'Fauzan Baharuddin', year:'2026', doi:'-', pub:'LICHT Press', isbn:'-', abs:'Penelitian ini menganalisis pengaruh business coaching clinic dan kemitraan bisnis terhadap peningkatan pendapatan UMKM di Kelurahan Cipadung Kecamatan Cibiru Kota Bandung.', img:'https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=600&auto=format&fit=crop', filePdf: 'artikelbisniscoaching.pdf', saved: false, loved: false },
+        { type:'artikel', title:'Smart Library: Antara Kontestasi Atau Kolaborasi Dengan Google Dalam Menghadapi Digital Native', author:'Silva Enlevi', year:'2023', doi:'REF-2026-A4', pub:'LICHT Press', isbn:'2716-0432', abs:'Google telah berhasil di dalam memenuhi beragam kebutuhan generasi Digital Native maka diperlukan sebuah perubahan yang dilakukan oleh perpustakaan.', img:'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=600&auto=format&fit=crop', filePdf:'artikelsmartlibrary.pdf', saved: false, loved: false }
+    ];
+
+    let currentSelectedTitle = '';
+
+    const app = {
+        init() { this.runFilter(); },
+        
+        dynamicHandle(val) {
+            const box = document.getElementById('autoBox');
+            if(val.length > 1) {
+                const filtered = database.filter(d => d.title.toLowerCase().includes(val.toLowerCase()));
+                box.innerHTML = filtered.map(d => `<div class="sug-item" onclick="app.fillSearch('${d.title.replace(/'/g, "\\'")}')"><i class="fa fa-search" style="opacity:0.3"></i> ${d.title}</div>`).join('');
+                box.style.display = filtered.length ? 'block' : 'none';
+            } else { box.style.display = 'none'; }
+        },
+
+        fillSearch(val) { document.getElementById('searchInput').value = val; document.getElementById('autoBox').style.display = 'none'; this.executeSearch(); },
+        executeSearch() { this.runFilter(document.getElementById('searchInput').value.toLowerCase()); },
+
+        runFilter(q = '') {
+            const year = document.getElementById('yearFilter').value;
+            const types = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(i => i.value);
+            const filtered = database.filter(d => types.includes(d.type) && (year === 'all' || d.year === year) && (d.title.toLowerCase().includes(q)));
+            this.render(filtered);
+        },
+
+        render(list) {
+            const cont = document.getElementById('refList');
+            cont.innerHTML = list.map(item => `
+                <div class="ref-card" onclick="app.openDetail('${item.title.replace(/'/g, "\\'")}')">
+                    <div class="ref-thumb"><img src="${item.img || 'https://via.placeholder.com/150x200?text=Academic'}"></div>
+                    <div style="flex:1">
+                        <span class="ref-tag">${item.type}</span>
+                        <h3 style="margin-bottom:10px; color:var(--primary); font-size:1.3rem;">${item.title}</h3>
+                        <p style="font-size:0.85rem; color:#64748b;"><i class="fa fa-user"></i> ${item.author} | <i class="fa fa-calendar"></i> ${item.year}</p>
+                    </div>
+                </div>
+            `).join('');
+        },
+
+        openDetail(title) {
+            currentSelectedTitle = title;
+            const d = database.find(i => i.title === title);
+            
+            document.getElementById('m-title').innerText = d.title;
+            document.getElementById('m-doi').innerText = d.doi;
+            document.getElementById('m-year').innerText = d.year;
+            document.getElementById('m-pub').innerText = d.pub;
+            document.getElementById('m-isbn').innerText = d.isbn;
+            document.getElementById('m-abs').innerText = d.abs;
+            document.getElementById('m-type').innerText = d.type;
+            document.getElementById('m-img').src = d.img || 'https://via.placeholder.com/400x400?text=Document';
+            
+            const saveBtn = document.getElementById('m-save');
+            const loveBtn = document.getElementById('m-love');
+            
+            if(d.saved) { saveBtn.classList.add('active-save'); } else { saveBtn.classList.remove('active-save'); }
+            if(d.loved) { loveBtn.classList.add('active-love'); } else { loveBtn.classList.remove('active-love'); }
+
+            document.getElementById('sharePop').classList.remove('active');
+
+            const hist = document.getElementById('docHistory');
+            if(!hist.innerText.includes(title)) {
+                const tag = document.createElement('span'); tag.className = 'h-tag'; tag.innerText = title; hist.appendChild(tag);
+            }
+            
+            document.getElementById('detailOverlay').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        },
+
+        close() { document.getElementById('detailOverlay').style.display = 'none'; document.body.style.overflow = 'auto'; },
+        
+        openCinema() { 
+            const d = database.find(i => i.title === currentSelectedTitle);
+            document.getElementById('cinema-title').innerText = d.title;
+            const containerPdf = document.getElementById('pdfRenderLocation');
+
+            if (d.filePdf && d.filePdf !== '') {
+                containerPdf.innerHTML = `<iframe src="${d.filePdf}" class="pdf-frame"></iframe>`;
+            } else {
+                containerPdf.innerHTML = `
+                    <div class="pdf-page-real">
+                        <center>
+                            <h1 style="font-size:2.2rem; letter-spacing: -1px; text-transform: uppercase;">${d.title}</h1>
+                            <p style="margin:15px 0; color:#555; font-size:1.1rem; font-family: 'Arial'; font-weight: bold;">LICH Academic Repository &copy; 2026</p>
+                            <div style="margin:25px 0; border-top:3px double #000; padding-top:5px;"></div>
+                        </center>
+                        <h3 style="font-family:'Arial'; font-size:1.2rem; margin-bottom:10px;">ABSTRAK</h3>
+                        <p style="font-style: italic; line-height: 1.8; font-size: 1.1rem; text-align:justify; margin-bottom:35px;">"${d.abs}"</p>
+                        <h3 style="font-family:'Arial'; font-size:1.2rem; margin-bottom:10px;">1. PENDAHULUAN</h3>
+                        <p style="line-height: 2; font-size: 1.15rem; text-align:justify;">Penelitian komprehensif ini dilakukan untuk menganalisis pemanfaatan ekosistem arsip digital nasional. Melalui manajemen ketertelusuran dokumen yang berbasis kendali mutu teknologi informasi, diharapkan civitas akademika dapat memproses rujukan ilmiah secara kredibel, akurat, aman, serta jauh lebih efisien.</p>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('pdfCinema').style.display = 'flex'; 
+        },
+        
+        closeCinema() { document.getElementById('pdfCinema').style.display = 'none'; document.getElementById('pdfRenderLocation').innerHTML = ''; },
+
+        toggleAction(type) { 
+            const d = database.find(i => i.title === currentSelectedTitle);
+            const btn = document.getElementById('m-' + type);
+            
+            if(type === 'save') {
+                d.saved = !d.saved;
+                btn.classList.toggle('active-save');
+                this.toast(d.saved ? "Referensi Berhasil Disimpan!" : "Referensi Dihapus dari Simpanan!");
+            } else if(type === 'love') {
+                d.loved = !d.loved;
+                btn.classList.toggle('active-love');
+                this.toast(d.loved ? "Ditambahkan ke Suka!" : "Batal Menyukai Referensi!");
+            }
+        },
+        
+        toggleShare() { document.getElementById('sharePop').classList.toggle('active'); },
+        copyLink() { this.toast("Tautan Dokumen Berhasil Disalin!"); document.getElementById('sharePop').classList.remove('active'); },
+        toast(msg) { const t = document.getElementById('toast'); t.innerText = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
+    };
+    app.init();
+</script>
+</body>
+</html>

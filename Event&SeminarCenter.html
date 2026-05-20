@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LICHTHUB — Pusat Seminar & Konferensi Premium</title>
+    
+    <!-- Google Fonts: Elegant Modern Look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-base: #F7F7F7;
+            --bg-card: #FFFFFF;
+            --soft-grey: #EEEEEE;
+            --border-silver: #DDDDDD;
+            --border-light: #CFCFCF;
+            --text-muted: #B5B5B5;
+            --charcoal: #2F2F2F;
+            --white-soft: rgba(255, 255, 255, 0.85);
+            --shadow-smooth: 0 30px 60px rgba(0, 0, 0, 0.03);
+            --shadow-luxury: 0 40px 80px rgba(0, 0, 0, 0.06);
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            letter-spacing: -0.2px;
+        }
+
+        /* --- DEKORASI LATAR --- */
+        .ambient-blur {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: rgba(207, 207, 207, 0.25);
+            border-radius: 50%;
+            filter: blur(140px);
+            z-index: -1;
+            pointer-events: none;
+            top: -100px;
+            left: -200px;
+        }
+
+        /* --- NAVBAR BAR (GLASSMORPHISM) --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 24px 0;
+            transition: var(--transition);
+        }
+        .nav-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(247, 247, 247, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 14px 40px;
+            border-radius: 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-smooth);
+        }
+        .logo {
+            font-weight: 200;
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+            color: var(--charcoal);
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            opacity: 0.5;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            opacity: 1;
+        }
+        .btn-nav {
+            background: var(--charcoal);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-nav:hover {
+            background: #111111;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 140px 20px 80px;
+            position: relative;
+        }
+        .hero-tag {
+            font-size: 0.75rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: 200;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            max-width: 950px;
+            margin-bottom: 24px;
+        }
+        .hero p {
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            font-weight: 300;
+            color: #666;
+            max-width: 680px;
+            line-height: 1.8;
+            margin-bottom: 48px;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+        }
+        .btn-premium {
+            background: var(--charcoal);
+            color: white;
+            border: 1px solid var(--charcoal);
+            padding: 16px 36px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .btn-premium:hover {
+            background: transparent;
+            color: var(--charcoal);
+            box-shadow: var(--shadow-luxury);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--charcoal);
+            border: 1px solid var(--border-silver);
+            padding: 16px 36px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .btn-outline:hover {
+            background: var(--soft-grey);
+        }
+
+        /* --- MANAJEMEN TAMPILAN HALAMAN --- */
+        .app-view {
+            display: block;
+        }
+        .app-view.hidden {
+            display: none;
+        }
+
+        /* --- MODUL DAFTAR SEMINAR --- */
+        .seminar-section {
+            padding: 100px 0 140px;
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+        .section-title p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+        .toolbar {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .search-box {
+            position: relative;
+        }
+        .search-box input {
+            background: var(--bg-card);
+            border: 1px solid var(--border-silver);
+            padding: 14px 20px 14px 45px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            outline: none;
+            width: 280px;
+            transition: var(--transition);
+        }
+        .search-box input:focus {
+            border-color: var(--charcoal);
+        }
+        .search-box svg {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            fill: var(--text-muted);
+        }
+        .filter-tabs {
+            display: flex;
+            background: var(--soft-grey);
+            padding: 6px;
+            border-radius: 100px;
+            gap: 4px;
+        }
+        .filter-btn {
+            background: transparent;
+            border: none;
+            padding: 10px 24px;
+            font-size: 0.8rem;
+            border-radius: 100px;
+            cursor: pointer;
+            color: var(--charcoal);
+            transition: var(--transition);
+            opacity: 0.6;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--bg-card);
+            opacity: 1;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        /* --- ARSITEKTUR KARTU (GRID 4 KOTAK) --- */
+        .seminar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 40px;
+        }
+        .seminar-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-silver);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow-smooth);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .seminar-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-luxury);
+            border-color: var(--border-light);
+        }
+        .card-banner {
+            position: relative;
+            height: 230px;
+            background: #EAEAEA;
+            overflow: hidden;
+        }
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .seminar-card:hover .card-img {
+            transform: scale(1.04);
+        }
+        .badge-status {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+        .badge-status.open {
+            background: var(--charcoal);
+            color: white;
+        }
+        .badge-status.closed {
+            background: var(--border-silver);
+            color: #555;
+        }
+        .card-body {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .card-cat {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .card-title {
+            font-size: 1.35rem;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+        .speaker-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--soft-grey);
+        }
+        .speaker-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .speaker-meta h4 {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .speaker-meta p {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+        .meta-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.82rem;
+            color: #555;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        .card-desc {
+            font-size: 0.82rem;
+            color: #777;
+            line-height: 1.6;
+            margin: 16px 0 28px;
+        }
+        .btn-action {
+            width: 100%;
+            padding: 16px;
+            border-radius: 100px;
+            border: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            font-weight: 500;
+        }
+        .btn-action.active-btn {
+            background: var(--bg-base);
+            color: var(--charcoal);
+            border: 1px solid var(--border-silver);
+        }
+        .btn-action.active-btn:hover {
+            background: var(--charcoal);
+            color: white;
+            border-color: var(--charcoal);
+        }
+        .btn-action.disabled-btn {
+            background: var(--soft-grey);
+            color: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        /* --- POPUP MODAL SYSTEM (GLASSMORPHISM) --- */
+        .modal-mask {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(47, 47, 47, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+        .modal-mask.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-wrapper {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            width: 90%;
+            max-width: 600px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 35px;
+            padding: 40px;
+            box-shadow: var(--shadow-luxury);
+            transform: scale(0.95);
+            transition: var(--transition);
+        }
+        .modal-mask.active .modal-wrapper {
+            transform: scale(1);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        .modal-header h3 {
+            font-size: 1.4rem;
+            font-weight: 300;
+        }
+        .btn-close {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            opacity: 0.5;
+        }
+        .btn-close:hover { opacity: 1; }
+
+        /* Floating Input System */
+        .form-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .span-2 { grid-column: span 2; }
+        .input-box {
+            position: relative;
+        }
+        .input-box input, .input-box select {
+            width: 100%;
+            padding: 20px 16px 8px;
+            background: var(--white-soft);
+            border: 1px solid var(--border-silver);
+            border-radius: 14px;
+            outline: none;
+            font-size: 0.9rem;
+            color: var(--charcoal);
+            transition: var(--transition);
+        }
+        .input-box label {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            pointer-events: none;
+            transition: var(--transition);
+        }
+        .input-box input:focus ~ label,
+        .input-box input:not(:placeholder-shown) ~ label,
+        .input-box select:focus ~ label,
+        .input-box select:valid ~ label {
+            top: 12px;
+            font-size: 0.68rem;
+            color: #333;
+        }
+        .input-box input:focus, .input-box select:focus {
+            border-color: var(--border-light);
+            background: #FFF;
+            box-shadow: 0 0 0 4px rgba(207, 207, 207, 0.15);
+        }
+        .err-label {
+            font-size: 0.72rem;
+            color: #C84B4B;
+            margin-top: 5px;
+            display: none;
+            padding-left: 4px;
+        }
+
+        /* --- TIKET DIGITAL (MENU UTAMA SISI ATAS) --- */
+        .ticket-pane {
+            display: none;
+        }
+        .ticket-container {
+            background: #FFF;
+            border: 1px dashed var(--border-light);
+            border-radius: 24px;
+            padding: 32px;
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            box-shadow: var(--shadow-smooth);
+            margin-top: 20px;
+        }
+        .ticket-left { max-width: 65%; }
+        .ticket-lbl {
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+        .ticket-val {
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+        .ticket-right {
+            border-left: 1px dashed var(--border-silver);
+            padding-left: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 35%;
+        }
+        .qr-box {
+            width: 110px;
+            height: 110px;
+            border: 1px solid var(--border-silver);
+            padding: 6px;
+            margin-bottom: 8px;
+        }
+        .qr-box svg { width: 100%; height: 100%; fill: var(--charcoal); }
+        .ticket-bar {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+            justify-content: center;
+        }
+
+        /* --- PANEL AMBIL SERTIFIKAT --- */
+        .cert-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 140px 20px 100px;
+            text-align: center;
+        }
+        .cert-search-card {
+            background: #FFF;
+            border: 1px solid var(--border-silver);
+            padding: 40px;
+            border-radius: 32px;
+            box-shadow: var(--shadow-smooth);
+            margin: 40px 0;
+        }
+
+        /* Frame Dokumen Sertifikat */
+        .cert-frame {
+            display: none;
+            background: #FFF;
+            border: 16px double var(--border-light);
+            padding: 64px 40px;
+            box-shadow: var(--shadow-luxury);
+            margin-top: 40px;
+            position: relative;
+        }
+        .cert-title-top {
+            font-size: 0.75rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+        .cert-main {
+            font-weight: 200;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+        }
+        .cert-user {
+            font-size: 2rem;
+            font-weight: 500;
+            text-decoration: underline;
+            margin: 24px 0;
+        }
+        .cert-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 64px;
+            padding: 0 40px;
+        }
+        .cert-sig { width: 160px; text-align: center; }
+        .sig-line { border-bottom: 1px solid var(--charcoal); height: 40px; margin-bottom: 8px; }
+
+        /* --- TOAST NOTIFIKASI --- */
+        .toast-system {
+            position: fixed;
+            bottom: 32px; right: 32px;
+            background: var(--charcoal);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            box-shadow: var(--shadow-luxury);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 3000;
+        }
+        .toast-system.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* --- RESPONSIVE LAYOUT BREAKPOINTS --- */
+        @media (max-width: 768px) {
+            .form-layout { grid-template-columns: 1fr; }
+            .span-2 { grid-column: span 1; }
+            .ticket-container { flex-direction: column; }
+            .ticket-left { max-width: 100%; }
+            .ticket-right { width: 100%; border-left: none; border-top: 1px dashed var(--border-silver); padding-left: 0; padding-top: 24px; margin-top: 24px; }
+            .cert-bottom { flex-direction: column; align-items: center; gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-blur"></div>
+
+    <!-- NAVBAR UTAMA (=) -->
+    <header>
+        <nav class="nav-container">
+            <a href="#" class="logo" onclick="toggleView('home')">SEMINARA.</a>
+            <ul class="nav-links">
+                <li><a id="nav-home" class="active" onclick="toggleView('home')">Beranda</a></li>
+                <li><a href="#events" onclick="toggleView('home')">Seminar</a></li>
+                <li><a id="nav-cert" onclick="toggleView('cert')">Ambil Sertifikat</a></li>
+                <li><a id="nav-ticket" onclick="openDirectTicketView()">Lihat Tiket Digital</a></li>
+            </ul>
+            <button class="btn-nav" onclick="toggleView('home'); window.location.hash='events';">Ikuti Event</button>
+        </nav>
+    </header>
+
+    <!-- TAMPILAN 1: BERANDA UTAMA (4 KOTAK EVENT UTAMA) -->
+    <main id="view-home" class="app-view">
+        <section class="hero">
+            <div class="hero-tag">Hub Seminar Profesional</div>
+            <h1>Ikuti <span>Seminar Inspiratif</span> & Diskusi Berdampak</h1>
+            <p>Jelajahi seminar modern, konferensi akademik, workshop teknis, dan masterclass eksklusif yang dipandu langsung oleh para pemimpin global terbaik.</p>
+            <div class="hero-actions">
+                <a href="#events" class="btn-premium">Jelajahi Seminar</a>
+                <a class="btn-outline" onclick="toggleView('cert')">Ambil Sertifikat</a>
+            </div>
+        </section>
+
+        <!-- DYNAMIC CARDS SECTION -->
+        <section class="seminar-section" id="events">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>Seminar & Konferensi Mendatang</h2>
+                    <p>Temukan acara premium pilihan untuk pengembangan akademik dan bisnis Anda.</p>
+                </div>
+                <div class="toolbar">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                        <input type="text" id="searchField" placeholder="Cari judul atau pembicara..." onkeyup="executeSearchFilter()">
+                    </div>
+                    <div class="filter-tabs">
+                        <button class="filter-btn active" onclick="executeCategoryFilter('All', this)">Semua</button>
+                        <button class="filter-btn" onclick="executeCategoryFilter('Teknologi', this)">Tekno</button>
+                        <button class="filter-btn" onclick="executeCategoryFilter('Bisnis', this)">Bisnis</button>
+                        <button class="filter-btn" onclick="executeCategoryFilter('Pendidikan', this)">Edukasi</button>
+                        <button class="filter-btn" onclick="executeCategoryFilter('Industri Kreatif', this)">Kreatif</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LAYOUT GRID UTAMA (4 KOTAK EVENT SEPERTI PERMINTAAN) -->
+            <div class="seminar-grid">
+                
+                <!-- Kotak 1 -->
+                <div class="seminar-card" data-cat="Industri Kreatif">
+                    <div class="card-banner">
+                        <span class="badge-status open">Buka</span>
+                        <img class="card-img" src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&q=80&w=600">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-cat">Kreatif</div>
+                        <h3 class="card-title">Masa Depan Industri Kreatif 2026</h3>
+                        <div class="speaker-row">
+                            <img class="speaker-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150">
+                            <div class="speaker-meta">
+                                <h4>Dr. Kim Jihoon</h4>
+                                <p>Direktur Kreatif Nova Studio</p>
+                            </div>
+                        </div>
+                        <div class="meta-line">📅 24 Oktober 2026</div>
+                        <div class="meta-line">🕒 09:00 WIB – 13:00 WIB</div>
+                        <div class="meta-line">📍 Jakarta Convention Center</div>
+                        <div class="meta-line">📝 Batas Daftar: 20 Agustus 2026</div>
+                        <div class="meta-line">👥 Kuota: 250 Peserta</div>
+                        <p class="card-desc">Seminar inspiratif mengupas tuntas inovasi, kreativitas, dan peluang karir di ekosistem digital baru.</p>
+                        <button class="btn-action active-btn" onclick="openRegistration('Masa Depan Industri Kreatif 2026', '24 Agustus 2026', 'Jakarta Convention Center')">Daftar Sekarang</button>
+                    </div>
+                </div>
+
+                <!-- Kotak 2 -->
+                <div class="seminar-card" data-cat="Teknologi">
+                    <div class="card-banner">
+                        <span class="badge-status open">Buka</span>
+                        <img class="card-img" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=600">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-cat">Edukasi</div>
+                        <h3 class="card-title">Bedah Buku: Literasi Digital</h3>
+                        <div class="speaker-row">
+                            <img class="speaker-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150">
+                            <div class="speaker-meta">
+                                <h4>Arjuna Arkan</h4>
+                                <p>Narasumber Edukasi</p>
+                            </div>
+                        </div>
+                        <div class="meta-line">📅 22 Mei 2026</div>
+                        <div class="meta-line">🕒 14:00 WIB – 16:00 WIB</div>
+                        <div class="meta-line">📍 Ruang diskusi 1</div>
+                        <div class="meta-line">📝 Batas Daftar: 08 September 2026</div>
+                        <div class="meta-line">👥 Kuota: 500 Peserta</div>
+                        <p class="card-desc">Diskusi untuk lebih mengetahui mengenai bagaimana cara memilah informasi di internet agar terhindar dari hoax menggunakan sumber data resmi perpustakaan.</p>
+                        <button class="btn-action active-btn" onclick="openRegistration('Bedah Buku: Literasi Digital', '22 Mei 2026', 'Premium Online Stream')">Daftar Sekarang</button>
+                    </div>
+                </div>
+
+                <!-- Kotak 3 -->
+                <div class="seminar-card" data-cat="Bisnis">
+                    <div class="card-banner">
+                        <span class="badge-status open">Buka</span>
+                        <img class="card-img" src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&q=80&w=600">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-cat">Bisnis</div>
+                        <h3 class="card-title">Strategi Skalabilitas Bisnis Kelas Atas</h3>
+                        <div class="speaker-row">
+                            <img class="speaker-img" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150">
+                            <div class="speaker-meta">
+                                <h4>Michael Tan</h4>
+                                <p>Konsultan Senior Manajemen Merek</p>
+                            </div>
+                        </div>
+                        <div class="meta-line">📅 05 Oktober 2026</div>
+                        <div class="meta-line">🕒 13:00 WIB – 16:00 WIB</div>
+                        <div class="meta-line">📍 Grand Ballroom Indonesia</div>
+                        <div class="meta-line">📝 Batas Daftar: 01 Oktober 2026</div>
+                        <div class="meta-line">👥 Kuota: 150 Peserta</div>
+                        <p class="card-desc">Memahami pengelolaan struktur bisnis bernilai tinggi guna menciptakan retensi profit berskala global.</p>
+                        <button class="btn-action active-btn" onclick="openRegistration('Strategi Skalabilitas Bisnis Kelas Atas', '05 Oktober 2026', 'Grand Ballroom Indonesia')">Daftar Sekarang</button>
+                    </div>
+                </div>
+
+                <!-- Kotak 4 -->
+                <div class="seminar-card" data-cat="Pendidikan">
+                    <div class="card-banner">
+                        <span class="badge-status open">Buka</span>
+                        <img class="card-img" src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=600">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-cat">Kreatif</div>
+                        <h3 class="card-title">Workshop Fotografi Katalog</h3>
+                        <div class="speaker-row">
+                            <img class="speaker-img" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=150">
+                            <div class="speaker-meta">
+                                <h4>Syabila andara</h4>
+                                <p>Narasumber</p>
+                            </div>
+                        </div>
+                        <div class="meta-line">📅 5 Juni 2026</div>
+                        <div class="meta-line">🕒 09:00 WIB – 12:00 WIB</div>
+                        <div class="meta-line">📍 Studio Kreatif</div>
+                        <div class="meta-line">📝 Batas Daftar: 15 September2026</div>
+                        <div class="meta-line">👥 Kuota: 300 Peserta</div>
+                        <p class="card-desc">Menganalisis kerangka kurikulum adaptif demi menghadapi tuntutan riset internasional di masa mendatang.</p>
+                        <button class="btn-action active-btn" onclick="openRegistration('Workshop Fotografi Katalog', '5 Juni 2026', 'Studio Kreatif')">Daftar Sekarang</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- TAMPILAN 2: AMBIL SERTIFIKAT -->
+    <main id="view-cert" class="app-view hidden">
+        <section class="cert-container">
+            <h2 style="font-weight: 300; font-size: 2rem; margin-bottom: 8px;">Ambil Sertifikat Seminar</h2>
+            <p style="color: var(--text-muted); font-weight: 300;">Klaim dan cetak kredensial kelulusan seminar resmi Anda langsung dari sistem.</p>
+            
+            <div class="cert-search-card">
+                <div class="input-box span-2" style="margin-bottom: 24px;">
+                    <input type="text" id="certQueryField" placeholder=" " required>
+                    <label>Masukkan Nomor Registrasi atau Nama Lengkap</label>
+                </div>
+                <button class="btn-premium" style="width:100%;" onclick="verifyAndBuildCertificate()">Verifikasi Validitas Data</button>
+                <div class="err-label" id="certMatrixError" style="text-align: center; margin-top: 12px;">Data pendaftaran tidak ditemukan. Coba masukkan nama Anda.</div>
+            </div>
+
+            <!-- FRAME CETAK SERTIFIKAT -->
+            <div class="cert-frame" id="printableCertDoc">
+                <div class="cert-title-top">Sertifikat Penghargaan Resmi</div>
+                <div class="cert-main">DIBERIKAN KEPADA</div>
+                <div class="cert-user" id="certTargetName">NAMA PESERTA</div>
+                <p style="font-weight:300; max-width:600px; margin:0 auto 32px; font-size:0.9rem; line-height:1.8; color:#555;">
+                    Atas partisipasi aktif, kontribusi pemikiran, dan pemenuhan seluruh indikator kehadiran dalam pelaksanaan simposium internasional terverifikasi secara sah.
+                </p>
+                <div style="font-weight: 500; font-size: 1rem;" id="certTargetSeminar">Judul Seminar Otomatis</div>
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;" id="certTargetDate">Tercatat pada Agustus 2026</p>
+
+                <div class="cert-bottom">
+                    <div class="cert-sig">
+                        <div class="sig-line"></div>
+                        <p style="font-size:0.75rem; font-weight:600;">Dewan Eksekutif</p>
+                        <p style="font-size:0.65rem; color:var(--text-muted);">Ekosistem SEMINARA</p>
+                    </div>
+                    <div style="text-align: center; font-size: 0.6rem; letter-spacing: 1px; color: var(--text-muted);">
+                        <div style="width:70px; height:70px; border:1px solid #eee; padding:4px; margin: 0 auto 6px; background:#fff;">
+                            <svg viewBox="0 0 25 25"><path d="M0 0h7v7H0zm1 1v5h5V1zm8 0h7v7H9zm1 1v5h5V1zm8 0h7v7h-7zm1 1v5h5V1zM0 9h7v7H0zm1 1v5h5V10zm11 1h2v2h-2zm2 2h2v2h-2zm-2 2h2v2h-2zm6-6h2v2h-2zm2 2h2v2h-2zM0 18h7v7H0zm1 1v5h5V19zm9 0h2v2h-2zm2 2h2v2h-2zm4-4h2v2h-2zm2 2h2v2h-2z"/></svg>
+                        </div>
+                        ID TERVERIFIKASI AMAN
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- POPUP MODAL REGISTER & TIKET DIGITAL -->
+    <div class="modal-mask" id="globalModal">
+        <div class="modal-wrapper">
+            <div class="modal-header">
+                <h3 id="modalTitle">Formulir Pendaftaran</h3>
+                <button class="btn-close" onclick="closeRegistration()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- FORM INPUT PENDAFTARAN -->
+            <form id="submissionForm" onsubmit="processRegistration(event)">
+                <div class="form-layout">
+                    <div class="input-box span-2">
+                        <input type="text" id="f-name" placeholder=" " required>
+                        <label>Nama Lengkap</label>
+                    </div>
+                    <div class="input-box">
+                        <input type="text" id="f-place" placeholder=" " required>
+                        <label>Tempat Lahir</label>
+                    </div>
+                    <div class="input-box">
+                        <input type="date" id="f-date" placeholder=" " required>
+                        <label></label>
+                    </div>
+                    <div class="input-box">
+                        <input type="text" id="f-phone" placeholder=" " required oninput="maskPhoneInput(this)">
+                        <label>Nomor Telepon</label>
+                        <div class="err-label" id="phoneErrLabel">Hanya boleh diisi angka.</div>
+                    </div>
+                    <div class="input-box">
+                        <select id="f-gender" required>
+                            <option value="" disabled selected hidden></option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                        <label>Jenis Kelamin</label>
+                    </div>
+                    <div class="input-box span-2">
+                        <input type="text" id="f-inst" placeholder=" " required>
+                        <label>Asal Instansi / Universitas</label>
+                    </div>
+                    <div class="input-box span-2">
+                        <input type="email" id="f-email" placeholder=" " required onblur="verifyEmailInput(this)">
+                        <label>Alamat Email</label>
+                        <div class="err-label" id="emailErrLabel">Format salah, harus menyertakan karakter '@'.</div>
+                    </div>
+                </div>
+                <button type="submit" class="btn-premium" style="width:100%; margin-top:32px;">Selesaikan Pendaftaran</button>
+            </form>
+
+            <!-- TAMPILAN TIKET DIGITAL SETELAH BERHASIL DAFTAR -->
+            <div class="ticket-pane" id="successTicketPane">
+                <div style="text-align:center; margin-bottom: 24px;">
+                    <span style="background: var(--soft-grey); padding: 8px 16px; border-radius:50px; font-size:0.8rem;">✓ Registrasi Berhasil Terdata</span>
+                </div>
+                
+                <div class="ticket-container">
+                    <div class="ticket-left">
+                        <div class="ticket-lbl">ID Registrasi</div>
+                        <div class="ticket-val" id="t-id" style="font-weight: 600; letter-spacing: 0.5px;">SEM-2026-0000</div>
+                        
+                        <div class="ticket-lbl">Nama Peserta</div>
+                        <div class="ticket-val" id="t-user">Nama Anda</div>
+                        
+                        <div class="ticket-lbl">Judul Acara</div>
+                        <div class="ticket-val" id="t-title" style="font-size: 1.1rem; font-weight: 400;">Judul Seminar</div>
+                        
+                        <div class="ticket-lbl">Lokasi Tempat</div>
+                        <div class="ticket-val" id="t-venue" style="font-size:0.8rem; color:#555;">Lokasi</div>
+                        
+                        <div class="ticket-lbl">Jadwal Tanggal</div>
+                        <div class="ticket-val" id="t-date" style="font-size:0.8rem; color:#555;">Tanggal</div>
+                    </div>
+                    <div class="ticket-right">
+                        <div class="qr-box">
+                            <svg viewBox="0 0 25 25"><path d="M0 0h7v7H0zm1 1v5h5V1zm8 0h7v7H9zm1 1v5h5V1zm8 0h7v7h-7zm1 1v5h5V1zM0 9h7v7H0zm1 1v5h5V10zm11 1h2v2h-2zm2 2h2v2h-2zm-2 2h2v2h-2zm6-6h2v2h-2zm2 2h2v2h-2zM0 18h7v7H0zm1 1v5h5V19zm9 0h2v2h-2zm2 2h2v2h-2zm4-4h2v2h-2zm2 2h2v2h-2z"/></svg>
+                        </div>
+                        <span style="font-size:0.55rem; color:var(--text-muted); text-align:center; letter-spacing:0.5px;">QR CODE VALID</span>
+                    </div>
+                </div>
+
+                <div class="ticket-bar">
+                    <button class="btn-outline" style="padding:12px 24px; font-size:0.78rem;" onclick="showToast('Tiket digital disimpan ke memori penyimpanan.')">Unduh Tiket</button>
+                    <button class="btn-outline" style="padding:12px 24px; font-size:0.78rem;" onclick="window.print()">Cetak</button>
+                    <button class="btn-outline" style="padding:12px 24px; font-size:0.78rem;" onclick="copyTicketKey()">Salin ID</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- NOTIFIKASI TOAST DENGAN PESAN BAHASA INDONESIA -->
+    <div class="toast-system" id="appToast">Proses Berhasil</div>
+
+    <script>
+        // Memori State Penyimpanan Sementara
+        let activeSeminarName = "Masa Depan Industri Kreatif 2026";
+        let activeSeminarDate = "24 Agustus 2026";
+        let activeSeminarVenue = "Jakarta Convention Center";
+        let activeCategoryFilter = "All";
+        let localAttendeeName = "";
+
+        // Navigasi Router Halaman Utama
+        function toggleView(targetKey) {
+            const homeView = document.getElementById('view-home');
+            const certView = document.getElementById('view-cert');
+
+            document.querySelectorAll('.nav-links a').forEach(el => el.classList.remove('active'));
+
+            if(targetKey === 'home') {
+                homeView.classList.remove('hidden');
+                certView.classList.add('hidden');
+                document.getElementById('nav-home').classList.add('active');
+            } else {
+                homeView.classList.add('hidden');
+                certView.classList.remove('hidden');
+                document.getElementById('nav-cert').classList.add('active');
+                document.getElementById('printableCertDoc').style.display = 'none';
+            }
+        }
+
+        // Buka Tiket Digital Langsung Melalui Navigasi Navbar (=)
+        function openDirectTicketView() {
+            document.getElementById('modalTitle').innerText = "Tiket Digital Aktif Anda";
+            document.getElementById('submissionForm').style.display = 'none';
+            document.getElementById('successTicketPane').style.display = 'block';
+            
+            // Masukkan data default/terakhir jika pengguna belum mendaftar langsung
+            document.getElementById('t-user').innerText = localAttendeeName || "Desti Alia";
+            document.getElementById('t-title').innerText = activeSeminarName;
+            document.getElementById('t-venue').innerText = activeSeminarVenue;
+            document.getElementById('t-date').innerText = activeSeminarDate;
+
+            document.getElementById('globalModal').classList.add('active');
+        }
+
+        // Validasi Live Menggunakan Regex
+        function maskPhoneInput(input) {
+            const sanitized = input.value.replace(/[^0-9]/g, '');
+            const err = document.getElementById('phoneErrLabel');
+            if(input.value !== sanitized) {
+                err.style.display = 'block';
+            } else {
+                err.style.display = 'none';
+            }
+            input.value = sanitized;
+        }
+
+        function verifyEmailInput(input) {
+            const err = document.getElementById('emailErrLabel');
+            if(input.value.length > 0 && !input.value.includes('@')) {
+                err.style.display = 'block';
+            } else {
+                err.style.display = 'none';
+            }
+        }
+
+        // Kontroler Pembukaan Formulir
+        function openRegistration(title, date, venue) {
+            activeSeminarName = title;
+            activeSeminarDate = date;
+            activeSeminarVenue = venue;
+
+            document.getElementById('modalTitle').innerText = "Daftar — " + title;
+            document.getElementById('submissionForm').style.display = 'block';
+            document.getElementById('successTicketPane').style.display = 'none';
+            document.getElementById('submissionForm').reset();
+            
+            document.getElementById('globalModal').classList.add('active');
+        }
+
+        function closeRegistration() {
+            document.getElementById('globalModal').classList.remove('active');
+        }
+
+        // Eksekusi Pendaftaran
+        function processRegistration(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('f-name').value;
+            const email = document.getElementById('f-email').value;
+
+            if(!email.includes('@')) return;
+
+            localAttendeeName = name; // Simpan ke memori lokal aplikasi
+
+            // ID Acak Unik Komponen Tiket
+            const dynamicId = `SEM-2026-0${Math.floor(1000 + Math.random() * 9000)}`;
+
+            document.getElementById('t-id').innerText = dynamicId;
+            document.getElementById('t-user').innerText = name;
+            document.getElementById('t-title').innerText = activeSeminarName;
+            document.getElementById('t-venue').innerText = activeSeminarVenue;
+            document.getElementById('t-date').innerText = activeSeminarDate;
+
+            document.getElementById('submissionForm').style.display = 'none';
+            document.getElementById('successTicketPane').style.display = 'block';
+
+            showToast("Data pendaftaran berhasil diproses.");
+        }
+
+        function copyTicketKey() {
+            const keyText = document.getElementById('t-id').innerText;
+            navigator.clipboard.writeText(keyText);
+            showToast("ID Pendaftaran berhasil disalin ke papan klip!");
+        }
+
+        // Generate dan Verifikasi Sertifikat Kebanggaan
+        function verifyAndBuildCertificate() {
+            const query = document.getElementById('certQueryField').value.trim();
+            const err = document.getElementById('certMatrixError');
+            const frame = document.getElementById('printableCertDoc');
+
+            if(query.length < 2) {
+                err.style.display = 'block';
+                frame.style.display = 'none';
+                return;
+            }
+
+            err.style.display = 'none';
+            document.getElementById('certTargetName').innerText = query.toUpperCase();
+            document.getElementById('certTargetSeminar').innerText = activeSeminarName;
+            document.getElementById('certTargetDate').innerText = "Terverifikasi Resmi per " + activeSeminarDate;
+            frame.style.display = 'block';
+            showToast("Sertifikat berhasil dibuat secara otomatis.");
+        }
+
+        // Logika Live Search dan Filter Tab Kategori Atas
+        function executeCategoryFilter(category, button) {
+            activeCategoryFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            button.classList.add('active');
+            runCombinedSearchPipeline();
+        }
+
+        function executeSearchFilter() {
+            runCombinedSearchPipeline();
+        }
+
+        function runCombinedSearchPipeline() {
+            const query = document.getElementById('searchField').value.toLowerCase();
+            const cards = document.querySelectorAll('.seminar-card');
+
+            cards.forEach(card => {
+                const category = card.getAttribute('data-cat');
+                const title = card.querySelector('.card-title').innerText.toLowerCase();
+                const speaker = card.querySelector('.speaker-meta h4').innerText.toLowerCase();
+
+                const matchesCategory = (activeCategoryFilter === 'All' || category === activeCategoryFilter);
+                const matchesSearch = (title.includes(query) || speaker.includes(query));
+
+                if(matchesCategory && matchesSearch) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Tampilkan Popup Toast
+        function showToast(msg) {
+            const toast = document.getElementById('appToast');
+            toast.innerText = msg;
+            toast.classList.add('active');
+            setTimeout(() => toast.classList.remove('active'), 3500);
+        }
+
+        // Animasi Perkecilan Sticky Header navbar
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if(window.scrollY > 40) {
+                header.style.padding = '14px 0';
+            } else {
+                header.style.padding = '24px 0';
+            }
+        });
+    </script>
+</body>
+</html>

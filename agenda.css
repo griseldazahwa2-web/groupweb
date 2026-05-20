@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Wadah Besar Utama Menjadi Efek Material Kaca Transparan Murni
+   ========================================================================== */
+.container {
+    width: 95%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 40px;
+    box-sizing: border-box;
+    border-radius: 24px;
+    z-index: 1;
+    position: relative;
+
+    /* 1. Mengubah warna putih solid menjadi transparan tipis (opacity 0.25) */
+    background: rgba(255, 255, 255, 0.25); 
+    
+    /* 2. Efek buram kaca tajam khas Glassmorphism pada objek di belakangnya */
+    backdrop-filter: blur(25px); 
+    -webkit-backdrop-filter: blur(25px);
+    
+    /* 3. Garis pembatas putih semi-transparan (efek kilau potongan kaca nyata) */
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    
+    /* 4. Efek bayangan lembut bernuansa biru di bawah kaca */
+    box-shadow: 0 20px 40px rgba(0, 35, 105, 0.05);
+}
+
+/* ==========================================================================
+   HEADER & LOGO BARU (DISESUAIKAN DENGAN GAMBAR CONTOH)
+   ========================================================================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3); /* Garis pembatas kaca tipis di bawah header */
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo { 
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Jarak antara gambar logo bulat dan teks */
+    font-family: 'Arial Black', sans-serif; /* Menggunakan font tebal agar mirip contoh gambar */
+    font-size: 38px; /* Ukuran teks LICHT dibuat besar menonjol */
+    font-weight: 900; 
+    color: #003399; /* Warna biru gelap pekat sesuai logo */
+    letter-spacing: -0.5px;
+    line-height: 1;
+}
+
+.logo span { 
+    font-family: 'Segoe UI', Tahoma, sans-serif; /* Font Library kembali proporsional */
+    font-size: 24px; /* Ukuran kata Library lebih kecil */
+    font-weight: 500; 
+    color: #555555; /* Warna abu-abu redup sesuai gambar */
+    margin-left: -5px; /* Merapatkan sedikit jarak ke kata LICHT */
+    align-self: flex-end; /* Membuat teks Library sejajar di rata bawah */
+    padding-bottom: 2px;
+}
+
+/* Kunci Ukuran Frame Logo Bulat 75px agar tidak berubah / gepeng */
+.logo-img {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%; /* Membuat bingkai bulat sempurna */
+    object-fit: cover;  /* Memotong gambar otomatis secara proporsional */
+    border: 2px solid rgba(255, 255, 255, 0.6); /* Efek border kaca tipis */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    flex-shrink: 0;     /* Mencegah gambar mengkeret/menyusut di layar kecil */
+}

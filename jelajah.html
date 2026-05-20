@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jelajah Koleksi Premium - LICHLibrary</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-cream: #FAF9F6;
+            --p-blue: #3b51a4; 
+            --pink-love: #ff4d94;
+            --shadow: 0 20px 60px rgba(0,0,0,0.08);
+            --border-soft: #e5e7eb;
+        }
+
+        * { box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; margin: 0; overflow-x: hidden; }
+
+        /* TOAST NOTIFICATION */
+        .toast {
+            position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
+            background: rgba(59, 81, 164, 0.95); color: white; padding: 12px 30px;
+            border-radius: 50px; z-index: 10001; transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .toast.show { top: 30px; }
+
+        /* === VIEW 1: EXPLORE === */
+        .explore-container { max-width: 1300px; margin: 20px auto; padding: 40px; }
+        .search-area { max-width: 700px; margin: 0 auto 40px; position: relative; }
+        .search-area input { width: 100%; padding: 22px 30px; border-radius: 20px; border: none; box-shadow: var(--shadow); font-size: 1.1rem; outline: none; }
+        
+        .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; }
+        .tab-btn { padding: 12px 30px; border-radius: 20px; border: none; cursor: pointer; font-weight: 700; color: #64748b; background: white; transition: 0.3s; }
+        .tab-btn.active { background: var(--p-blue); color: white; }
+
+        .koleksi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 30px; }
+        .card { background: white; border-radius: 25px; padding: 15px; cursor: pointer; transition: 0.4s; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.02); position: relative; }
+        .card:hover { transform: translateY(-10px); }
+        .cover-img { width: 100%; height: 280px; background: #eee; border-radius: 18px; overflow: hidden; margin-bottom: 12px; }
+        .cover-img img { width: 100%; height: 100%; object-fit: cover; }
+        .badge { position: absolute; top: 25px; left: 25px; padding: 5px 10px; border-radius: 8px; font-size: 0.6rem; font-weight: 800; color: white; text-transform: uppercase; z-index: 2;}
+
+        /* === VIEW 2: DETAIL PREMIUM === */
+        #detailView { display: none; padding: 60px; min-height: 100vh; background: var(--bg-cream); animation: fadeIn 0.5s ease; }
+        .detail-wrapper { display: flex; gap: 50px; max-width: 1150px; margin: 0 auto; align-items: flex-start; }
+        
+        .detail-left { width: 340px; flex-shrink: 0; perspective: 1000px; }
+        .big-cover { 
+            width: 100%; height: 480px; border-radius: 30px; box-shadow: 0 30px 60px rgba(0,0,0,0.15); 
+            object-fit: cover; transition: transform 0.5s ease; transform-style: preserve-3d; cursor: pointer; 
+        }
+        .detail-left:hover .big-cover { transform: rotateY(-15deg) rotateX(10deg); }
+
+        .detail-right { flex-grow: 1; }
+        .title-h1 { font-size: 3.2rem; margin: 0; color: #111; font-weight: 800; letter-spacing: -1.5px; }
+        .author-p { font-size: 1.4rem; color: #666; margin: 5px 0 25px; font-weight: 500; }
+
+        .desc-box { background: white; border: 1.5px solid var(--border-soft); border-radius: 24px; padding: 30px; box-shadow: var(--shadow); }
+        .pills { display: flex; gap: 10px; margin-bottom: 20px; }
+        .pill { background: #eff2ff; color: var(--p-blue); padding: 8px 18px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; }
+        .pill-gold { background: #fff9e6; color: #b08d00; display: flex; align-items: center; gap: 6px; font-weight: bold; }
+
+        .section-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 12px; color: #111; display: block; }
+        .desc-text { line-height: 1.7; color: #4b5563; text-align: justify; margin-bottom: 30px; font-size: 1rem; }
+
+        /* ACTION ROW */
+        .action-row { display: flex; gap: 12px; align-items: center; position: relative; }
+        .btn-read { background: var(--p-blue); color: white; padding: 16px 30px; border-radius: 16px; border: none; font-weight: 700; cursor: pointer; flex-grow: 2; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1rem; }
+        .btn-icon-outline { background: white; border: 1.5px solid var(--border-soft); color: #444; padding: 16px 20px; border-radius: 16px; font-weight: 700; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 8px; font-size: 0.95rem; }
+        .btn-icon-outline.active-save { background: #eff2ff; border-color: var(--p-blue); color: var(--p-blue); }
+        .btn-love-fav { width: 55px; height: 55px; border-radius: 16px; border: 1.5px solid var(--border-soft); background: white; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #ccc; cursor: pointer; transition: 0.3s; }
+        .btn-love-fav.active { color: var(--pink-love); border-color: var(--pink-love); background: #fff5f8; }
+
+        /* SHARE MENU POPUP */
+        .share-container { position: relative; }
+        .share-pop { 
+            position: absolute; bottom: 85px; left: 50%; transform: translateX(-50%); 
+            background: white; padding: 20px; border-radius: 22px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); 
+            display: none; flex-direction: column; gap: 15px; z-index: 10000; border: 1px solid #eee; width: 260px;
+        }
+        .share-pop.active { display: flex; }
+        .share-socials { display: flex; justify-content: space-between; align-items: center; }
+        .share-socials i { font-size: 1.6rem; cursor: pointer; transition: 0.2s; }
+        .share-socials i:hover { transform: scale(1.2); }
+        .btn-copy { background: #f1f5f9; border: none; padding: 12px; border-radius: 12px; font-weight: 700; font-size: 0.85rem; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; color: #333; }
+        .btn-copy:hover { background: #e2e8f0; }
+
+        /* READER VIEW */
+        #readerView { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 10002; padding: 60px 20%; overflow-y: auto; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div id="toast" class="toast">Notifikasi</div>
+
+<div id="exploreView" class="explore-container">
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h2 style="font-size: 2.8rem; color: var(--p-blue); letter-spacing: -1px; margin: 0;">Eksplorasi Koleksi</h2>
+        <p style="color: #666;">Total 22 Koleksi Digital Unggulan</p>
+    </div>
+    <div class="search-area">
+        <input type="text" id="searchInput" placeholder="Cari judul atau penulis..." onkeyup="app.search()">
+        <i class="fa fa-search" style="position: absolute; right: 25px; top: 22px; color: var(--p-blue);"></i>
+    </div>
+    <div class="tabs">
+        <button class="tab-btn active" onclick="app.filter('all', this)">Semua</button>
+        <button class="tab-btn" onclick="app.filter('buku', this)">Buku</button>
+        <button class="tab-btn" onclick="app.filter('jurnal', this)">Jurnal</button>
+        <button class="tab-btn" onclick="app.filter('artikel', this)">Artikel</button>
+    </div>
+    <div class="koleksi-grid" id="gridDisplay"></div>
+</div>
+
+<div id="detailView">
+    <div style="max-width: 1150px; margin: 0 auto 30px;">
+        <button onclick="app.closeDetail()" style="background:none; border:none; color:var(--p-blue); font-weight:800; cursor:pointer; font-size:1rem;">
+            <i class="fa fa-arrow-left"></i> Kembali
+        </button>
+    </div>
+    
+    <div class="detail-wrapper">
+        <div class="detail-left">
+            <img src="" id="detCover" class="big-cover">
+        </div>
+        <div class="detail-right">
+            <h1 class="title-h1" id="detTitle">Judul</h1>
+            <p class="author-p" id="detAuthor">Penulis</p>
+            <div class="desc-box">
+                <div class="pills">
+                    <span class="pill" id="detGenre">Genre</span>
+                    <span class="pill" style="background:#f3f4f6; color:#555;" id="detISBN">ISBN: -</span>
+                    <div id="detRating" class="pill pill-gold"><i class="fa fa-star"></i> 4.8 / 5.0</div>
+                </div>
+                <b class="section-title" id="detLabel">Sinopsis Lengkap</b>
+                <p class="desc-text" id="detDesc">Deskripsi...</p>
+                
+                <div class="action-row">
+                    <button class="btn-read" onclick="app.openReader()"><i class="fa fa-book-open"></i> Mulai Membaca</button>
+                    
+                    <button class="btn-icon-outline" id="saveBtn" onclick="app.toggleAction('save')">
+                        <i class="fa fa-bookmark"></i> <span id="saveText">Simpan</span>
+                    </button>
+
+                    <div class="share-container">
+                        <button class="btn-icon-outline" onclick="app.toggleShare()">
+                            <i class="fa fa-share-nodes"></i> Bagikan
+                        </button>
+                        <div class="share-pop" id="sharePop">
+                            <div class="share-socials">
+                                <i class="fab fa-whatsapp" style="color: #25D366;" onclick="app.toast('Buka WhatsApp...')"></i>
+                                <i class="fab fa-instagram" style="color: #E4405F;" onclick="app.toast('Buka Instagram...')"></i>
+                                <i class="fab fa-facebook" style="color: #1877F2;" onclick="app.toast('Buka Facebook...')"></i>
+                                <i class="fab fa-x-twitter" style="color: #000;" onclick="app.toast('Buka X...')"></i>
+                                <i class="fa fa-envelope" style="color: #666;" onclick="app.toast('Buka Email...')"></i>
+                            </div>
+                            <button class="btn-copy" onclick="app.copyLink()">
+                                <i class="fa fa-link"></i> Salin Link Koleksi
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="btn-love-fav" id="loveBtn" onclick="app.toggleAction('love')">
+                        <i class="fa fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="readerView">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; border-bottom: 1px solid #eee; padding-bottom: 20px;">
+        <h1 id="readTitle" style="color: var(--p-blue);">Judul</h1>
+        <i class="fa fa-times" style="font-size: 2rem; cursor: pointer;" onclick="app.closeReader()"></i>
+    </div>
+    <div id="readContent" style="font-size: 1.25rem; line-height: 2.2; color: #333;"></div>
+</div>
+
+<script>
+    // Database koleksi lengkap 22 item (10 Buku, 6 Jurnal, 6 Artikel)
+    const database = [
+        // 10 BUKU
+        { type:'buku', title:'Gadis Kretek', author:'Ratih Kumala', genre:'Fiction', isbn:'978-979-228-1415', cover:'GadisKretek.jpg', desc:'Kisah pencarian cinta dan rahasia keluarga pengusaha kretek legendaris di Indonesia.', content:'Isi buku Gadis Kretek...' },
+        { type:'buku', title:'Atomic Habits', author:'James Clear', genre:'Self Dev', isbn:'978-602-06-3317-6', cover:'atomatichabits.jpg', desc:'atomatichabits.jpg', content:'Isi buku Atomic Habits...' },
+        { type:'buku', title:'Sapiens', author:'Yuval Noah Harari', genre:'History', isbn:'978-602-4244-163', cover:'sapiens.jpg', desc:'Sejarah singkat umat manusia.', content:'Isi buku Sapiens...' },
+        { type:'buku', title:'Filosofi Teras', author:'Henry M.', genre:'Philosophy', isbn:'978-623-346-931-9', cover:'filosofiteras.jpg', desc:'Penerapan stoisisme dalam hidup modern.', content:'Isi buku Filosofi Teras...' },
+        { type:'buku', title:'It Ends With Us', author:'Colleen Hoover', genre:'Fiction', isbn:'978-1471156267', cover:'itendswithus.jpg', desc:'Teori kearsipan modern.', content:'Isi buku It Ends With Us...' },
+        { type:'buku', title:'Bumi Manusia', author:'Pramoedya A.T', genre:'Classic', isbn:'978-979-97312-3-4', cover:'bumimanusia.jpg', desc:'Kisah perjuangan Minke.', content:'Isi buku Bumi Manusia...' },
+        { type:'buku', title:'Laut Bercerita', author:'Leila S.', genre:'Historical', isbn:'978-602-424-694-5', cover:'LautBercerita.jpg', desc:'Kisah aktivis tahun 98.', content:'Isi buku Laut Bercerita...' },
+        { type:'buku', title:'Educated', author:'Tara Westover', genre:'Biography', isbn:'978-0399590528', cover:'Educated.jpg', desc:'Kisah hidup perjuangan pendidikan.', content:'Isi buku Educated...' },
+        { type:'buku', title:'Think Fast Slow', author:'Daniel K.', genre:'Psychology', isbn:'978-602-06-3718-1', cover:'thinkfastslow.jpg', desc:'Cara otak manusia berpikir.', content:'Isi buku Think Fast...' },
+        { type:'buku', title:'Library Management', author:'Pramood Kumar Singh', genre:'History', isbn:'978-1635497649', cover:'Librarymanagement.jpg', desc:'Sejarah berdirinya Undip.', content:'Isi buku Sejarah Undip...' },
+        // 6 JURNAL
+        { type:'jurnal', title:'Manajemen Perpustakaan dalam Meningkatkan Layanan Perpustakaan', author:'Muh. Ramadhan, Anjasmara', genre:'Social Humaniora', isbn:'ISSN-3046-4560', cover:'meneperpus.jpg', desc:'Penelitian ini mengkaji peran manajemen perpustakaan dalam meningkatkan kualitas layanan di era digital.', content:'Isi Jurnal...' },
+        { type:'jurnal', title:'Jurnal Riset Fisika Indonesia', author:'Jurusan Fisika FT-UBB', genre:'Science', isbn:'2797-6513', cover:'coverjurnalll.png', desc:'Jurnal Riset Fisika Indonesia (JRFI) merupakan jurnal ilmiah open access yang diterbitkan.', content:'menejperpus.pdf'},
+        { type:'jurnal', title:'Interaksi Pemustaka dan Pustakawan', author: 'Dewa Nyoman Triwijaya, S.Sos., S.IPI.', genre:'Library Science', isbn:'-', cover:'Coverjurnalpustakawan.jpg', desc:'Selain menguasai bidang ilmu perpustakaan, pustakawan diharapkan mampu memahami kondisi pemustaka melalui interaksi digital.', content:'Isi Jurnal...' },
+        { type:'jurnal', title:'Peran Pajak Penghasilan Dalam Mendorong Pertumbuhan Ekonomi di Indonesia', author:'Intan Marselina Da Lopez ', genre:'Bisnis', isbn:'ISSN-2986-6766', cover:'coverjurbisman.jpg', desc:'Perpajakan memiliki peran vital dalam perekonomian dan pertumbuhan ekonomi suatu negara, khususnya di Indonesia.', content:'Isi Jurnal...' },
+        
+        
+        // 6 ARTIKEL
+        { type:'artikel', title:'Gambaran Fungsi Perpustakaan Sekolah Luar Biasa Al-Faqih Bagi Anak Disabilitas', author:'Hasnidar, Yuli Astuti', genre:'Library Academic', isbn:'ISSN-2338-2171', cover:'coverartikelpustakawan.jpg', desc:'Disabilitas mengacu pada keterbatasan yang dimiliki seseorang.', content:'Isi Artikel...' },
+        { type:'artikel', title:'Pengaruh Business Coaching Clinic Dan Kemitraan Bisnis Terhadap Peningkatan Pendapatan Umkm Di Kelurahan Cipadung Kecamatan Cibiru Kota Bandung', author:'Fauzan Baharuddin', genre:'Bisnis', isbn:'-', cover:'coverbisniscoaching.jpg', desc:'Penelitian ini menganalisis pengaruh business coaching clinic dan kemitraan bisnis terhadap peningkatan pendapatan UMKM.', content:'Isi Artikel...' },
+        
+
+        
+         
+    ];
+
+    const app = {
+        filterTab: 'all',
+        init() { this.render(database); },
+
+        render(list) {
+            const grid = document.getElementById('gridDisplay');
+            grid.innerHTML = list.map(item => `
+                <div class="card" onclick="app.openDetail('${item.title}')">
+                    <div class="badge" style="background:${item.type==='buku'?'#3b51a4':item.type==='jurnal'?'#a855f7':'#14b8a6'}">${item.type}</div>
+                    <div class="cover-img"><img src="${item.cover}" onerror="this.src='https://via.placeholder.com/200x280?text=No+Cover'"></div>
+                    <h4 style="margin:12px 0 5px; color:#3b51a4;">${item.title}</h4>
+                    <p style="margin:0; color:#888; font-size:0.85rem;">${item.author}</p>
+                </div>
+            `).join('');
+        },
+
+        search() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = database.filter(d => 
+                (this.filterTab === 'all' || d.type === this.filterTab) &&
+                (d.title.toLowerCase().includes(q) || d.author.toLowerCase().includes(q))
+            );
+            this.render(filtered);
+        },
+
+        filter(type, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            this.filterTab = type;
+            this.search();
+        },
+
+        openDetail(title) {
+            const d = database.find(i => i.title === title);
+            document.getElementById('detTitle').innerText = d.title;
+            document.getElementById('detAuthor').innerText = d.author;
+            document.getElementById('detGenre').innerText = d.genre;
+            document.getElementById('detISBN').innerText = (d.type === 'buku' ? 'ISBN: ' : 'Ref: ') + d.isbn;
+            document.getElementById('detDesc').innerText = d.desc;
+            document.getElementById('detCover').src = d.cover || 'https://via.placeholder.com/350x500?text=No+Cover';
+            document.getElementById('readContent').innerText = d.content || 'Teks tidak tersedia...';
+            
+            document.getElementById('detRating').style.display = (d.type === 'buku') ? 'flex' : 'none';
+            document.getElementById('detLabel').innerText = (d.type === 'buku') ? 'Sinopsis Lengkap' : 'Abstrak';
+
+            document.getElementById('exploreView').style.display = 'none';
+            document.getElementById('detailView').style.display = 'block';
+            window.scrollTo(0,0);
+        },
+
+        closeDetail() {
+            document.getElementById('exploreView').style.display = 'block';
+            document.getElementById('detailView').style.display = 'none';
+            document.getElementById('sharePop').classList.remove('active');
+        },
+
+        toggleAction(type) {
+            if(type === 'love') {
+                const btn = document.getElementById('loveBtn');
+                btn.classList.toggle('active');
+                this.toast(btn.classList.contains('active') ? 'Ditambahkan ke Favorit' : 'Dihapus dari Favorit');
+            } else {
+                const btn = document.getElementById('saveBtn');
+                btn.classList.toggle('active-save');
+                const isSaved = btn.classList.contains('active-save');
+                document.getElementById('saveText').innerText = isSaved ? 'Tersimpan' : 'Simpan';
+                this.toast(isSaved ? 'Berhasil Disimpan' : 'Batal Disimpan');
+            }
+        },
+
+        toggleShare() { document.getElementById('sharePop').classList.toggle('active'); },
+
+        copyLink() {
+            const el = document.createElement('textarea');
+            el.value = window.location.href;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            this.toast('Link Koleksi Disalin!');
+            document.getElementById('sharePop').classList.remove('active');
+        },
+
+        toast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2000);
+        },
+
+        openReader() { document.getElementById('readerView').style.display = 'block'; },
+        closeReader() { document.getElementById('readerView').style.display = 'none'; }
+    };
+
+    app.init();
+</script>
+</body>
+</html>

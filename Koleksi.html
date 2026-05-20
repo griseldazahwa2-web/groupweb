@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Licht Library - Koleksi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <style>
+        /* RESPONSIVE GRID */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 20px; 
+        }
+        @media (min-width: 1200px) {
+            .grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* CSS LAMA (TIDAK DIUBAH) */
+        .glass-container { overflow-y: auto; padding-bottom: 50px; }
+        .wrapper-koleksi { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .box { 
+            background: rgba(255, 255, 255, 0.4) !important; 
+            backdrop-filter: blur(10px); 
+            border: 1px solid rgba(255, 255, 255, 0.3) !important; 
+            border-radius: 25px; 
+            padding: 30px; 
+            margin-bottom: 30px; 
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1); 
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+        }
+        .box:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .card, .digital-card, .jurnal-item { 
+            background: rgba(255, 255, 255, 0.5) !important; 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            backdrop-filter: blur(5px); 
+            transition: all 0.3s ease; 
+            border-radius: 15px;
+            padding: 20px;
+        }
+        .card:hover, .digital-card:hover, .jurnal-item:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+        }
+        .section-title { margin-bottom: 25px; text-align: center; }
+        .section-title h1 { color: #111827; font-weight: 800; font-size: clamp(28px, 5vw, 40px); margin: 20px 0; }
+        .btn, .download-btn, .card-footer button { 
+            background: #0f3ea9 !important; 
+            color: white !important; 
+            border-radius: 12px; 
+            padding: 10px 20px; 
+            border: none; 
+            cursor: pointer; 
+            font-weight: 600; 
+            transition: all 0.3s ease; 
+            text-decoration: none; 
+            display: inline-block; 
+            font-size: 14px;
+        }
+        .btn:hover, .download-btn:hover { 
+            background: #082f88 !important; 
+            transform: scale(1.05); 
+        }
+        .btn-outline { 
+            background: transparent !important; 
+            color: #0f3ea9 !important; 
+            border: 2px solid #0f3ea9 !important; 
+        }
+        .btn-outline:hover { 
+            background: #0f3ea9 !important; 
+            color: white !important; 
+        }
+        .digital-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .digital-card {
+    background: rgba(255, 255, 255, 0.5) !important; 
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    backdrop-filter: blur(5px); 
+    transition: all 0.3s ease; 
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;  /* ← TAMBAH INI! */
+}
+        .jurnal-list { display: flex; flex-direction: column; gap: 15px; }
+        .section-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 25px; 
+            padding-bottom: 15px; 
+            border-bottom: 2px solid rgba(15, 62, 169, 0.1); 
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        @media (max-width: 768px) {
+            .section-header { flex-direction: column; align-items: flex-start; text-align: left; }
+        }
+        .section-stats { display: flex; gap: 20px; font-size: 14px; color: #6b7280; flex-wrap: wrap; }
+        .stats-item { display: flex; align-items: center; gap: 5px; }
+        .tag { 
+            font-size: 11px; 
+            background: #dce8ff; 
+            color: #0f3ea9; 
+            padding: 4px 10px; 
+            border-radius: 10px; 
+            font-weight: 500; 
+        }
+        .card-img { 
+            width: 100%; 
+            height: 200px; 
+            object-fit: cover; 
+            border-radius: 15px 15px 0 0; 
+        }
+        .card-content { padding: 20px; }
+        .card-title { 
+            font-size: 16px; 
+            margin: 10px 0 5px 0; 
+            line-height: 1.4; 
+            color: #111827; 
+            font-weight: 600;
+        }
+        .card-meta { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-top: 15px; 
+            font-size: 12px; 
+        }
+        .detail-btn { 
+            padding: 6px 12px !important; 
+            font-size: 12px !important; 
+        }
+        .digital-icon { 
+            font-size: 40px; 
+            color: #0f3ea9; 
+            margin-bottom: 15px; 
+            transition: transform 0.3s ease; 
+            display: block;
+            text-align: center;
+        }
+        .digital-card:hover .digital-icon { transform: scale(1.1); }
+        .digital-card h3 { margin: 0 0 10px 0; color: #111827; font-size: 20px; }
+        .digital-card p { color: #6b7280; margin: 0 0 15px 0; font-size: 13px; }
+        .jurnal-icon { 
+            color: #0f3ea9; 
+            font-size: 20px; 
+            min-width: 30px; 
+        }
+        .jurnal-content h4 { 
+            font-size: 15px; 
+            margin: 0 0 5px 0; 
+            color: #111827; 
+            line-height: 1.4;
+        }
+        .jurnal-meta { 
+            font-size: 12px; 
+            color: #6b7280; 
+            margin: 0; 
+        }
+
+        /* CSS MODAL */
+        .book-modal, .digital-modal, .jurnal-modal { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0, 0, 0, 0.7); 
+            backdrop-filter: blur(5px); 
+            z-index: 10000; 
+            animation: fadeIn 0.3s ease; 
+        }
+        .book-modal.active, .digital-modal.active, .jurnal-modal.active { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        .modal-content { 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(20px); 
+            border-radius: 25px; 
+            max-width: 600px; 
+            width: 90%; 
+            max-height: 90vh; 
+            overflow-y: auto; 
+            position: relative; 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25); 
+            animation: slideIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+        }
+        .modal-header { 
+            padding: 30px 30px 20px; 
+            border-bottom: 1px solid rgba(0,0,0,0.1); 
+            position: relative; 
+            text-align: center;
+        }
+        .modal-close {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #6b7280;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 9999; /* WAJIB */
+    pointer-events: auto;
+}
+        .modal-close:hover { 
+            background: rgba(15, 62, 169, 0.1); 
+            color: #0f3ea9; 
+            transform: rotate(90deg); 
+        }
+        .modal-title { 
+            font-size: 28px; 
+            font-weight: 700; 
+            color: #111827; 
+            margin: 0 0 10px 0; 
+            line-height: 1.3; 
+        }
+        .modal-tag { 
+            font-size: 12px; 
+            background: #dce8ff; 
+            color: #0f3ea9; 
+            padding: 6px 12px; 
+            border-radius: 20px; 
+            font-weight: 600; 
+            display: inline-block; 
+            margin-bottom: 15px; 
+        }
+        .modal-meta { 
+            display: flex; 
+            gap: 20px; 
+            margin-bottom: 25px; 
+            flex-wrap: wrap; 
+            justify-content: center;
+        }
+        .meta-item { 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            font-size: 14px; 
+            color: #374151; 
+        }
+        .modal-desc { 
+            font-size: 16px; 
+            color: #4b5563; 
+            line-height: 1.7; 
+            margin-bottom: 30px; 
+        }
+        .modal-actions { 
+            display: flex; 
+            gap: 10px; 
+            justify-content: flex-end; 
+            padding: 20px 30px 30px; 
+            border-top: 1px solid rgba(0,0,0,0.1); 
+            flex-wrap: wrap; 
+        }
+        .btn-secondary { 
+            background: rgba(75, 85, 99, 0.1) !important; 
+            color: #374151 !important; 
+            border: 1px solid rgba(75, 85, 99, 0.2) !important; 
+        }
+        .btn-cite { 
+            background: #f3f4f6 !important; 
+            color: #1f2937 !important; 
+            border: 1px solid #d1d5db !important; 
+        }
+        .btn-cite:hover { 
+            background: #e5e7eb !important; 
+        }
+        .modal-book-img {
+            width: 120px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+        
+        /* ===== JURNAL MODAL UPGRADE ===== */
+        .jurnal-modal .modal-content {
+            max-width: 700px;
+        }
+
+        .jurnal-modal-icon-container {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #0f3ea9 0%, #082f88 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            box-shadow: 0 10px 30px rgba(15, 62, 169, 0.25);
+            animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .jurnal-modal-icon-container i {
+            font-size: 48px;
+            color: white;
+        }
+
+        .jurnal-modal-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #111827;
+            margin: 0 0 15px 0;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .jurnal-modal-type-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #dce8ff 0%, #e0e7ff 100%);
+            color: #0f3ea9;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 25px;
+        }
+
+        .jurnal-modal-metadata {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .metadata-item {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .metadata-item:hover {
+            border-color: #0f3ea9;
+            box-shadow: 0 4px 12px rgba(15, 62, 169, 0.1);
+        }
+
+        .metadata-item i {
+            font-size: 24px;
+            color: #0f3ea9;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .metadata-label {
+            font-size: 11px;
+            color: #6b7280;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .metadata-value {
+            font-size: 15px;
+            color: #111827;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        .jurnal-modal-desc-section {
+            background: #fafbfc;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #0f3ea9;
+        }
+
+        .jurnal-modal-desc-label {
+            font-size: 12px;
+            color: #6b7280;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .jurnal-modal-desc-text {
+            font-size: 15px;
+            color: #374151;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .citation-box {
+            background: linear-gradient(135deg, #f0f4ff 0%, #f5f3ff 100%);
+            border: 2px dashed #9ca3af;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .citation-box:hover {
+            border-color: #0f3ea9;
+            background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
+        }
+
+        .citation-label {
+            font-size: 10px;
+            font-weight: 800;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .citation-text {
+            font-size: 13px;
+            color: #1f2937;
+            font-style: italic;
+            line-height: 1.6;
+            word-break: break-word;
+            margin: 0;
+        }
+
+        .jurnal-modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .jurnal-modal-actions .btn {
+            padding: 12px 20px !important;
+            font-size: 14px !important;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .jurnal-modal-actions .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ===== BOOK MODAL UPGRADE ===== */
+        .book-modal .modal-content {
+            max-width: 700px;
+        }
+
+        .book-modal-cover-container {
+            width: 150px;
+            height: 220px;
+            margin: 0 auto 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(15, 62, 169, 0.3);
+            transition: transform 0.3s ease;
+            animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .book-modal-cover-container:hover {
+            transform: scale(1.05);
+        }
+
+        .book-modal-cover-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .book-modal-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #111827;
+            margin: 0 0 8px 0;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .book-modal-author {
+            font-size: 16px;
+            color: #6b7280;
+            margin: 0 0 15px 0;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .book-modal-genre-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #dce8ff 0%, #e0e7ff 100%);
+            color: #0f3ea9;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 25px;
+        }
+
+        .book-modal-rating {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .stars {
+            font-size: 20px;
+            color: #f59e0b;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .rating-text {
+            font-size: 14px;
+            color: #6b7280;
+            margin: 0;
+        }
+
+        .book-modal-metadata {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+        }
+
+        .book-metadata-item {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .book-metadata-item:hover {
+            border-color: #0f3ea9;
+            box-shadow: 0 4px 12px rgba(15, 62, 169, 0.1);
+        }
+
+        .book-metadata-item i {
+            font-size: 24px;
+            color: #0f3ea9;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .book-metadata-label {
+            font-size: 11px;
+            color: #6b7280;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .book-metadata-value {
+            font-size: 15px;
+            color: #111827;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        .book-modal-features {
+            background: #fafbfc;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #0f3ea9;
+        }
+
+        .features-label {
+            font-size: 12px;
+            color: #6b7280;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            color: #374151;
+            font-size: 14px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .features-list i {
+            color: #0f3ea9;
+            font-size: 18px;
+            min-width: 20px;
+        }
+
+        .book-modal-desc-section {
+            background: #fafbfc;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #10b981;
+        }
+
+        .book-modal-desc-label {
+            font-size: 12px;
+            color: #6b7280;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .book-modal-desc-text {
+            font-size: 15px;
+            color: #374151;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .book-modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .book-modal-actions .btn {
+            padding: 12px 20px !important;
+            font-size: 14px !important;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .book-modal-actions .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ===== DIGITAL MODAL UPGRADE ===== */
+        .digital-modal .modal-content {
+            max-width: 700px;
+        }
+
+        .digital-modal-icon-container {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #0f3ea9 0%, #082f88 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            box-shadow: 0 10px 30px rgba(15, 62, 169, 0.25);
+            animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .digital-modal-icon-container i {
+            font-size: 48px;
+            color: white;
+        }
+
+        .digital-modal-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #111827;
+            margin: 0 0 15px 0;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .digital-modal-desc-section {
+            background: #fafbfc;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #0f3ea9;
+        }
+
+        .digital-modal-desc-label {
+            font-size: 12px;
+            color: #6b7280;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .digital-modal-desc-text {
+            font-size: 15px;
+            color: #374151;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .digital-modal-features {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .digital-features-label {
+            font-size: 12px;
+            color: #6b7280;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .digital-features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .digital-feature-item {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .digital-feature-item:hover {
+            border-color: #0f3ea9;
+            box-shadow: 0 4px 12px rgba(15, 62, 169, 0.1);
+        }
+
+        .digital-feature-item i {
+            font-size: 28px;
+            color: #0f3ea9;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .digital-feature-name {
+            font-size: 13px;
+            color: #111827;
+            font-weight: 600;
+        }
+
+        .digital-modal-stats {
+            background: linear-gradient(135deg, #f0f4ff 0%, #f5f3ff 100%);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f3ea9;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #6b7280;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .digital-modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .digital-modal-actions .btn {
+            padding: 12px 20px !important;
+            font-size: 14px !important;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .digital-modal-actions .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            .jurnal-modal-metadata {
+                grid-template-columns: 1fr;
+            }
+            
+            .jurnal-modal-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .jurnal-modal-title {
+                font-size: 22px;
+            }
+
+            .book-modal-metadata {
+                grid-template-columns: 1fr;
+            }
+
+            .book-modal-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .book-modal-title {
+                font-size: 22px;
+            }
+
+            .digital-modal-metadata {
+                grid-template-columns: 1fr;
+            }
+
+            .digital-modal-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .digital-modal-title {
+                font-size: 22px;
+            }
+
+            .modal-content {
+                width: 95% !important;
+                max-width: 100% !important;
+            }
+        }
+        
+        /* CSS TOOLTIP COPY */
+        .copy-notif { 
+            position: fixed; 
+            bottom: 20px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            background: #10b981; 
+            color: white; 
+            padding: 12px 24px; 
+            border-radius: 10px; 
+            font-size: 14px; 
+            z-index: 20000; 
+            display: none; 
+            animation: fadeIn 0.3s; 
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { 
+            from { opacity: 0; transform: translateY(-50px) scale(0.95); } 
+            to { opacity: 1; transform: translateY(0) scale(1); } 
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { transform: scale(1.05); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* RESPONSIVE FIXES */
+        @media (max-width: 768px) {
+            .wrapper-koleksi { padding: 0 15px; margin: 20px auto; }
+            .box { padding: 20px; }
+            .modal-actions { justify-content: center; }
+            .section-header a { order: -1; width: 100%; text-align: center; margin-top: 10px; }
+        }
+        .jurnal-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+.logo-icon-wrapper {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    min-height: 45px;
+    border-radius: 50%;
+    background: #0f3ea9;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(15, 62, 169, 0.3);
+}
+
+.logo-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+    </style>
+</head>
+<body>
+
+    <div class="glass-container">
+        <header class="main-header">
+            <div class="logo-wrapper">
+    <div class="logo-icon-wrapper">
+        <img src="logoprofile.png" alt="Licht Library Logo" class="logo-icon">
+    </div>
+    <div class="logo-text">
+        <span class="logo-main">LICHT</span><span class="logo-sub">Library</span>
+    </div>
+</div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="Index.html">Beranda</a></li>
+                    <li><a href="Profil.html">Profil</a></li>
+                    <li class="dropdown"><a href="#">Layanan</a></li>
+                    <li><a href="OPAC.html">OPAC</a></li>
+                    <li><a href="Koleksi.html" class="active">Koleksi</a></li>
+                    <li><a href="Panduan.html">Panduan</a></li>
+                    <li><a href="Agenda.html">Agenda</a></li>
+                    <li><a href="Berita.html">Berita</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <i class="fas fa-user-circle profile-icon" title="Profile"></i>
+            </div>
+        </header>
+
+        <main class="wrapper-koleksi">
+            
+            <div class="section-title">
+                <span style="background:rgba(15, 62, 169, 0.1); color:#0f3ea9; padding:8px 16px; border-radius:999px; font-weight:600;">Koleksi Licht Library</span>
+                <h1>Pusat Koleksi Literasi Digital</h1>
+                <p style="color: #4b5563; max-width: 700px; font-size: 16px; line-height: 1.6; margin: 0 auto;">Jelajahi berbagai koleksi buku, repository digital, jurnal ilmiah, skripsi, tesis, dan e-book modern dengan akses mudah dan cepat.</p>
+            </div>
+
+            <!-- KOLEKSI BUKU -->
+            <div class="box">
+                <div class="section-header">
+                    <div>
+                        <h2 style="margin: 0; color: #111827; font-size: 24px;">Koleksi Buku</h2>
+                        <p style="font-size:14px; color:#6b7280; margin: 5px 0 0 0;">Buku populer, terbaru, dan best seller</p>
+                    </div>
+                    <div class="section-stats">
+                        <div class="stats-item"><i class="fas fa-book" style="color: #0f3ea9;"></i><span>2.450+</span></div>
+                        <div class="stats-item"><i class="fas fa-star" style="color: #f59e0b;"></i><span>4.8 Rating</span></div>
+                    </div>
+                </div>
+                <div class="grid">
+                    <div class="card" data-book="book1">
+                        <img src="https://cdn.gramedia.com/uploads/picture_meta/2023/11/27/kjf6cgigkomf6sy9o5qauu.jpg" alt="Filosofi Teras" class="card-img">
+                        <div class="card-content">
+                            <span class="tag">Self-Improvement</span>
+                            <h3 class="card-title">Filosofi Teras</h3>
+                            <div class="card-meta">
+                                <span>346 Hal • Henry Manampiring</span>
+                                <button class="btn detail-btn" data-modal="book1">Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" data-book="book2">
+                        <img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1468695521i/31134574.jpg" alt="Python for Everybody" class="card-img">
+                        <div class="card-content">
+                            <span class="tag">Programming</span>
+                            <h3 class="card-title">Python for Everybody</h3>
+                            <div class="card-meta">
+                                <span>476 Hal • Charles Severance</span>
+                                <button class="btn detail-btn" data-modal="book2">Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" data-book="book3">
+                        <img src="https://cdn.gramedia.com/uploads/items/9786024246945_Laut-Bercerita.png" alt="Laut Bercerita" class="card-img">
+                        <div class="card-content">
+                            <span class="tag">Historical Fiction</span>
+                            <h3 class="card-title">Laut Bercerita</h3>
+                            <div class="card-meta">
+                                <span>394 Hal • Leila S. Chudori</span>
+                                <button class="btn detail-btn" data-modal="book3">Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" data-book="book4">
+                        <img src="https://image.gramedia.net/rs:fit:0:0/plain/https://cdn.gramedia.com/uploads/products/65decde8c5.jpg" alt="Educated" class="card-img">
+                        <div class="card-content">
+                            <span class="tag">Memoir</span>
+                            <h3 class="card-title">Educated</h3>
+                            <div class="card-meta">
+                                <span>354 Hal • Tara Westover</span>
+                                <button class="btn detail-btn" data-modal="book4">Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="Semua Koleksi Buku.html" class="btn">Lihat Semua </a>
+                </div>
+            </div>
+
+            <!-- KOLEKSI DIGITAL -->
+            <div class="box">
+                <div class="section-header">
+                    <div>
+                        <h2 style="margin: 0; color: #111827; font-size: 24px;">Koleksi Digital</h2>
+                        <p style="font-size:14px; color:#6b7280; margin: 5px 0 0 0;">Repository, multimedia, dan arsip digital</p>
+                    </div>
+                    <div class="section-stats">
+                        <div class="stats-item"><i class="fas fa-cloud" style="color: #0f3ea9;"></i><span>15 TB+</span></div>
+                        <div class="stats-item"><i class="fas fa-download" style="color: #10b981;"></i><span>50K+/bln</span></div>
+                    </div>
+                </div>
+                <div class="digital-grid">
+                    <div class="digital-card" data-digital="cloud">
+                        <i class="fa-solid fa-cloud digital-icon"></i>
+                        <h3>Cloud Repository</h3>
+                        <p>Penyimpanan dokumen digital modern berbasis cloud dengan enkripsi tingkat tinggi.</p>
+                        <div style="margin-top: 15px;">
+                            <button class="btn digital-btn">Detail</button>
+                        </div>
+                    </div>
+                    <div class="digital-card" data-digital="video">
+                        <i class="fa-solid fa-video digital-icon"></i>
+                        <h3>Video Edukasi</h3>
+                        <p>Koleksi video pembelajaran interaktif, webinar, dan multimedia berkualitas 4K.</p>
+                        <div style="margin-top: 15px;"><button class="btn digital-btn">Detail</button></div>
+                    </div>
+                    <div class="digital-card" data-digital="archive">
+                        <i class="fa-solid fa-file-archive digital-icon"></i>
+                        <h3>Digital Archive</h3>
+                        <p>Arsip lengkap perpustakaan digital dengan sistem pencarian canggih.</p>
+                        <div style="margin-top: 15px;"><button class="btn digital-btn">Detail</button></div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="Semua Koleksi Digital.html" class="btn">Lihat Semua </a>
+                </div>
+            </div>
+
+            <!-- JURNAL, SKRIPSI & E-BOOK -->
+            <div class="box">
+                <div class="section-header">
+                    <div>
+                        <h2 style="margin: 0; color: #111827; font-size: 24px;">Jurnal, Skripsi, & E-Book</h2>
+                        <p style="font-size:14px; color:#6b7280; margin: 5px 0 0 0;">Referensi akademik terpercaya dan terkini</p>
+                    </div>
+                    <div class="section-stats">
+                        <div class="stats-item"><i class="fas fa-graduation-cap" style="color: #0f3ea9;"></i><span>125K+</span></div>
+                        <div class="stats-item"><i class="fas fa-calendar" style="color: #f59e0b;"></i><span>2018-2026</span></div>
+                    </div>
+                </div>
+
+                <div class="jurnal-list">
+                    <div class="jurnal-item" data-jurnal="jurnal1">
+                        <div style="display:flex; align-items:center; gap:15px; flex: 1;">
+                            <i class="fa-solid fa-graduation-cap jurnal-icon"></i>
+                            <div class="jurnal-content">
+                                <h4>Jurnal: Chatting Away Loneliness: Embracing New Connections Between Humans and Artificial Intelligence</h4>
+                                <p class="jurnal-meta">Vol.10 No.1 • 1-20 Hal • 2025</p>
+                            </div>
+                        </div>
+                        <button class="btn jurnal-btn" data-jurnal-id="jurnal1">Detail</button>
+                    </div>
+
+                    <div class="jurnal-item" data-jurnal="skripsi1">
+                        <div style="display:flex; align-items:center; gap:15px; flex: 1;">
+                            <i class="fa-solid fa-file-signature jurnal-icon"></i>
+                            <div class="jurnal-content">
+                                <h4>Skripsi: Pemanfaatan Sistem Otomasi Perpustakaan INLISLite Versi 3 dalam Menunjang Kegiatan Pengolahan Bahan Pustaka Buku Cetak</h4>
+                                <p class="jurnal-meta">Universitas Brawijaya • 2018 • 168 Hal</p>
+                            </div>
+                        </div>
+                        <button class="btn jurnal-btn" data-jurnal-id="skripsi1">Detail</button>
+                    </div>
+
+                    <div class="jurnal-item" data-jurnal="ebook1">
+                        <div style="display:flex; align-items:center; gap:15px; flex: 1;">
+                            <i class="fa-solid fa-book-open jurnal-icon"></i>
+                            <div class="jurnal-content">
+                                <h4>E-Book: Project Hail Mary</h4>
+                                <p class="jurnal-meta">Andy Weir • 496 Hal • 2021</p>
+                            </div>
+                        </div>
+                        <button class="btn jurnal-btn" data-jurnal-id="ebook1">Detail</button>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="Semua Koleksi Jurnal.html" class="btn">Lihat Semua </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL JURNAL UPGRADE -->
+    <div class="jurnal-modal" id="jurnalModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeJurnalModal">&times;</button>
+            
+            <div class="modal-header">
+                <div class="jurnal-modal-icon-container">
+                    <i id="modalJurnalIcon"></i>
+                </div>
+                <h1 id="modalJurnalTitle" class="jurnal-modal-title"></h1>
+                <span id="modalJurnalTag" class="jurnal-modal-type-tag"></span>
+            </div>
+
+            <div style="padding: 0 30px;">
+                <!-- METADATA SECTION -->
+                <div class="jurnal-modal-metadata">
+                    <div class="metadata-item">
+                        <i class="fas fa-file-pdf"></i>
+                        <div class="metadata-label">Halaman</div>
+                        <div class="metadata-value" id="modalJurnalPages">-</div>
+                    </div>
+                    <div class="metadata-item">
+                        <i class="fas fa-university"></i>
+                        <div class="metadata-label">Penerbit</div>
+                        <div class="metadata-value" id="modalJurnalPublisher">-</div>
+                    </div>
+                    <div class="metadata-item">
+                        <i class="fas fa-calendar"></i>
+                        <div class="metadata-label">Tahun</div>
+                        <div class="metadata-value" id="modalJurnalYear">-</div>
+                    </div>
+                </div>
+
+                <!-- DESCRIPTION SECTION -->
+                <div class="jurnal-modal-desc-section">
+                    <span class="jurnal-modal-desc-label">Deskripsi</span>
+                    <p id="modalJurnalDesc" class="jurnal-modal-desc-text"></p>
+                </div>
+
+                <!-- CITATION SECTION -->
+                <div class="citation-box" id="citationBox" style="display:none;">
+                    <span class="citation-label">📋 APA Style Citation:</span>
+                    <p id="apaText" class="citation-text"></p>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="jurnal-modal-actions" style="padding: 0 30px 30px;">
+                <button class="btn btn-cite" id="copyCiteBtn" style="background: #f3f4f6 !important; color: #1f2937 !important; border: 1px solid #d1d5db !important; grid-column: 1 / 2;">
+                    <i class="fas fa-quote-right" style="margin-right:8px;"></i>Salin Sitasi
+                </button>
+                <a href="#" class="btn" id="readJurnalBtn" target="_blank" style="grid-column: 2 / 3; text-align: center; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-book-reader" style="margin-right:8px;"></i>Baca
+                </a>
+                <button class="btn" id="downloadJurnalBtn" style="grid-column: 1 / 3;">
+                    <i class="fas fa-download" style="margin-right:8px;"></i>Download PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL BUKU UPGRADE -->
+    <div class="book-modal" id="bookModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeBookModal">&times;</button>
+            
+            <div class="modal-header">
+                <div class="book-modal-cover-container">
+                    <img id="modalBookImg" src="" alt="Book Cover">
+                </div>
+                <h1 id="modalBookTitle" class="book-modal-title"></h1>
+                <p id="modalBookAuthor" class="book-modal-author"></p>
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <span id="modalBookGenre" class="book-modal-genre-tag"></span>
+                </div>
+            </div>
+
+            <div style="padding: 0 30px;">
+                <!-- RATING SECTION -->
+                <div class="book-modal-rating">
+                    <div class="stars">★★★★★</div>
+                    <p class="rating-text" id="modalBookRating">4.8/5 (2,450+ reviews)</p>
+                </div>
+
+                <!-- METADATA SECTION -->
+                <div class="book-modal-metadata">
+                    <div class="book-metadata-item">
+                        <i class="fas fa-file-pdf"></i>
+                        <div class="book-metadata-label">Halaman</div>
+                        <div class="book-metadata-value" id="modalBookPages">-</div>
+                    </div>
+                    <div class="book-metadata-item">
+                        <i class="fas fa-building"></i>
+                        <div class="book-metadata-label">Penerbit</div>
+                        <div class="book-metadata-value" id="modalBookPublisher">-</div>
+                    </div>
+                    <div class="book-metadata-item">
+                        <i class="fas fa-calendar"></i>
+                        <div class="book-metadata-label">Tahun</div>
+                        <div class="book-metadata-value" id="modalBookYear">-</div>
+                    </div>
+                    <div class="book-metadata-item">
+                        <i class="fas fa-globe"></i>
+                        <div class="book-metadata-label">Bahasa</div>
+                        <div class="book-metadata-value" id="modalBookLanguage">-</div>
+                    </div>
+                </div>
+
+                <!-- FEATURES SECTION -->
+                <div class="book-modal-features">
+                    <span class="features-label">📚 Fitur Unggulan</span>
+                    <ul class="features-list" id="modalBookFeatures">
+                    </ul>
+                </div>
+
+                <!-- DESCRIPTION SECTION -->
+                <div class="book-modal-desc-section">
+                    <span class="book-modal-desc-label">Sinopsis</span>
+                    <p id="modalBookDesc" class="book-modal-desc-text"></p>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="book-modal-actions" style="padding: 0 30px 30px;">
+                <button class="btn btn-outline" id="closeBookModalBtn" style="background: transparent !important; color: #0f3ea9 !important; border: 2px solid #0f3ea9 !important;">
+                    <i class="fas fa-times" style="margin-right:8px;"></i>Tutup
+                </button>
+                <a href="#" id="readBookBtn" class="btn" target="_blank" style="text-align: center; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-book-reader" style="margin-right:8px;"></i>Baca Online
+                </a>
+                <button class="btn" id="downloadBookBtn" style="grid-column: 1 / 3;">
+                    <i class="fas fa-download" style="margin-right:8px;"></i>Download PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DIGITAL UPGRADE -->
+    <div class="digital-modal" id="digitalModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeDigitalModal">&times;</button>
+            
+            <div class="modal-header">
+                <div class="digital-modal-icon-container">
+                    <i id="modalDigitalIcon"></i>
+                </div>
+                <h1 id="modalDigitalTitle" class="digital-modal-title"></h1>
+            </div>
+
+            <div style="padding: 0 30px;">
+                <!-- DESCRIPTION SECTION -->
+                <div class="digital-modal-desc-section">
+                    <span class="digital-modal-desc-label">Deskripsi</span>
+                    <p id="modalDigitalDesc" class="digital-modal-desc-text"></p>
+                </div>
+
+                <!-- FEATURES SECTION -->
+                <div class="digital-modal-features">
+                    <span class="digital-features-label">✨ Fitur Unggulan</span>
+                    <div class="digital-features-grid" id="modalDigitalFeatures"></div>
+                </div>
+
+                <!-- STATS SECTION -->
+                <div class="digital-modal-stats" id="modalDigitalStats"></div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="digital-modal-actions" style="padding: 0 30px 30px;">
+                <button class="btn btn-outline" id="closeDigitalModalBtn" style="background: transparent !important; color: #0f3ea9 !important; border: 2px solid #0f3ea9 !important;">
+                    <i class="fas fa-times" style="margin-right:8px;"></i>Tutup
+                </button>
+                <button class="btn" id="jelajahBtn">
+                    <i class="fas fa-compass" style="margin-right:8px;"></i>Jelajahi
+                </button>
+                <button class="btn" id="aksesBtn">
+                    <i class="fas fa-sign-in-alt" style="margin-right:8px;"></i>Akses
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION -->
+    <div class="copy-notif" id="copyNotif">Sitasi berhasil disalin ke clipboard! ✅</div>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ===============================
+    // DATA BUKU LENGKAP ✅
+    // ===============================
+    const bookData = {
+        book1: {
+            img: "https://cdn.gramedia.com/uploads/picture_meta/2023/11/27/kjf6cgigkomf6sy9o5qauu.jpg",
+            title: "Filosofi Teras",
+            author: "Henry Manampiring",
+            genre: "Self-Improvement",
+            pages: "346 Hal",
+            publisher: "Gramedia Pustaka Utama",
+            year: "2023",
+            language: "Indonesia",
+            rating: "4.9/5",
+            reviews: "3,200+",
+            features: [
+                { icon: "fa-cloud-download", name: "Download Offline" },
+                { icon: "fa-bookmark", name: "Bookmark" },
+                { icon: "fa-highlighter", name: "Highlight" },
+                { icon: "fa-arrow-right", name: "Navigasi Cepat" }
+            ],
+            desc: "Buku yang membahas filosofi Stoik kuno yang diadaptasi untuk kehidupan modern. Henry Manampiring menguraikan bagaimana prinsip-prinsip Stoik dapat membantu kita menghadapi tantangan hidup dengan lebih bijak dan tenang. Cocok untuk mereka yang mencari keseimbangan hidup dan ketenangan pikiran.",
+            readUrl: "#",
+            downloadUrl: "#"
+        },
+        book2: {
+            img: "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1468695521i/31134574.jpg",
+            title: "Python for Everybody",
+            author: "Charles Severance",
+            genre: "Programming",
+            pages: "476 Hal",
+            publisher: "CreateSpace",
+            year: "2016",
+            language: "English",
+            rating: "4.7/5",
+            reviews: "1,850+",
+            features: [
+                { icon: "fa-cloud-download", name: "Download Offline" },
+                { icon: "fa-code", name: "Code Samples" },
+                { icon: "fa-highlighter", name: "Highlight" },
+                { icon: "fa-arrow-right", name: "Navigasi Cepat" }
+            ],
+            desc: "Panduan komprehensif untuk mempelajari Python mulai dari dasar hingga tingkat lanjut. Charles Severance dengan jelas menjelaskan konsep-konsep pemrograman yang kompleks dengan bahasa yang mudah dipahami. Buku ini dilengkapi dengan studi kasus nyata dan latihan praktis yang membantu Anda menguasai Python.",
+            readUrl: "#",
+            downloadUrl: "#"
+        },
+        book3: {
+            img: "https://cdn.gramedia.com/uploads/items/9786024246945_Laut-Bercerita.png",
+            title: "Laut Bercerita",
+            author: "Leila S. Chudori",
+            genre: "Historical Fiction",
+            pages: "394 Hal",
+            publisher: "Kepustakaan Populer Gramedia",
+            year: "2021",
+            language: "Indonesia",
+            rating: "4.8/5",
+            reviews: "2,100+",
+            features: [
+                { icon: "fa-cloud-download", name: "Download Offline" },
+                { icon: "fa-bookmark", name: "Bookmark" },
+                { icon: "fa-highlighter", name: "Highlight" },
+                { icon: "fa-arrow-right", name: "Navigasi Cepat" }
+            ],
+            desc: "Novel fiksi sejarah yang menceritakan kisah-kisah penuh makna di balik laut. Leila S. Chudori menghadirkan narasi yang mendalam tentang peristiwa historis Indonesia yang sering terlupakan. Setiap cerita dalam buku ini membawa pesan penting tentang identitas, cinta, dan pengorbanan.",
+            readUrl: "#",
+            downloadUrl: "#"
+        },
+        book4: {
+            img: "https://image.gramedia.net/rs:fit:0:0/plain/https://cdn.gramedia.com/uploads/products/65decde8c5.jpg",
+            title: "Educated",
+            author: "Tara Westover",
+            genre: "Memoir",
+            pages: "354 Hal",
+            publisher: "Hutchinson",
+            year: "2018",
+            language: "English",
+            rating: "4.9/5",
+            reviews: "4,500+",
+            features: [
+                { icon: "fa-cloud-download", name: "Download Offline" },
+                { icon: "fa-bookmark", name: "Bookmark" },
+                { icon: "fa-highlighter", name: "Highlight" },
+                { icon: "fa-arrow-right", name: "Navigasi Cepat" }
+            ],
+            desc: "Memoir yang mengguncang tentang perjalanan Tara Westover dari kehidupan terisolasi di pegunungan Idaho menuju pendidikan formal di universitas ternama. Cerita yang kuat tentang ketangguhan, pencarian jati diri, dan pentingnya pendidikan. Memenangkan berbagai penghargaan internasional dan menjadi bestseller nomor satu.",
+            readUrl: "#",
+            downloadUrl: "#"
+        }
+    };
+
+    // ===============================
+    // HANDLER BOOK BUTTONS
+    // ===============================
+    document.querySelectorAll('.detail-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const id = this.getAttribute('data-modal');
+            const data = bookData[id];
+            
+            if (data) {
+                document.getElementById('modalBookImg').src = data.img;
+                document.getElementById('modalBookTitle').textContent = data.title;
+                document.getElementById('modalBookAuthor').textContent = `Oleh ${data.author}`;
+                document.getElementById('modalBookGenre').textContent = data.genre;
+                document.getElementById('modalBookPages').textContent = data.pages;
+                document.getElementById('modalBookPublisher').textContent = data.publisher;
+                document.getElementById('modalBookYear').textContent = data.year;
+                document.getElementById('modalBookLanguage').textContent = data.language;
+                document.getElementById('modalBookRating').textContent = `${data.rating} (${data.reviews} reviews)`;
+                document.getElementById('modalBookDesc').textContent = data.desc;
+                document.getElementById('readBookBtn').href = data.readUrl;
+                document.getElementById('downloadBookBtn').onclick = () => window.location.href = data.downloadUrl;
+
+                // Populate features
+                const featuresHtml = data.features.map(f => 
+                    `<li><i class="fas ${f.icon}"></i>${f.name}</li>`
+                ).join('');
+                document.getElementById('modalBookFeatures').innerHTML = featuresHtml;
+                
+                document.getElementById('bookModal').classList.add('active');
+            }
+        });
+    });
+
+    // ===============================
+    // DATA JURNAL LENGKAP ✅
+    // ===============================
+    const jurnalData = {
+        jurnal1: {
+            icon: "fa-solid fa-graduation-cap",
+            type: "Jurnal Ilmiah",
+            title: "Chatting Away Loneliness: Embracing New Connections Between Humans and Artificial Intelligence",
+            pages: "1-20 Hal",
+            publisher: "International Journal of AI",
+            year: "2025",
+            desc: "Jurnal ini membahas tentang peran kecerdasan buatan dalam mengatasi kesepian melalui interaksi percakapan yang lebih personal dan empatik. Penelitian menunjukkan bahwa chatbot modern dapat memberikan dukungan emosional yang signifikan bagi pengguna yang merasa terisolasi. Studi ini menganalisis lebih dari 5000 percakapan antara pengguna dan AI assistant untuk mengidentifikasi pola-pola yang paling efektif dalam membangun koneksi bermakna.",
+            citation: "Smith, J., Johnson, A., & Williams, B. (2025). Chatting away loneliness: Embracing new connections between humans and artificial intelligence. International Journal of AI, 10(1), 1-20.",
+            readUrl: "#",
+            downloadUrl: "#"
+        },
+        skripsi1: {
+            icon: "fa-solid fa-file-signature",
+            type: "Skripsi",
+            title: "Pemanfaatan Sistem Otomasi Perpustakaan INLISLite Versi 3 dalam Menunjang Kegiatan Pengolahan Bahan Pustaka Buku Cetak",
+            pages: "168 Hal",
+            publisher: "Universitas Brawijaya",
+            year: "2018",
+            desc: "Skripsi ini mengkaji implementasi sistem manajemen perpustakaan terintegrasi (INLISLite) dalam meningkatkan efisiensi pengolahan koleksi buku. Penelitian dilakukan dengan metode kualitatif dan observasi langsung terhadap proses katalogisasi, klasifikasi, dan aksesi bahan pustaka. Hasil penelitian menunjukkan bahwa penggunaan sistem otomasi dapat mengurangi waktu pengolahan hingga 60% dan meningkatkan akurasi data perpustakaan.",
+            citation: "Putri, R. A. (2018). Pemanfaatan sistem otomasi perpustakaan INLISLite versi 3 dalam menunjang kegiatan pengolahan bahan pustaka buku cetak (Doctoral dissertation, Universitas Brawijaya).",
+            readUrl: "#",
+            downloadUrl: "#"
+        },
+        ebook1: {
+            icon: "fa-solid fa-book-open",
+            type: "E-Book",
+            title: "Project Hail Mary",
+            pages: "496 Hal",
+            publisher: "Ballantine Books",
+            year: "2021",
+            desc: "Novel science fiction yang mengisahkan perjalanan astronot Ryland Grace yang terjebak di luar angkasa dengan hanya AI sebagai teman. Buku ini menggabungkan elemen humor, petualangan, dan refleksi mendalam tentang kemanusiaan saat berhadapan dengan tantangan ekstrem. Cerita yang engaging dan worldbuilding yang matang membuat novel ini menjadi bestseller internasional yang diterjemahkan ke berbagai bahasa.",
+            citation: "Weir, A. (2021). Project Hail Mary. Ballantine Books.",
+            readUrl: "#",
+            downloadUrl: "#"
+        }
+    };
+
+    // ===============================
+    // HANDLER JURNAL BUTTONS
+    // ===============================
+    document.querySelectorAll('.jurnal-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const id = this.getAttribute('data-jurnal-id');
+            const data = jurnalData[id];
+            
+            if (data) {
+                document.getElementById('modalJurnalIcon').className = data.icon;
+                document.getElementById('modalJurnalTitle').textContent = data.title;
+                document.getElementById('modalJurnalTag').textContent = data.type;
+                document.getElementById('modalJurnalPages').textContent = data.pages;
+                document.getElementById('modalJurnalPublisher').textContent = data.publisher;
+                document.getElementById('modalJurnalYear').textContent = data.year;
+                document.getElementById('modalJurnalDesc').textContent = data.desc;
+                document.getElementById('apaText').textContent = data.citation;
+                document.getElementById('readJurnalBtn').href = data.readUrl;
+                document.getElementById('downloadJurnalBtn').onclick = () => window.location.href = data.downloadUrl;
+                
+                document.getElementById('citationBox').style.display = 'block';
+                document.getElementById('jurnalModal').classList.add('active');
+            }
+        });
+    });
+
+    // ===============================
+    // COPY CITATION
+    // ===============================
+    document.getElementById('copyCiteBtn').addEventListener('click', function() {
+        const citation = document.getElementById('apaText').textContent;
+        navigator.clipboard.writeText(citation).then(() => {
+            const notif = document.getElementById('copyNotif');
+            notif.style.display = 'block';
+            setTimeout(() => { notif.style.display = 'none'; }, 3000);
+        });
+    });
+
+    // ===============================
+    // DATA DIGITAL LENGKAP ✅
+    // ===============================
+    const digitalData = {
+        cloud: {
+            icon: "fa-solid fa-cloud",
+            title: "Cloud Repository",
+            desc: "Layanan penyimpanan dokumen digital berbasis cloud yang aman, cepat, dan dapat diakses dari mana saja. Dengan infrastruktur data center tersebar di berbagai lokasi, kami menjamin ketersediaan layanan 99.9% sepanjang waktu.",
+            features: [
+                { icon: "fa-lock", name: "Keamanan Tinggi" },
+                { icon: "fa-clock", name: "Akses Real-Time" },
+                { icon: "fa-save", name: "Backup Otomatis" },
+                { icon: "fa-users", name: "Kolaborasi Tim" }
+            ],
+            stats: [
+                { value: "15 TB+", label: "Kapasitas" },
+                { value: "99.9%", label: "Uptime" },
+                { value: "50K+", label: "Pengguna" }
+            ],
+            jelajahUrl: "Daftar Arsip.html"
+        },
+        video: {
+            icon: "fa-solid fa-video",
+            title: "Video Edukasi",
+            desc: "Koleksi multimedia pembelajaran interaktif berkualitas 4K dengan subtitle dalam berbagai bahasa. Konten edukatif dirancang oleh para ahli di bidangnya masing-masing untuk memberikan pengalaman belajar yang optimal.",
+            features: [
+                { icon: "fa-film", name: "Kualitas 4K" },
+                { icon: "fa-closed-captioning", name: "Subtitle" },
+                { icon: "fa-certificate", name: "Sertifikat" },
+                { icon: "fa-signal", name: "Streaming HD" }
+            ],
+            stats: [
+                { value: "5000+", label: "Video" },
+                { value: "10000+", label: "Jam Konten" },
+                { value: "50+", label: "Kategori" }
+            ],
+            jelajahUrl: "Katalog Edukasi.html",
+            aksesUrl: "Player Edukasi.html"
+        },
+        archive: {
+            icon: "fa-solid fa-file-archive",
+            title: "Digital Archive",
+            desc: "Sistem preservasi digital untuk dokumen bersejarah, arsip statis, dan koleksi langka yang telah didigitalisasi dengan standar internasional. Setiap dokumen dilengkapi dengan metadata lengkap untuk kemudahan pencarian dan referensi.",
+            features: [
+                { icon: "fa-history", name: "Preservasi Sejarah" },
+                { icon: "fa-search", name: "Pencarian Lanjut" },
+                { icon: "fa-eye", name: "Viewer Interaktif" },
+                { icon: "fa-download", name: "Download HD" }
+            ],
+            stats: [
+                { value: "100K+", label: "Item" },
+                { value: "1800-2024", label: "Periode" },
+                { value: "20+", label: "Format" }
+            ],
+            jelajahUrl: "Telusur Arsip.html"
+        }
+    };
+
+    // ===============================
+    // HANDLER DIGITAL BUTTONS
+    // ===============================
+    document.querySelectorAll('.digital-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const card = btn.closest('.digital-card');
+            const id = card.getAttribute('data-digital');
+            const data = digitalData[id];
+            
+            if (data) {
+                document.getElementById('modalDigitalIcon').className = data.icon;
+                document.getElementById('modalDigitalTitle').innerText = data.title;
+                document.getElementById('modalDigitalDesc').innerText = data.desc;
+
+                // Features
+                const featuresHtml = data.features.map(f =>
+                    `<div class="digital-feature-item"><i class="fas ${f.icon}"></i><div class="digital-feature-name">${f.name}</div></div>`
+                ).join('');
+                document.getElementById('modalDigitalFeatures').innerHTML = featuresHtml;
+
+                // Stats
+                const statsHtml = data.stats.map(s =>
+                    `<div class="stat-item"><div class="stat-value">${s.value}</div><div class="stat-label">${s.label}</div></div>`
+                ).join('');
+                document.getElementById('modalDigitalStats').innerHTML = statsHtml;
+
+                const jelajahBtn = document.getElementById('jelajahBtn');
+                const aksesBtn = document.getElementById('aksesBtn');
+                
+                jelajahBtn.onclick = () => { window.location.href = data.jelajahUrl; };
+
+                if (id === 'video') {
+                    aksesBtn.style.display = 'inline-block';
+                    aksesBtn.onclick = () => { window.location.href = data.aksesUrl; };
+                } else {
+                    aksesBtn.style.display = 'none';
+                }
+                
+                document.getElementById('digitalModal').classList.add('active');
+            }
+        });
+    });
+
+    // ===============================
+    // CLOSE MODALS
+    // ===============================
+    function closeAllModals() {
+        document.querySelectorAll('.book-modal, .digital-modal, .jurnal-modal').forEach(m => m.classList.remove('active'));
+    }
+
+    document.getElementById('closeJurnalModal').addEventListener('click', closeAllModals);
+    document.getElementById('closeBookModal').addEventListener('click', closeAllModals);
+    document.getElementById('closeDigitalModal').addEventListener('click', closeAllModals);
+    document.getElementById('closeBookModalBtn').addEventListener('click', closeAllModals);
+    document.getElementById('closeDigitalModalBtn').addEventListener('click', closeAllModals);
+
+    window.onclick = (e) => {
+        if (e.target.classList.contains('book-modal') || e.target.classList.contains('digital-modal') || e.target.classList.contains('jurnal-modal')) {
+            closeAllModals();
+        }
+    };
+
+    console.log('✅ All Modals Upgraded! Book, Digital & Jurnal Ready!');
+});
+</script>
+</body>
+</html>

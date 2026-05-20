@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LICH Library - Berita & Artikel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* TAMBAHAN PENGAMAN CSS */
+        .glass-container {
+            position: relative;
+            z-index: 2; /* Memastikan container berada di atas lingkaran background */
+        }
+        
+        .content {
+            position: relative;
+            z-index: 3; /* Memastikan area konten utama berada paling depan agar bisa diklik */
+        }
+
+        .news-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        /* ARTIKEL UTAMA (Headline) */
+        .main-article-display {
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: block;
+            color: inherit;
+        }
+
+        .main-article-display:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Mengatur style judul utama agar tetap rapi saat menjadi link */
+        .main-article-display h2 a {
+            text-decoration: none;
+            color: #333;
+        }
+        .main-article-display h2 a:hover {
+            color: #003366;
+            text-decoration: underline;
+        }
+
+        #featured-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .article-meta {
+            font-size: 0.85rem;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        #featured-title { font-size: 2.2rem; margin-bottom: 15px; }
+        
+        /* Gaya cuplikan teks */
+        .summary-text {
+            line-height: 1.6;
+            color: #444;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .read-more { color: #003366; font-weight: bold; margin-top: 10px; display: inline-block; text-decoration: none; }
+        .read-more:hover { text-decoration: underline; }
+
+        /* SIDEBAR LIST */
+        .sidebar-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #003366;
+            border-bottom: 3px solid #003366;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
+
+        .news-item-box {
+            display: grid;
+            grid-template-columns: 90px 1fr;
+            gap: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.25);
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .news-item-box:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: translateX(5px);
+        }
+
+        .news-item-box img { width: 90px; height: 90px; object-fit: cover; border-radius: 8px; }
+        
+        /* Mengatur link pada judul di sidebar */
+        .news-item-box h4 a { 
+            font-size: 0.95rem; 
+            color: #333; 
+            text-decoration: none;
+        }
+        .news-item-box h4 a:hover { 
+            color: #003366; 
+            text-decoration: underline;
+        }
+        
+        .small-meta { font-size: 0.8rem; color: #777; margin: 0 0 5px 0; }
+
+        @media (max-width: 900px) { .news-container { grid-template-columns: 1fr; } }
+        /* Gaya untuk menu navigasi umum (pastikan posisi relatif agar garis bawah rapi) */
+        .navbar ul li a {
+            position: relative;
+            text-decoration: none;
+            color: #555; /* Sesuaikan dengan warna teks asli Anda */
+            padding-bottom: 5px; /* Memberi jarak antara teks dan garis bawah */
+            transition: color 0.3s ease;
+        }
+
+        /* Gaya khusus untuk halaman yang sedang aktif (Beranda) */
+        .navbar ul li a.active {
+            color: #001f5c; /* Menyesuaikan warna aktif dengan style.css asli Anda */
+            font-weight: bold; /* Membuat teks sedikit lebih tebal (opsional) */
+        }
+
+        /* Membuat penanda garis bawah menggunakan pseudo-element ::after */
+        .navbar ul li a.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%; /* Garis bawah sepanjang teks menu */
+            height: 3px; /* Ketebalan garis bawah */
+            background-color: #001f5c; /* Warna garis bawah (samakan dengan warna teks aktif) */
+            border-radius: 2px; /* Membuat ujung garis sedikit melengkung halus */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-circle"></div>
+    <div class="bg-circle-2"></div>
+
+    <div class="glass-container">
+        <header class="main-header">
+            <div class="logo-wrapper">
+                <div class="logo-icon-wrapper">
+                    <img src="logo.png" alt="Logo" class="logo-icon">
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">LICHT</span>
+                    <span class="logo-sub">Library</span>
+                </div>
+            </div>
+
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="Profil.html">Profile</a></li>
+                    <li><a href="LAYANAN.html">Layanan</a></li>
+                    <li><a href="opac.html">Opac</a></li>
+                    <li><a href="Koleksi.html">Koleksi</a></li>
+                    <li><a href="panduan.html">Panduan</a></li>
+                    <li><a href="agenda.html">Agenda</a></li>
+                    <li class="dropdown"><a href="berita.html" class="active">Berita</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <i class="fas fa-user-circle profile-icon" style="font-size: 1.5rem; cursor: pointer;"></i>
+            </div>
+        </header>
+
+        <main class="content">
+            <div class="news-container">
+                
+                <section class="main-article-area">
+                    <div class="main-article-display">
+                        <img id="featured-img" src="https://i.pinimg.com/736x/e4/73/31/e473315a274e85b956e7b02e76d8f09a.jpg" alt="News Image">
+                        <div class="article-meta">
+                            <span><i class="fas fa-calendar-alt"></i> 13 Mei 2026</span> | <span>Berita Utama</span>
+                        </div>
+                        <h2 id="featured-title"><a href="berita-detail-1.html">Penambahan 500+ Koleksi E-Book Baru Bulan Ini</a></h2>
+                        <p class="summary-text">
+                            YOGYAKARTA, 13 Mei 2026 – Dalam upaya memperluas akses literasi tanpa batas ruang dan waktu, Perpustakaan Licht secara resmi mengumumkan penambahan signifikan...
+                        </p>
+                        <a href="artikel1.html" class="read-more">Baca Selengkapnya...</a>
+                    </div>
+                </section>
+
+                <aside class="sidebar">
+                    <h3 class="sidebar-title">Berita Terkini</h3>
+                    <div class="news-list">
+                        
+                        <div class="news-item-box">
+                            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=200" alt="thumb">
+                            <div>
+                                <p class="small-meta">10 Maret 2026</p>
+                                <h4><a href="artikel.4.html">Kegiatan bedah buku bersama penulis ternama</a></h4>
+                            </div>
+                        </div>
+
+                        <div class="news-item-box">
+                            <img src="https://i.pinimg.com/736x/34/af/b0/34afb0c38a8ca272198c5aba999e6ccc.jpg" alt="thumb">
+                            <div>
+                                <p class="small-meta">15 April 2026</p>
+                                <h4><a href="artikel3.html">Seminar pembuatan essay Beasiswa ke Luar Negeri</a></h4>
+                            </div>
+                        </div>
+
+                        <div class="news-item-box">
+                            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=200" alt="thumb">
+                            <div>
+                                <p class="small-meta">20 Mei 2026</p>
+                                <h4><a href="artikel2.html">Belajar Bahasa Isyarat bersama komunitas Tuli</a></h4>
+                            </div>
+                        </div>
+
+                    </div>
+                </aside>
+
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LICH Library - Digital Platform</title>
+    <link rel="stylesheet" href="style.css.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS ini memastikan semua link tidak memiliki garis bawah */
+        a {
+            text-decoration: none !important;
+            color: inherit; /* Menjaga warna asli agar tidak berubah menjadi biru bawaan browser */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-circle"></div>
+    <div class="bg-circle-2"></div>
+
+    <div class="glass-container">
+        <header class="main-header">
+            
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 2.5em; height: 2.5em; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <img src="logo.png" alt="LICH Library Logo" style="width: 100%; height: 100%; object-fit: contain; display: block;">
+                </div>
+                <div class="logo" style="margin: 0; display: flex; align-items: center;">LICHT<span>Library</span></div>
+            </div>
+
+            <nav class="navbar">
+                <ul>
+                    <li><a href="homepage.html">Beranda</a></li>
+                    <li><a href="Profil.html">Profil</a></li>
+                    <li><a href="LAYANAN.html" class="active">Layanan</a></li>
+                    <li><a href="opac.html">Opac</a></li>
+                    <li><a href="Koleksi.html">Koleksi</a></li>
+                    <li><a href="panduan.html">Panduan</a></li>
+                    <li><a href="agenda.html">Agenda</a></li>
+                    <li><a href="berita.html">Berita</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="profile-icon"><i class="fa fa-user-circle"></i></div>
+            </div>
+        </header>
+
+        <main class="content">
+            
+            <section class="hero">
+                <div class="hero-card">
+                    <div class="hero-info">
+                        <h1>Eksplorasi Dunia<br>Tanpa Batas <span style="color: #60a5fa;">Digital.</span></h1>
+                        <p style="margin-bottom: 20px; font-size: 1.1rem; max-width: 500px;">Akses ribuan koleksi referensi dan hiburan terbaik dalam genggamanmu.</p>
+                        <button class="btn-primary">Mulai Jelajah <i class="fa fa-arrow-right"></i></button>
+                        <button class="btn-outline" style="margin-left: 10px;">Explore Collection</button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="stats-bar">
+                <div class="stat-item"><i class="fa fa-database"></i> 50K+ Koleksi</div>
+                <div class="stat-item"><i class="fa fa-users"></i> 20K+ Pengguna</div>
+                <div class="stat-item"><i class="fa fa-calendar"></i> 150+ Event</div>
+                <div class="stat-item"><i class="fa fa-star"></i> 98% Kepuasan</div>
+                <div class="stat-item"><i class="fa fa-bolt"></i> 24/7 Akses</div>
+            </div>
+
+            <section class="services-section">
+                <h3>Layanan Kami</h3>
+                <div class="service-grid">
+                    <a href="sirkulasi.html" class="service-item">
+                        <div class="icon-box b-blue"><i class="fa fa-book"></i></div>
+                        <h4>Sirkulasi Buku</h4>
+                        <p>Temukan, jelajahi, dan akses ribuan koleksi buku.</p>
+                    </a>
+                    <a href="ReferensiDigital.html" class="service-item">
+                        <div class="icon-box b-purple"><i class="fa fa-file-alt"></i></div>
+                        <h4>Referensi Digital</h4>
+                        <p>Jurnal ilmiah dan referensi akademik terpercaya.</p>
+                    </a>
+                    <a href="Event&SeminarCenter.html" class="service-item">
+                        <div class="icon-box b-orange"><i class="fa fa-calendar-check"></i></div>
+                        <h4>Event & Seminar Center</h4>
+                        <p>Informasi event, seminar, lomba, dan workshop.</p>
+                    </a>
+                    <a href="RuangKreator.html" class="service-item">
+                        <div class="icon-box b-pink"><i class="fa fa-pen-nib"></i></div>
+                        <h4>Ruang Kreator</h4>
+                        <p>Publikasikan karya dan jadi inspirasi komunitas.</p>
+                    </a>
+                    <a href="StudyRoom.html" class="service-item">
+                        <div class="icon-box b-teal"><i class="fa fa-headphones"></i></div>
+                        <h4>Focus Study Room</h4>
+                        <p>Tingkatkan focus dan produktivitas belajarmu.</p>
+                    </a>
+                    <a href="community.html" class="service-item">
+                        <div class="icon-box b-indigo"><i class="fa fa-thumbs-up"></i></div>
+                        <h4>Community Recommendation</h4>
+                        <p>Rekomendasi dan sharing koleksi favorit.</p>
+                    </a>
+                </div>
+            </section>
+
+            <div class="main-content-grid">
+                </div>
+
+            <section class="footer-banner">
+                <div class="footer-content">
+                    <h2>Belajar, Berkarya, dan Bertumbuh Bersama <span style="color: #60a5fa;">LICH LIBRARY</span></h2>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.getElementById('viewAllBtn')?.addEventListener('click', function(e) {
+            e.preventDefault(); 
+            const extraEvents = document.querySelectorAll('.extra-event');
+            let isHidden = extraEvents[0].style.display === 'none';
+            
+            extraEvents.forEach(event => {
+                event.style.display = isHidden ? 'flex' : 'none';
+            });
+            
+            this.innerHTML = isHidden ? 'Sembunyikan <i class="fa fa-chevron-up"></i>' : 'Lihat Semuanya <i class="fa fa-chevron-down"></i>';
+        });
+    </script>
+</body>
+</html>
